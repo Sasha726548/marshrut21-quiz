@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Подбор тура онлайн — Маршрут построен 21</title>
-<meta name="description" content="Онлайн-подбор тура за 8 шагов: Россия (Краснодарский край, Кавказ, Москва, Санкт-Петербург), Турция, Египет, ОАЭ, Азия. Вылет из Чебоксар, Нижнего Новгорода, Казани и Москвы. Лидия и Ольга, турагентство «Маршрут построен 21».">
+<meta name="description" content="Онлайн-подбор тура за 8 шагов: Россия и Абхазия без визы, Азия и экзотика, море и пляж, экскурсионные туры. Вылет из Чебоксар, Казани, Нижнего Новгорода, Москвы, Сочи. Лидия и Ольга, турагентство «Маршрут построен 21».">
 <meta name="theme-color" content="#04121d">
 <meta property="og:title" content="Подбор тура онлайн — Маршрут построен 21">
-<meta property="og:description" content="8 коротких шагов — и мы соберём 3–5 вариантов тура под ваши даты и бюджет. Бесплатно.">
+<meta property="og:description" content="8 коротких шагов — и мы соберём 3–5 вариантов тура под ваши даты и бюджет.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://маршрут21.рф/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304121d'/%3E%3Cpath d='M52 12L10 29l16 6 6 16z' fill='%23FFB020'/%3E%3Cpath d='M52 12L26 35' stroke='%23FF6A45' stroke-width='3' fill='none'/%3E%3C/svg%3E">
@@ -18,24 +18,24 @@
   ============================================================================
   МАРШРУТ ПОСТРОЕН 21 · квиз подбора тура · один самодостаточный файл
   ----------------------------------------------------------------------------
-  1) Tilda: блок T123 («Вставка HTML-кода») или Zero Block → HTML.
-     Вставить весь код целиком. Стили изолированы внутри .mp21, сайт не ломается.
-  2) Автоотправка на почту работает через бесплатный formsubmit.co.
-     ОДИН РАЗ: отправить первую заявку → на marshrut.postroen21@yandex.ru
-     придёт письмо «Activate form» → нажать кнопку в письме. Дальше заявки
-     падают на почту автоматически. Если сервис недоступен — квиз не ломается:
-     он собирает текст заявки и отдаёт его в MAX / WhatsApp / Telegram / почту.
-  3) Все контакты, ИНН, РТА и адрес — в footer и в константах CONFIG внизу.
+  Хостинг: GitHub Pages (index.html), в Tilda — блок T123 с iframe.
+  Файл умеет работать в двух режимах:
+    · отдельно (своя страница) — фиксированная шапка, шторка талона, модалки;
+    · внутри iframe (Tilda) — талон под квизом, окна раскрываются внутри блока,
+      высота и прокрутка передаются родителю через postMessage.
+  Автоотправка на почту: formsubmit.co. ОДИН РАЗ нажать «Activate form»
+  в первом письме на marshrut.postroen21@yandex.ru. Если сервис недоступен —
+  квиз собирает текст заявки и отдаёт в MAX / WhatsApp / Telegram / почту.
   ============================================================================
 -->
 <style>
 /* ============================ БАЗА / ТОКЕНЫ ============================ */
 body{margin:0}
 .mp21{
-  --ink:#04121d; --ink2:#08202f; --surface:#0c2434; --surface2:#103044;
+  --ink:#04121d; --ink2:#08202f; --surface:#0c2434;
   --line:rgba(150,196,222,.16); --line2:rgba(150,196,222,.28);
   --text:#EAF3F8; --muted:#9FB7C7; --dim:#6F8A9C;
-  --paper:#F5EFE3; --paper2:#E3EBF1; --pink:#0B1F2C;
+  --paper:#F5EFE3; --pink:#0B1F2C;
   --sea:#2FD4C4; --sky:#4DA3FF; --sun:#FFB020; --coral:#FF6A45;
   --magenta:#FF4D9D; --lime:#B6E82A; --indigo:#8C7BFF;
   --ok:#33D68A; --warn:#FFB020; --danger:#FF6B6B; --info:#4DA3FF;
@@ -49,6 +49,7 @@ body{margin:0}
   font-size:16px; line-height:1.5; overflow-x:clip;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
+.mp21.framed{min-height:0}
 .mp21 *,.mp21 *::before,.mp21 *::after{box-sizing:border-box}
 .mp21 h1,.mp21 h2,.mp21 h3,.mp21 p,.mp21 ul,.mp21 ol,.mp21 figure{margin:0}
 .mp21 ul,.mp21 ol{padding:0;list-style:none}
@@ -58,7 +59,6 @@ body{margin:0}
 .mp21 svg{display:block}
 .mp21 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 .mp21 ::selection{background:var(--sun);color:#04121d}
-/* скроллбары в палитре проекта */
 .mp21 *{scrollbar-width:thin;scrollbar-color:var(--a60) rgba(255,255,255,.05)}
 .mp21 ::-webkit-scrollbar{width:10px;height:10px}
 .mp21 ::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:99px}
@@ -73,8 +73,7 @@ body{margin:0}
     radial-gradient(900px 620px at 92% 4%, #1b2f6b 0%, transparent 60%),
     radial-gradient(1000px 800px at 70% 42%, #0b3b46 0%, transparent 65%),
     radial-gradient(900px 700px at 8% 78%, #2a1740 0%, transparent 62%),
-    linear-gradient(180deg,#04121d 0%,#061a28 45%,#04121d 100%);
-}
+    linear-gradient(180deg,#04121d 0%,#061a28 45%,#04121d 100%)}
 .bg .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.42;mix-blend-mode:screen;will-change:transform}
 .bg .b1{width:46vw;height:46vw;min-width:340px;min-height:340px;left:-8vw;top:2vh;background:radial-gradient(circle,var(--sea),transparent 68%);animation:drift1 30s ease-in-out infinite}
 .bg .b2{width:40vw;height:40vw;min-width:300px;min-height:300px;right:-6vw;top:18vh;background:radial-gradient(circle,var(--indigo),transparent 68%);animation:drift2 38s ease-in-out infinite}
@@ -84,8 +83,7 @@ body{margin:0}
 @keyframes drift2{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-5vw,-5vh,0) scale(.92)}}
 @keyframes drift3{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-7vw,3vh,0) scale(1.12)}}
 .bg .dots{position:absolute;inset:0;opacity:.35;
-  background-image:radial-gradient(rgba(160,210,235,.22) 1px, transparent 1.2px);
-  background-size:34px 34px;
+  background-image:radial-gradient(rgba(160,210,235,.22) 1px, transparent 1.2px);background-size:34px 34px;
   -webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
 .bg .sky{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
 .bg .sky .arc{fill:none;stroke:rgba(160,210,235,.35);stroke-width:1.4;stroke-dasharray:5 11;animation:flow 3s linear infinite}
@@ -100,6 +98,7 @@ body{margin:0}
   background:linear-gradient(180deg,rgba(4,18,29,.94),rgba(4,18,29,.72));
   backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
   border-bottom:1px solid var(--line);transition:box-shadow .3s,background .3s}
+.framed .topbar{position:sticky}
 .topbar.scrolled{box-shadow:0 18px 40px -26px #000,0 1px 0 var(--a30)}
 .brand{display:flex;align-items:center;gap:11px;flex:none}
 .brand .mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;
@@ -110,6 +109,7 @@ body{margin:0}
 .brand .mark svg{width:22px;height:22px}
 .brand b{display:block;font-family:var(--fd);font-weight:600;font-size:14.5px;letter-spacing:-.2px;line-height:1.15}
 .brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.brand:hover b{color:var(--sun)}
 .experts{display:flex;align-items:center;gap:9px;margin-left:6px;padding-left:16px;border-left:1px solid var(--line)}
 .ava{display:flex}
 .ava i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;
@@ -120,8 +120,7 @@ body{margin:0}
 .experts p b{color:var(--text);font-weight:700;display:block;font-size:13px}
 .topActions{margin-left:auto;display:flex;align-items:center;gap:8px}
 .telbtn{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;
-  border:1px solid var(--line2);font-weight:700;font-size:14px;white-space:nowrap;
-  transition:border-color .25s,background .25s,transform .2s}
+  border:1px solid var(--line2);font-weight:700;font-size:14px;white-space:nowrap;transition:.25s}
 .telbtn svg{width:17px;height:17px;color:var(--sea)}
 .telbtn:hover{border-color:var(--sea);background:rgba(47,212,196,.1);transform:translateY(-1px)}
 .maxbtn{display:flex;align-items:center;gap:7px;padding:10px 15px;border-radius:12px;font-weight:800;font-size:14px;
@@ -129,8 +128,7 @@ body{margin:0}
   box-shadow:0 10px 24px -12px var(--coral);transition:transform .2s,box-shadow .25s,filter .2s}
 .maxbtn svg{width:16px;height:16px}
 .maxbtn:hover{transform:translateY(-1px);filter:brightness(1.07);box-shadow:0 14px 30px -12px var(--sun)}
-.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;
-  color:var(--muted);transition:.25s}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:.25s}
 .iconbtn svg{width:18px;height:18px}
 .iconbtn:hover{color:var(--text);border-color:var(--accent);background:var(--a12);transform:rotate(-40deg)}
 .topProg{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:rgba(255,255,255,.06)}
@@ -140,29 +138,29 @@ body{margin:0}
 
 /* ============================ СЦЕНА ============================ */
 .stage{max-width:1280px;margin:0 auto;padding:calc(var(--hh) + 34px) clamp(14px,3vw,30px) 40px;scroll-margin-top:calc(var(--hh) + 14px)}
-.intro{max-width:820px;margin-bottom:26px;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.framed .stage{padding-top:26px;padding-bottom:20px}
+.intro{max-width:840px;margin-bottom:26px;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:11.5px;letter-spacing:1.6px;
   text-transform:uppercase;color:var(--sun);padding:6px 12px;border-radius:99px;
   border:1px solid rgba(255,176,32,.35);background:rgba(255,176,32,.09)}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
-.intro h1{font-family:var(--fd);font-weight:800;letter-spacing:-1.2px;line-height:1.06;
-  font-size:clamp(30px,5.4vw,54px);margin:16px 0 12px}
+.intro h1{font-family:var(--fd);font-weight:800;letter-spacing:-1.2px;line-height:1.06;font-size:clamp(30px,5.4vw,54px);margin:16px 0 12px}
 .intro h1 em{font-style:normal;background:linear-gradient(100deg,var(--sun) 0%,var(--coral) 42%,var(--magenta) 78%,var(--sky) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
-.intro .lede{font-size:clamp(15px,1.7vw,18px);color:var(--muted);max-width:640px}
+.intro .lede{font-size:clamp(15px,1.7vw,18px);color:var(--muted);max-width:680px}
+.intro .lede b{color:var(--text)}
 .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .trust li{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);
   padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
 .trust svg{width:15px;height:15px;color:var(--sea)}
-.trust li:nth-child(2) svg{color:var(--lime)}
-.trust li:nth-child(3) svg{color:var(--sun)}
+.trust li:nth-child(2) svg{color:var(--sun)}
+.trust li:nth-child(3) svg{color:var(--lime)}
 .trust li:nth-child(4) svg{color:var(--sky)}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
 .resume{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding:13px 16px;border-radius:16px;
-  border:1px dashed rgba(255,176,32,.5);background:linear-gradient(100deg,rgba(255,176,32,.12),rgba(255,106,69,.07));
-  animation:rise .5s both}
+  border:1px dashed rgba(255,176,32,.5);background:linear-gradient(100deg,rgba(255,176,32,.12),rgba(255,106,69,.07));animation:rise .5s both}
 .resume svg{width:20px;height:20px;color:var(--sun);flex:none}
 .resume p{font-size:13.5px;flex:1;min-width:200px}
 .resume p b{color:var(--sun)}
@@ -173,9 +171,8 @@ body{margin:0}
 
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:24px;align-items:start}
 
-/* ============================ КАРТОЧКА КВИЗА ============================ */
-.card{position:relative;border-radius:26px;padding:clamp(16px,2.2vw,26px);min-height:540px;
-  display:flex;flex-direction:column;
+/* ============================ КАРТОЧКА ============================ */
+.card{position:relative;border-radius:26px;padding:clamp(16px,2.2vw,26px);min-height:540px;display:flex;flex-direction:column;
   background:linear-gradient(180deg,rgba(14,38,56,.9),rgba(7,23,36,.94));
   border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:0 40px 90px -40px #000,inset 0 1px 0 rgba(255,255,255,.07);
@@ -185,8 +182,7 @@ body{margin:0}
 .card.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
 
-/* рельс шагов */
-.railScroll{overflow-x:auto;overflow-y:hidden;margin:-4px -4px 20px;padding:4px 4px 8px;scrollbar-width:thin}
+.railScroll{overflow-x:auto;overflow-y:hidden;margin:-4px -4px 20px;padding:4px 4px 8px}
 .rail{position:relative;display:flex;min-width:540px}
 .rail::before{content:'';position:absolute;left:6%;right:6%;top:13px;height:2px;
   background:repeating-linear-gradient(90deg,var(--line2) 0 6px,transparent 6px 12px)}
@@ -195,7 +191,7 @@ body{margin:0}
   font-family:var(--fm);font-size:11px;font-weight:700;color:var(--dim);
   background:#0a2231;border:2px solid var(--line2);transition:.35s cubic-bezier(.2,.8,.2,1)}
 .railDot i svg{width:14px;height:14px}
-.railDot span{font-size:11px;color:var(--dim);letter-spacing:.2px;transition:.3s;white-space:nowrap}
+.railDot span{font-size:11px;color:var(--dim);transition:.3s;white-space:nowrap}
 .railDot.done i{background:var(--a30);border-color:var(--accent);color:var(--text)}
 .railDot.done span{color:var(--muted)}
 .railDot.cur i{background:linear-gradient(140deg,var(--accent),var(--coral));border-color:transparent;color:#04121d;
@@ -207,49 +203,60 @@ body{margin:0}
   color:var(--sun);pointer-events:none;transition:left .6s cubic-bezier(.4,1.4,.4,1);filter:drop-shadow(0 0 8px var(--sun))}
 .railPlane svg{width:19px;height:19px}
 
-/* шаги */
 .stepsWrap{flex:1}
 .step{display:none}
 .step.is-active{display:block}
 .step.is-active>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
-.step.is-active>*:nth-child(2){animation-delay:.05s}
-.step.is-active>*:nth-child(3){animation-delay:.1s}
-.step.is-active>*:nth-child(4){animation-delay:.15s}
-.step.is-active>*:nth-child(5){animation-delay:.2s}
-.step.is-active>*:nth-child(6){animation-delay:.25s}
+.step.is-active>*:nth-child(2){animation-delay:.04s}
+.step.is-active>*:nth-child(3){animation-delay:.08s}
+.step.is-active>*:nth-child(4){animation-delay:.12s}
+.step.is-active>*:nth-child(5){animation-delay:.16s}
+.step.is-active>*:nth-child(6){animation-delay:.2s}
+.step.is-active>*:nth-child(7){animation-delay:.24s}
+.step.is-active>*:nth-child(8){animation-delay:.28s}
 .stepHead{margin-bottom:18px}
 .stepNum{font-family:var(--fm);font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
 .stepNum b{color:var(--accent);font-size:14px}
-.stepHead h2{font-family:var(--fd);font-weight:600;letter-spacing:-.6px;line-height:1.15;
-  font-size:clamp(21px,2.7vw,29px);margin:8px 0 7px}
-.stepSub{font-size:14px;color:var(--muted);max-width:60ch}
+.stepHead h2{font-family:var(--fd);font-weight:600;letter-spacing:-.6px;line-height:1.15;font-size:clamp(21px,2.7vw,29px);margin:8px 0 7px}
+.stepSub{font-size:14px;color:var(--muted);max-width:62ch}
 .blockLabel{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;letter-spacing:.5px;
   text-transform:uppercase;color:var(--muted);margin:22px 0 11px}
 .blockLabel svg{width:16px;height:16px;color:var(--accent)}
 .blockLabel em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500;color:var(--dim);font-size:12px}
-.blockLabel:first-child{margin-top:0}
 
-/* инструменты поиска */
-.dirTools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+/* поиск / сезон / фильтры */
+.dirTools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
 .search{position:relative;flex:1;min-width:220px;display:flex;align-items:center}
-.search svg{position:absolute;left:13px;width:17px;height:17px;color:var(--dim);pointer-events:none}
+.search>svg{position:absolute;left:13px;width:17px;height:17px;color:var(--dim);pointer-events:none}
 .search input{width:100%;padding:12px 38px 12px 40px;border-radius:13px;background:rgba(255,255,255,.05);
   border:1px solid var(--line);font-size:14px;transition:.25s}
 .search input::placeholder{color:var(--dim)}
 .search input:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,.08);box-shadow:0 0 0 4px var(--a12)}
 .search .clr{position:absolute;right:8px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--dim)}
 .search .clr:hover{color:var(--text);background:rgba(255,255,255,.08)}
-.search .clr svg{position:static;width:14px;height:14px}
-.filters{display:flex;gap:7px;flex-wrap:wrap}
+.search .clr svg{width:14px;height:14px}
+.seasonRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.seasonBtn{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:13px;border:1px solid var(--line);
+  background:linear-gradient(100deg,var(--a12),transparent);transition:.25s;text-align:left}
+.seasonBtn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.seasonBtn>svg{width:17px;height:17px;color:var(--accent);flex:none}
+.seasonBtn b{font-size:13px;font-weight:800;display:block;line-height:1.2}
+.seasonBtn span{font-size:11.5px;color:var(--muted);display:block}
+.seasonBtn i{font-style:normal;font-family:var(--fm);font-size:9px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--dim);border:1px solid var(--line);padding:3px 6px;border-radius:6px;flex:none}
+.miniBtn{margin-left:auto;font-size:12.5px;color:var(--muted);border:1px dashed var(--line2);padding:8px 12px;border-radius:10px;transition:.2s}
+.miniBtn:hover{color:var(--accent);border-color:var(--accent);border-style:solid}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
 .filters button{padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:13.5px;font-weight:600;
   color:var(--muted);transition:.22s;white-space:nowrap}
 .filters button:hover{color:var(--text);border-color:var(--line2)}
 .filters button[aria-selected="true"]{background:var(--accent);border-color:transparent;color:#04121d;font-weight:800}
-.filters button i{font-style:normal;font-family:var(--fm);font-size:11px;opacity:.7;margin-left:5px}
+.filters button i{font-style:normal;font-family:var(--fm);font-size:11px;opacity:.7;margin-left:6px}
+.searchHint{font-size:12.2px;color:var(--sun);margin:-4px 0 12px}
 
 .selRow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:13px;padding:10px 12px;border-radius:13px;
   background:var(--a12);border:1px dashed var(--a60)}
-.selRow>span{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.selRow>span{font-size:12px;color:var(--muted);font-weight:700}
 .selChip{display:inline-flex;align-items:center;gap:7px;padding:6px 8px 6px 12px;border-radius:99px;font-size:13px;font-weight:700;
   background:linear-gradient(120deg,var(--accent),var(--coral));color:#04121d;animation:pop .3s cubic-bezier(.3,1.5,.5,1) both}
 .selChip button{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:rgba(4,18,29,.25)}
@@ -257,14 +264,29 @@ body{margin:0}
 .selChip button:hover{background:rgba(4,18,29,.5)}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
 
-/* сетки вариантов */
+/* группы направлений */
+.dgroup{margin-bottom:10px}
+.groupTitle{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 13px;border-radius:13px;
+  border:1px solid var(--line);background:rgba(255,255,255,.035);transition:.22s}
+.groupTitle:hover{border-color:var(--a60);background:rgba(255,255,255,.06)}
+.groupTitle b{font-size:12.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--text)}
+.groupTitle i{font-style:normal;font-family:var(--fm);font-size:11px;color:var(--muted);padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.07)}
+.groupTitle em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  padding:3px 7px;border-radius:6px;background:rgba(255,176,32,.16);color:var(--sun);border:1px solid rgba(255,176,32,.32)}
+.groupTitle u{text-decoration:none;font-size:9.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-left:auto;
+  padding:3px 7px;border-radius:6px;background:var(--a30);color:var(--text)}
+.groupTitle.static{cursor:default;background:none;border-color:transparent;padding:4px 2px}
+.groupTitle.static:hover{background:none;border-color:transparent}
+.gtChev{width:16px;height:16px;color:var(--accent);flex:none;transition:transform .3s}
+.gtChev svg{width:16px;height:16px;transform:rotate(90deg)}
+.dgroup.collapsed .gtChev svg{transform:rotate(0deg)}
+.groupBody{margin-top:10px}
+.dgroup.collapsed .groupBody{display:none}
+.unsureRow{margin-top:10px}
+
 .grid{display:grid;gap:10px}
 .grid.c3{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
 .grid.c2{grid-template-columns:repeat(auto-fill,minmax(258px,1fr))}
-.groupTitle{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:8px 0 2px;
-  font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
-.groupTitle::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
-.groupTitle b{color:var(--accent)}
 .opt{position:relative;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px;border-radius:16px;
   border:1px solid var(--line);background:rgba(255,255,255,.035);overflow:hidden;
   transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s,box-shadow .3s}
@@ -275,8 +297,7 @@ body{margin:0}
 .opt[aria-checked="true"]{border-color:var(--accent);background:var(--a12);box-shadow:0 0 0 1px var(--accent),0 16px 34px -20px var(--accent)}
 .opt[aria-checked="true"]::after{opacity:1}
 .optIco{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;
-  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.16),rgba(255,255,255,.03));
-  border:1px solid var(--line);transition:.3s}
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.16),rgba(255,255,255,.03));border:1px solid var(--line);transition:.3s}
 .opt[aria-checked="true"] .optIco{border-color:var(--a60);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.24),var(--a12))}
 .optIco svg{width:32px;height:32px}
 .optIco.ui svg{width:22px;height:22px;color:var(--accent)}
@@ -285,7 +306,9 @@ body{margin:0}
 .optTxt span{display:block;font-size:12.2px;color:var(--muted);margin-top:3px;line-height:1.35}
 .optTag{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
   padding:3px 7px;border-radius:6px;background:rgba(255,176,32,.16);color:var(--sun);border:1px solid rgba(255,176,32,.3)}
-.optTag.new{background:rgba(182,232,42,.15);color:var(--lime);border-color:rgba(182,232,42,.32)}
+.optTag.visa{background:rgba(182,232,42,.15);color:var(--lime);border-color:rgba(182,232,42,.32)}
+.optTag.cool{background:rgba(77,163,255,.15);color:var(--sky);border-color:rgba(77,163,255,.32)}
+.optTag.hot{background:rgba(255,106,69,.16);color:var(--coral);border-color:rgba(255,106,69,.34)}
 .tick{position:absolute;top:9px;right:9px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
   background:var(--accent);color:#04121d;opacity:0;transform:scale(.5);transition:.28s cubic-bezier(.3,1.6,.5,1)}
 .tick svg{width:12px;height:12px}
@@ -295,38 +318,32 @@ body{margin:0}
 .empty p{color:var(--muted);font-size:14px;margin-bottom:14px}
 .empty .row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
 
-/* сегменты / чипы */
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{padding:11px 15px;border-radius:12px;border:1px solid var(--line);font-size:13.5px;font-weight:600;
   color:var(--muted);transition:.22s;background:rgba(255,255,255,.03)}
 .seg button:hover{color:var(--text);border-color:var(--a60);transform:translateY(-1px)}
-.seg button[aria-checked="true"]{background:var(--accent);border-color:transparent;color:#04121d;font-weight:800;
-  box-shadow:0 12px 26px -14px var(--accent)}
+.seg button[aria-checked="true"]{background:var(--accent);border-color:transparent;color:#04121d;font-weight:800;box-shadow:0 12px 26px -14px var(--accent)}
 .seg.lvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px}
 .seg.lvl button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px}
 .seg.lvl button b{font-family:var(--fm);font-size:17px;font-weight:700;display:flex;align-items:center;gap:4px}
 .seg.lvl button b svg{width:15px;height:15px}
-.seg.lvl button span{font-size:11.5px;opacity:.8}
+.seg.lvl button span{font-size:11.5px;opacity:.85}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.chip{position:relative;padding:11px 8px;border-radius:13px;border:1px solid var(--line);text-align:center;
-  background:rgba(255,255,255,.03);transition:.22s}
+.chip{position:relative;padding:11px 8px;border-radius:13px;border:1px solid var(--line);text-align:center;background:rgba(255,255,255,.03);transition:.22s}
 .chip:hover{border-color:var(--a60);transform:translateY(-2px)}
 .chip b{display:block;font-size:14px;font-weight:700}
 .chip span{display:block;font-size:10.5px;color:var(--dim);font-family:var(--fm)}
 .chip em{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-style:normal;white-space:nowrap;
-  font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 6px;border-radius:5px;
-  background:var(--coral);color:#04121d}
+  font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--coral);color:#04121d}
 .chip em.summer{background:var(--sun)}
 .chip em.velvet{background:var(--lime)}
 .chip[aria-checked="true"]{background:var(--a12);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .chip[aria-checked="true"] span{color:var(--muted)}
 .ageChips{display:flex;flex-wrap:wrap;gap:6px}
-.ageChips button{width:42px;height:38px;border-radius:10px;border:1px solid var(--line);font-family:var(--fm);font-size:13px;
-  color:var(--muted);transition:.2s}
+.ageChips button{width:42px;height:38px;border-radius:10px;border:1px solid var(--line);font-family:var(--fm);font-size:13px;color:var(--muted);transition:.2s}
 .ageChips button:hover{border-color:var(--a60);color:var(--text)}
 .ageChips button[aria-checked="true"]{background:var(--accent);color:#04121d;border-color:transparent;font-weight:700}
 
-/* поля / степперы / слайдеры */
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .panel{padding:15px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
 .panel .pTitle{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:11px;display:flex;align-items:center;gap:8px}
@@ -334,8 +351,7 @@ body{margin:0}
 .stepper{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .stepper button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);font-size:22px;line-height:1;
   display:grid;place-items:center;color:var(--text);transition:.2s;background:rgba(255,255,255,.05)}
-.stepper button:hover:not(:disabled){background:var(--accent);color:#04121d;border-color:transparent;transform:scale(1.06)}
-.stepper button:disabled{opacity:.32;cursor:not-allowed}
+.stepper button:hover{background:var(--accent);color:#04121d;border-color:transparent;transform:scale(1.06)}
 .stepper .val{flex:1;text-align:center}
 .stepper .val b{font-family:var(--fm);font-size:26px;font-weight:700;display:block;line-height:1}
 .stepper .val span{font-size:11.5px;color:var(--muted)}
@@ -347,11 +363,9 @@ body{margin:0}
 .rngHead b i{font-style:normal;font-size:14px;color:var(--muted);font-family:var(--fb);margin-left:5px}
 .rngHead span{font-size:12.5px;color:var(--muted);text-align:right}
 .rng{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;cursor:pointer;display:block}
-.rng::-webkit-slider-runnable-track{height:8px;border-radius:99px;
-  background:linear-gradient(90deg,var(--accent) var(--p,50%),rgba(255,255,255,.1) var(--p,50%))}
+.rng::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--accent) var(--p,50%),rgba(255,255,255,.1) var(--p,50%))}
 .rng::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;
-  background:radial-gradient(circle at 34% 30%,#fff,#cfe3ef);border:3px solid var(--accent);
-  box-shadow:0 6px 18px -6px var(--accent);transition:transform .15s}
+  background:radial-gradient(circle at 34% 30%,#fff,#cfe3ef);border:3px solid var(--accent);box-shadow:0 6px 18px -6px var(--accent);transition:transform .15s}
 .rng:active::-webkit-slider-thumb{transform:scale(1.14)}
 .rng::-moz-range-track{height:8px;border-radius:99px;background:rgba(255,255,255,.1)}
 .rng::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent)}
@@ -369,8 +383,8 @@ body{margin:0}
 .toggle b{display:block;font-size:14px;font-weight:700}
 .toggle span{display:block;font-size:12px;color:var(--muted)}
 .field{display:block;margin-bottom:13px}
-.field>span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:7px;letter-spacing:.2px}
-.field>span i{font-style:normal;font-weight:500;color:var(--dim);text-transform:none}
+.field>span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.field>span i{font-style:normal;font-weight:500;color:var(--dim)}
 .field input,.field textarea{width:100%;padding:13px 15px;border-radius:13px;background:rgba(255,255,255,.05);
   border:1px solid var(--line);font-size:15px;transition:.25s;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:var(--dim)}
@@ -383,8 +397,7 @@ body{margin:0}
 .consent{display:flex;gap:11px;align-items:flex-start;padding:13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
 .consent.bad{border-color:var(--danger);background:rgba(255,107,107,.08)}
 .consent input{position:absolute;opacity:0;width:22px;height:22px;margin:0;cursor:pointer}
-.consent .cbox{width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);flex:none;display:grid;place-items:center;
-  cursor:pointer;transition:.22s;position:relative}
+.consent .cbox{width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);flex:none;display:grid;place-items:center;cursor:pointer;transition:.22s;position:relative}
 .consent .cbox::after{content:'';width:10px;height:6px;border-left:2.5px solid #04121d;border-bottom:2.5px solid #04121d;
   transform:rotate(-45deg) scale(.4);opacity:0;transition:.22s;margin-top:-2px}
 .consent input:checked+.cbox{background:var(--accent);border-color:var(--accent)}
@@ -401,12 +414,12 @@ body{margin:0}
   background:linear-gradient(100deg,var(--a12),transparent);border:1px solid var(--line)}
 .note svg{width:17px;height:17px;flex:none;color:var(--accent);margin-top:1px}
 .note b{color:var(--text)}
+.note.money{background:linear-gradient(100deg,rgba(255,176,32,.13),transparent);border-color:rgba(255,176,32,.3)}
+.note.money svg{color:var(--sun)}
 
-/* подвал карточки */
 .cardFoot{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:14px;
-  font-weight:800;font-size:15px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .3s,filter .2s,background .25s,border-color .25s;
-  white-space:nowrap}
+  font-weight:800;font-size:15px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .3s,filter .2s,background .25s,border-color .25s;white-space:nowrap}
 .btn svg{width:18px;height:18px}
 .btn.ghost{border:1px solid var(--line2);color:var(--muted);font-weight:700}
 .btn.ghost:hover:not(:disabled){color:var(--text);border-color:var(--accent);background:var(--a12)}
@@ -419,24 +432,30 @@ body{margin:0}
 .btn.primary:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 22px 44px -18px var(--sun)}
 .btn.primary:active{transform:translateY(0) scale(.99)}
 .btn.primary[disabled]{filter:grayscale(.4) brightness(.85);cursor:wait}
-.btn.primary.ready{animation:readyPulse 2.4s ease-in-out infinite}
-@keyframes readyPulse{0%,100%{box-shadow:0 16px 34px -16px var(--coral),0 0 0 0 var(--a30)}50%{box-shadow:0 16px 34px -16px var(--coral),0 0 0 8px transparent}}
 .footHint{font-size:12.5px;color:var(--dim);text-align:center;flex:1;min-width:0}
 .spin{width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(4,18,29,.3);border-top-color:#04121d;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-/* ============================ ПОСАДОЧНЫЙ ТАЛОН ============================ */
-.passCol{position:sticky;top:calc(var(--hh) + 20px);display:flex;flex-direction:column;gap:14px;
-  animation:rise .9s .2s cubic-bezier(.2,.8,.2,1) both}
+/* встроенная панель (режим iframe) */
+.inlinePanel{margin-top:16px;border-radius:18px;border:1px solid var(--line2);background:linear-gradient(180deg,#0e2c40,#071c2a);overflow:hidden;animation:rise .35s both}
+.ipHead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ipHead b{font-family:var(--fd);font-size:15px;font-weight:600;flex:1}
+.ipBody{padding:16px;font-size:13.3px;color:var(--muted);line-height:1.6;max-height:340px;overflow:auto}
+.ipBody p{margin-bottom:10px}
+.ipBody b{color:var(--text)}
+.ipBody textarea{width:100%;min-height:190px;padding:12px;border-radius:12px;background:rgba(2,10,17,.6);border:1px solid var(--line);font-family:var(--fm);font-size:12px;color:#CFE0EC;resize:vertical}
+.ipFoot{padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+
+/* ============================ ТАЛОН ============================ */
+.passCol{position:sticky;top:calc(var(--hh) + 20px);display:flex;flex-direction:column;gap:14px;animation:rise .9s .2s cubic-bezier(.2,.8,.2,1) both}
+.framed .passCol{position:static}
 .passWrap{filter:drop-shadow(0 30px 46px rgba(2,10,18,.66))}
-.pass{position:relative;font-family:var(--fb);color:var(--pink)}
+.pass{position:relative;color:var(--pink)}
 .passMain{position:relative;padding:16px 18px 18px;border-radius:18px 18px 0 0;
-  background:linear-gradient(168deg,#FAF5EA 0%,#EFE9DC 42%,#DFE9F0 100%);
-  border-bottom:2px dashed rgba(11,31,44,.32);
+  background:linear-gradient(168deg,#FAF5EA 0%,#EFE9DC 42%,#DFE9F0 100%);border-bottom:2px dashed rgba(11,31,44,.32);
   -webkit-mask:radial-gradient(circle 11px at 0 100%,transparent 11px,#000 11.5px),radial-gradient(circle 11px at 100% 100%,transparent 11px,#000 11.5px);
   -webkit-mask-composite:source-in;mask:radial-gradient(circle 11px at 0 100%,transparent 11px,#000 11.5px),radial-gradient(circle 11px at 100% 100%,transparent 11px,#000 11.5px);mask-composite:intersect}
-.passStub{position:relative;padding:14px 18px 16px;border-radius:0 0 18px 18px;
-  background:linear-gradient(168deg,#E7EEF3 0%,#D7E3EC 100%);
+.passStub{position:relative;padding:14px 18px 16px;border-radius:0 0 18px 18px;background:linear-gradient(168deg,#E7EEF3 0%,#D7E3EC 100%);
   -webkit-mask:radial-gradient(circle 11px at 0 0,transparent 11px,#000 11.5px),radial-gradient(circle 11px at 100% 0,transparent 11px,#000 11.5px);
   -webkit-mask-composite:source-in;mask:radial-gradient(circle 11px at 0 0,transparent 11px,#000 11.5px),radial-gradient(circle 11px at 100% 0,transparent 11px,#000 11.5px);mask-composite:intersect}
 .passStripe{height:6px;border-radius:18px 18px 0 0;margin:-16px -18px 13px;
@@ -444,23 +463,18 @@ body{margin:0}
 .passTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .passTop .bp{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:2.2px;color:#4A6070}
 .passTop .lg{display:flex;align-items:center;gap:6px;font-family:var(--fd);font-size:10.5px;font-weight:600;color:#0B1F2C}
-.passTop .lg i{width:19px;height:19px;border-radius:6px;display:grid;place-items:center;color:#04121d;
-  background:linear-gradient(140deg,var(--sun),var(--coral))}
+.passTop .lg i{width:19px;height:19px;border-radius:6px;display:grid;place-items:center;color:#04121d;background:linear-gradient(140deg,var(--sun),var(--coral))}
 .passTop .lg i svg{width:11px;height:11px}
 .passRoute{display:flex;align-items:center;gap:10px}
 .passRoute .pt{min-width:0;flex:1}
 .passRoute .pt:last-child{text-align:right}
-.passRoute .code{font-family:var(--fm);font-size:clamp(28px,4vw,34px);font-weight:700;letter-spacing:-1.5px;line-height:1;
-  color:#0B1F2C;transition:color .3s}
+.passRoute .code{font-family:var(--fm);font-size:clamp(28px,4vw,34px);font-weight:700;letter-spacing:-1.5px;line-height:1;color:#0B1F2C}
 .passRoute .nm{font-size:11px;color:#4A6070;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .passPath{flex:none;width:74px;position:relative;height:26px;display:grid;place-items:center}
-.passPath::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;
-  background:repeating-linear-gradient(90deg,rgba(11,31,44,.4) 0 4px,transparent 4px 8px)}
-.passPath svg{width:20px;height:20px;position:relative;color:#C7452C;transform:rotate(90deg);
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.18));animation:fly 3.6s ease-in-out infinite}
+.passPath::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,rgba(11,31,44,.4) 0 4px,transparent 4px 8px)}
+.passPath svg{width:20px;height:20px;position:relative;color:#C7452C;transform:rotate(90deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.18));animation:fly 3.6s ease-in-out infinite}
 @keyframes fly{0%,100%{transform:rotate(90deg) translateY(0)}50%{transform:rotate(90deg) translateY(-3px)}}
-.passGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px;margin-top:15px;padding-top:13px;
-  border-top:1px solid rgba(11,31,44,.14)}
+.passGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(11,31,44,.14)}
 .pf{min-width:0}
 .pf u{display:block;text-decoration:none;font-family:var(--fm);font-size:9px;letter-spacing:1.4px;color:#5E7484;margin-bottom:3px}
 .pf b{display:block;font-size:13.5px;font-weight:800;color:#0B1F2C;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -480,8 +494,9 @@ body{margin:0}
 .passPct{display:flex;align-items:center;gap:7px}
 .passPctBar{width:56px;height:5px;border-radius:99px;background:rgba(11,31,44,.14);overflow:hidden}
 .passPctBar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--sun));transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.passStamp{position:absolute;right:8px;top:96px;width:118px;height:118px;opacity:0;transform:scale(1.7) rotate(-26deg);
-  pointer-events:none;mix-blend-mode:multiply;transition:none}
+.passFee{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(11,31,44,.2);font-size:10.5px;color:#4A6070;line-height:1.4}
+.passFee b{color:#0B1F2C}
+.passStamp{position:absolute;right:8px;top:96px;width:118px;height:118px;opacity:0;transform:scale(1.7) rotate(-26deg);pointer-events:none;mix-blend-mode:multiply}
 .passStamp.on{animation:stampIn .55s cubic-bezier(.2,1.5,.4,1) forwards}
 @keyframes stampIn{0%{opacity:0;transform:scale(1.8) rotate(-30deg)}60%{opacity:.95;transform:scale(.94) rotate(-13deg)}100%{opacity:.88;transform:scale(1) rotate(-14deg)}}
 
@@ -506,27 +521,26 @@ body{margin:0}
 .resBadge.warn{background:linear-gradient(140deg,var(--sun),var(--coral));box-shadow:0 16px 34px -16px var(--sun)}
 .resBadge svg{width:28px;height:28px}
 .resHead h2{font-family:var(--fd);font-weight:600;font-size:clamp(20px,2.6vw,27px);letter-spacing:-.6px;line-height:1.15;margin-bottom:7px}
-.resHead p{font-size:14px;color:var(--muted);max-width:56ch}
+.resHead p{font-size:14px;color:var(--muted);max-width:58ch}
 .sendGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin-bottom:14px}
 .send{display:flex;align-items:center;gap:11px;padding:14px;border-radius:15px;border:1px solid var(--line);
-  background:rgba(255,255,255,.04);text-align:left;transition:transform .2s,border-color .25s,background .25s,box-shadow .3s}
+  background:rgba(255,255,255,.04);text-align:left;transition:transform .2s,border-color .25s,background .25s}
 .send:hover{transform:translateY(-2px);border-color:var(--a60);background:rgba(255,255,255,.07)}
 .send .si{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;color:#04121d}
 .send .si svg{width:19px;height:19px}
 .send b{display:block;font-size:14.5px;font-weight:800}
 .send span{display:block;font-size:11.5px;color:var(--muted)}
-.send.max{border-color:rgba(255,176,32,.45);background:linear-gradient(120deg,rgba(255,176,32,.16),rgba(255,106,69,.08));
-  box-shadow:0 14px 30px -20px var(--sun)}
+.send.max{border-color:rgba(255,176,32,.45);background:linear-gradient(120deg,rgba(255,176,32,.16),rgba(255,106,69,.08))}
 .send.max .si{background:linear-gradient(140deg,var(--sun),var(--coral))}
 .send.wa .si{background:linear-gradient(140deg,#7BE495,#33D68A)}
 .send.tg .si{background:linear-gradient(140deg,#7FC4FF,var(--sky))}
 .send.mail .si{background:linear-gradient(140deg,#C9B8FF,var(--indigo))}
 .send.call .si{background:linear-gradient(140deg,var(--sea),#1E8E7E)}
 .resTools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.resTools button,.resTools a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;
+.resTools button{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;
   border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted);transition:.22s}
 .resTools svg{width:16px;height:16px}
-.resTools button:hover,.resTools a:hover{color:var(--text);border-color:var(--accent);background:var(--a12);transform:translateY(-1px)}
+.resTools button:hover{color:var(--text);border-color:var(--accent);background:var(--a12);transform:translateY(-1px)}
 .next3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:18px}
 .next3 li{padding:14px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.03);position:relative;overflow:hidden}
 .next3 li::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
@@ -538,42 +552,40 @@ body{margin:0}
 .reqBox{border-radius:15px;border:1px solid var(--line);background:rgba(2,10,17,.6);overflow:hidden}
 .reqBox .rh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);
   font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
-.reqBox pre{margin:0;padding:14px;max-height:230px;overflow:auto;font-family:var(--fm);font-size:12px;line-height:1.65;
-  color:#CFE0EC;white-space:pre-wrap;word-break:break-word}
+.reqBox pre{margin:0;padding:14px;max-height:250px;overflow:auto;font-family:var(--fm);font-size:12px;line-height:1.65;color:#CFE0EC;white-space:pre-wrap;word-break:break-word}
 
 /* ============================ ПОДВАЛ ============================ */
 .foot{max-width:1280px;margin:0 auto;padding:26px clamp(14px,3vw,30px) 40px;border-top:1px solid var(--line);
   display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between}
+.framed .foot{padding-bottom:26px}
 .foot .fc{font-size:12.5px;color:var(--dim);line-height:1.7;max-width:420px}
 .foot .fc b{color:var(--muted);display:block;font-size:13px;margin-bottom:4px;font-family:var(--fd);font-weight:600}
 .foot .fl{display:flex;flex-direction:column;gap:7px}
 .foot .fl a{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted);transition:.2s}
 .foot .fl a:hover{color:var(--accent)}
 .foot .fl svg{width:16px;height:16px;color:var(--accent)}
-.foot .dis{width:100%;font-size:11.5px;color:#5A7385;border-top:1px dashed var(--line);padding-top:14px}
+.foot .dis{width:100%;font-size:11.5px;color:#5A7385;border-top:1px dashed var(--line);padding-top:14px;line-height:1.6}
 
-/* ============================ МОБИЛЬНАЯ ПАНель / ШТОРКА ============================ */
+/* ============================ ПАНЕЛЬ / ШТОРКА / МОДАЛКА ============================ */
 .mobileBar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:10px;align-items:center;
   padding:10px clamp(12px,3vw,18px) calc(10px + env(safe-area-inset-bottom));
   background:linear-gradient(0deg,rgba(4,18,29,.98),rgba(4,18,29,.86));
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.framed .mobileBar{position:static;border-radius:16px;border:1px solid var(--line);padding:10px;background:rgba(8,26,40,.9)}
 .mSummary{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:13px;border:1px solid var(--line2);
   background:rgba(255,255,255,.05);text-align:left;min-width:0;flex:1}
-.mSummary .mi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;color:#04121d;
-  background:linear-gradient(140deg,var(--paper),#C6D6E2)}
+.mSummary .mi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;color:#04121d;background:linear-gradient(140deg,var(--paper),#C6D6E2)}
 .mSummary .mi svg{width:16px;height:16px}
 .mSummary b{display:block;font-family:var(--fm);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mSummary span{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mobileBar .btn.primary{margin-left:0;padding:14px 18px;flex:none}
-.scrim{position:fixed;inset:0;z-index:70;background:rgba(2,9,15,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
-  opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(2,9,15,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .3s}
 .scrim.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;max-height:86svh;display:flex;flex-direction:column;
-  border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;
-  background:linear-gradient(180deg,#0d2a3d,#061a28);transform:translateY(103%);
-  transition:transform .42s cubic-bezier(.2,.9,.2,1);box-shadow:0 -30px 70px -30px #000}
+  border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;background:linear-gradient(180deg,#0d2a3d,#061a28);
+  transform:translateY(103%);transition:transform .42s cubic-bezier(.2,.9,.2,1);box-shadow:0 -30px 70px -30px #000}
 .sheet.on{transform:none}
-.sheetHead{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);flex:none}
+.sheetHead{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);flex:none;position:relative}
 .sheetHead b{font-family:var(--fd);font-size:15px;font-weight:600;flex:1}
 .sheetHead .grip{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:42px;height:4px;border-radius:99px;background:var(--line2)}
 .sheetBody{overflow-y:auto;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}
@@ -588,15 +600,13 @@ body{margin:0}
 .modalBody{padding:20px;overflow-y:auto;font-size:13.5px;color:var(--muted);line-height:1.6}
 .modalBody p{margin-bottom:11px}
 .modalBody b{color:var(--text)}
-.modalBody textarea{width:100%;min-height:200px;padding:13px;border-radius:13px;background:rgba(2,10,17,.6);
-  border:1px solid var(--line);font-family:var(--fm);font-size:12px;color:#CFE0EC;resize:vertical}
+.modalBody textarea{width:100%;min-height:200px;padding:13px;border-radius:13px;background:rgba(2,10,17,.6);border:1px solid var(--line);font-family:var(--fm);font-size:12px;color:#CFE0EC;resize:vertical}
 .modalFoot{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
 
-/* тосты */
 .toasts{position:fixed;left:18px;bottom:18px;z-index:95;display:flex;flex-direction:column;gap:9px;max-width:min(400px,calc(100vw - 36px))}
+.framed .toasts{position:static;max-width:none;margin-top:14px;left:auto;bottom:auto}
 .toast{display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border-radius:14px;border:1px solid var(--line2);
-  background:linear-gradient(120deg,#103247,#0a2233);box-shadow:0 22px 44px -22px #000;font-size:13.3px;
-  animation:toastIn .38s cubic-bezier(.2,1.3,.4,1) both}
+  background:linear-gradient(120deg,#103247,#0a2233);box-shadow:0 22px 44px -22px #000;font-size:13.3px;animation:toastIn .38s cubic-bezier(.2,1.3,.4,1) both}
 .toast.out{animation:toastOut .3s ease-in forwards}
 @keyframes toastIn{from{opacity:0;transform:translateX(-24px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
@@ -608,6 +618,7 @@ body{margin:0}
 .toast button{font-size:12.5px;font-weight:800;color:var(--sun);white-space:nowrap;padding:2px 4px}
 .toast button:hover{text-decoration:underline}
 .fx{position:fixed;inset:0;z-index:96;pointer-events:none}
+.framed .fx{position:absolute}
 .noscript{display:none;padding:26px;border-radius:20px;border:1px dashed var(--line2);background:rgba(255,255,255,.04);font-size:15px}
 .noscript a{color:var(--sun);font-weight:800}
 .nojs .card,.nojs .passCol,.nojs .mobileBar,.nojs .resume{display:none!important}
@@ -619,49 +630,39 @@ body{margin:0}
 @media (max-width:1080px){
   .layout{grid-template-columns:minmax(0,1fr)}
   .asideSlot{display:none}
+  .framed .asideSlot{display:block}
   .mobileBar{display:flex}
   .stage{padding-bottom:110px}
   .foot{padding-bottom:110px}
+  .framed .stage,.framed .foot{padding-bottom:24px}
   .card{min-height:460px}
 }
-@media (max-width:860px){
-  .experts{display:none}
-  .brand span{display:none}
-}
+@media (max-width:860px){.experts{display:none}.brand span{display:none}}
 @media (max-width:640px){
   .mp21{--hh:62px;font-size:15px}
-  .telbtn span{display:none}
-  .telbtn{padding:10px 12px}
-  .maxbtn span{display:none}
-  .maxbtn{padding:10px 13px}
+  .telbtn span,.maxbtn span{display:none}
+  .telbtn{padding:10px 12px}.maxbtn{padding:10px 13px}
   .brand .mark{width:36px;height:36px}
   .brand b{font-size:13px;max-width:150px}
   .stage{padding-top:calc(var(--hh) + 22px)}
+  .framed .stage{padding-top:18px}
   .intro{margin-bottom:20px}
   .trust li{font-size:11.5px;padding:6px 10px}
   .card{border-radius:20px;padding:15px}
   .grid.c3,.grid.c2{grid-template-columns:1fr}
-  .opt{padding:11px}
-  .optIco{width:42px;height:42px}
-  .optIco svg{width:29px;height:29px}
+  .opt{padding:11px}.optIco{width:42px;height:42px}.optIco svg{width:29px;height:29px}
   .cardFoot .btn.ghost{padding:13px 15px}
   .cardFoot .btn.primary{padding:13px 18px;font-size:14px}
   .footHint{display:none}
   .chips{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
-  .resHead{gap:12px}
-  .resBadge{width:46px;height:46px;border-radius:14px}
-  .resBadge svg{width:23px;height:23px}
+  .seasonBtn span{display:none}
+  .resHead{gap:12px}.resBadge{width:46px;height:46px;border-radius:14px}.resBadge svg{width:23px;height:23px}
   .toasts{left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:none}
+  .framed .toasts{left:auto;right:auto;bottom:auto}
   .sendGrid{grid-template-columns:1fr 1fr}
-  .send{padding:11px;gap:9px}
-  .send .si{width:32px;height:32px}
-  .send b{font-size:13px}
-  .send span{font-size:10.5px}
+  .send{padding:11px;gap:9px}.send .si{width:32px;height:32px}.send b{font-size:13px}.send span{font-size:10.5px}
 }
-@media (max-width:400px){
-  .sendGrid{grid-template-columns:1fr}
-  .railDot span{font-size:10px}
-}
+@media (max-width:400px){.sendGrid{grid-template-columns:1fr}.railDot span{font-size:10px}}
 @media (prefers-reduced-motion:reduce){
   .mp21 *,.mp21 *::before,.mp21 *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .bg .sky .plane{display:none}
@@ -674,13 +675,11 @@ body{margin:0}
 
   <!-- ==================== SVG-СПРАЙТ ==================== -->
   <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <g id="ui" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></g>
-    </defs>
     <symbol id="u-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5L2 11l7.2 2.8L12 21.5z"/><path d="M21.5 2.5L9.2 13.8"/></symbol>
     <symbol id="u-plane-f" viewBox="0 0 24 24"><path d="M21.5 2.5L2 11l7.2 2.8L12 21.5z" fill="currentColor"/></symbol>
     <symbol id="u-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
     <symbol id="u-al" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="u-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
     <symbol id="u-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
     <symbol id="u-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 006 6l1.5-2 4 1.5v3a2 2 0 01-2.2 2A17 17 0 014.5 5.7 2 2 0 016.5 3.5z"/></symbol>
     <symbol id="u-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4.5H4a1 1 0 00-1 1v10a1 1 0 001 1h4v4l5-4h7a1 1 0 001-1v-10a1 1 0 00-1-1z"/><path d="M8 10h8M8 13h5"/></symbol>
@@ -688,6 +687,7 @@ body{margin:0}
     <symbol id="u-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
     <symbol id="u-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="M8.3 10.8l6.4-3.4M8.3 13.2l6.4 3.4"/></symbol>
     <symbol id="u-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 11-2.8-6.3"/><path d="M20.5 3.5v5h-5"/></symbol>
+    <symbol id="u-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></symbol>
     <symbol id="u-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="u-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
     <symbol id="u-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></symbol>
@@ -705,30 +705,62 @@ body{margin:0}
     <symbol id="u-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5a2 2 0 012-2h14a2 2 0 012 2V10a2 2 0 000 4v1.5a2 2 0 01-2 2H5a2 2 0 01-2-2V14a2 2 0 000-4z"/><path d="M14 6.5v11" stroke-dasharray="2 3"/></symbol>
     <symbol id="u-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.5 2.5 0 10-3.5-3.5L4.5 16.5z"/><path d="M14.5 6.5L17.5 9.5"/></symbol>
     <symbol id="u-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+    <symbol id="u-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
 
-    <!-- направления -->
+    <!-- Россия и Абхазия -->
     <symbol id="d-krasnodar" viewBox="0 0 48 48"><circle cx="35" cy="13" r="7" fill="#FFB020"/><path d="M2 33l11-13 9 11 7-8 17 10z" fill="#1E8E7E"/><path d="M2 38c5-3 8 3 13 0s8 3 13 0 8 3 13 0" stroke="#4DA3FF" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 44c5-3 8 3 13 0s8 3 13 0 8 3 13 0" stroke="#2FD4C4" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></symbol>
     <symbol id="d-kavkaz" viewBox="0 0 48 48"><circle cx="39" cy="11" r="5.5" fill="#FFB020" opacity=".9"/><path d="M2 40L16 13l10 17 6-8 14 18z" fill="#2A6F8F"/><path d="M16 13l6 10-4 2-3-3-3 3-3-2z" fill="#EAF3F8"/><path d="M32 22l5 7-3 1-2-2-2 2-2-1z" fill="#EAF3F8"/><path d="M3 41h42" stroke="#B6E82A" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="d-moscow" viewBox="0 0 48 48"><rect x="6" y="26" width="10" height="16" fill="#2A6F8F"/><rect x="32" y="22" width="10" height="20" fill="#2A6F8F"/><rect x="18" y="20" width="12" height="22" fill="#FF6A45"/><path d="M18 20l6-9 6 9z" fill="#C7452C"/><path d="M24 2l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#FFB020"/><g fill="#FFD98A"><rect x="21" y="25" width="3" height="4"/><rect x="26" y="25" width="3" height="4"/><rect x="21" y="33" width="3" height="4"/><rect x="26" y="33" width="3" height="4"/></g><path d="M2 44h44" stroke="#EAF3F8" stroke-width="2" opacity=".45"/></symbol>
     <symbol id="d-spb" viewBox="0 0 48 48"><path d="M22 40V16l2-11 2 11v24z" fill="#FFB020"/><circle cx="24" cy="4" r="2" fill="#FFD98A"/><path d="M6 40V26h8v14z" fill="#2A6F8F"/><path d="M34 40V26h8v14z" fill="#2A6F8F"/><g fill="#FFD98A"><rect x="8" y="29" width="4" height="3"/><rect x="36" y="29" width="4" height="3"/></g><path d="M2 43c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#4DA3FF" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
-    <symbol id="d-kaliningrad" viewBox="0 0 48 48"><path d="M18 42l3-24h6l3 24z" fill="#EAF3F8"/><path d="M19.6 30h8.8l.8 6h-10.4z" fill="#FF6A45"/><rect x="20" y="12" width="8" height="6" rx="1" fill="#FFB020"/><path d="M24 6l3 6h-6z" fill="#C7452C"/><path d="M30 14l12-4M30 18l12 4" stroke="#FFB020" stroke-width="2" opacity=".85" stroke-linecap="round"/><path d="M3 43h42" stroke="#B6E82A" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="d-abkhazia" viewBox="0 0 48 48"><circle cx="11" cy="12" r="6" fill="#FFB020"/><path d="M14 34L28 12l14 22z" fill="#1E8E7E"/><path d="M2 34l10-12 8 12z" fill="#2FD4C4"/><path d="M2 40c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#4DA3FF" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="d-dagestan" viewBox="0 0 48 48"><circle cx="39" cy="11" r="5" fill="#FFB020"/><path d="M2 34L14 15l10 19z" fill="#1E8E7E"/><path d="M22 34l10-15 14 15z" fill="#2A6F8F"/><rect x="18" y="22" width="9" height="12" fill="#C7452C"/><path d="M18 22l4.5-5 4.5 5z" fill="#FF6A45"/><path d="M2 40c8-3 12 3 20 0s12 3 24 0" stroke="#2FD4C4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 45h44" stroke="#E09410" stroke-width="2" opacity=".6"/></symbol>
     <symbol id="d-karelia" viewBox="0 0 48 48"><path d="M8 38l7-13 7 13z" fill="#1E8E7E"/><path d="M10 30l5-9 5 9z" fill="#2FD4C4"/><rect x="14" y="38" width="2" height="4" fill="#7A5A3A"/><path d="M26 38l7-15 7 15z" fill="#1E8E7E"/><path d="M28 29l5-10 5 10z" fill="#2FD4C4"/><rect x="32" y="38" width="2" height="4" fill="#7A5A3A"/><path d="M2 44c6-2 10 2 16 0s10 2 16 0 8 2 12 0" stroke="#4DA3FF" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="10" r="5" fill="#FFB020" opacity=".85"/></symbol>
     <symbol id="d-altai" viewBox="0 0 48 48"><path d="M2 38L18 10l16 28z" fill="#2A6F8F"/><path d="M18 10l7 12-5 2-4-3-4 3-3-2z" fill="#EAF3F8"/><path d="M30 38l8-14 8 14z" fill="#1E8E7E"/><path d="M4 44c8-4 12 2 20-2s12 2 20-2" stroke="#2FD4C4" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
     <symbol id="d-baikal" viewBox="0 0 48 48"><circle cx="38" cy="10" r="5" fill="#FFB020"/><path d="M2 24l10-8 8 6 8-8 18 10" stroke="#4DA3FF" stroke-width="2.5" fill="none" opacity=".7" stroke-linejoin="round"/><ellipse cx="24" cy="33" rx="21" ry="11" fill="#2A6F8F"/><path d="M8 31l8 3-4 4 11-2 6 4" stroke="#EAF3F8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="d-kaliningrad" viewBox="0 0 48 48"><path d="M18 42l3-24h6l3 24z" fill="#EAF3F8"/><path d="M19.6 30h8.8l.8 6h-10.4z" fill="#FF6A45"/><rect x="20" y="12" width="8" height="6" rx="1" fill="#FFB020"/><path d="M24 6l3 6h-6z" fill="#C7452C"/><path d="M30 14l12-4M30 18l12 4" stroke="#FFB020" stroke-width="2" opacity=".85" stroke-linecap="round"/><path d="M3 43h42" stroke="#B6E82A" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="d-ustyug" viewBox="0 0 48 48"><path d="M8 24l14-11 14 11z" fill="#4DA3FF"/><rect x="12" y="24" width="20" height="16" fill="#C7452C"/><rect x="19" y="30" width="7" height="10" fill="#FFD98A"/><path d="M6 24l16-13 16 13" stroke="#EAF3F8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 10v10M35 15h10M36.5 11.5l7 7M43.5 11.5l-7 7" stroke="#EAF3F8" stroke-width="1.8" stroke-linecap="round"/><path d="M2 42h44" stroke="#EAF3F8" stroke-width="3" stroke-linecap="round"/></symbol>
+
+    <!-- Море и пляж -->
     <symbol id="d-turkey" viewBox="0 0 48 48"><rect x="6" y="20" width="4" height="20" fill="#EAF3F8"/><path d="M6 20l2-6 2 6z" fill="#FF6A45"/><rect x="38" y="20" width="4" height="20" fill="#EAF3F8"/><path d="M38 20l2-6 2 6z" fill="#FF6A45"/><path d="M12 40V28a12 12 0 0124 0v12z" fill="#FFB020"/><path d="M24 11l2 5h-4z" fill="#FFD98A"/><rect x="20" y="32" width="8" height="8" rx="4" fill="#C7452C"/><path d="M2 42h44" stroke="#EAF3F8" stroke-width="2" opacity=".4"/></symbol>
     <symbol id="d-egypt" viewBox="0 0 48 48"><circle cx="37" cy="13" r="7" fill="#FF6A45"/><path d="M4 40L20 12l16 28z" fill="#FFB020"/><path d="M20 12l16 28H20z" fill="#E09410"/><path d="M28 40l10-16 10 16z" fill="#FFD98A"/><path d="M3 42h42" stroke="#C7452C" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="d-uae" viewBox="0 0 48 48"><path d="M22 42V10l4-8 4 8v32z" fill="#4DA3FF"/><rect x="10" y="22" width="9" height="20" fill="#2A6F8F"/><rect x="33" y="16" width="8" height="26" fill="#2A6F8F"/><g fill="#FFD98A" opacity=".9"><rect x="24" y="15" width="4" height="3"/><rect x="24" y="22" width="4" height="3"/><rect x="24" y="29" width="4" height="3"/><rect x="12" y="27" width="5" height="3"/><rect x="35" y="22" width="4" height="3"/></g><path d="M2 44h44" stroke="#2FD4C4" stroke-width="2.5" opacity=".7"/></symbol>
-    <symbol id="d-abkhazia" viewBox="0 0 48 48"><circle cx="11" cy="12" r="6" fill="#FFB020"/><path d="M14 34L28 12l14 22z" fill="#1E8E7E"/><path d="M2 34l10-12 8 12z" fill="#2FD4C4"/><path d="M2 40c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#4DA3FF" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
-    <symbol id="d-maldives" viewBox="0 0 48 48"><circle cx="39" cy="11" r="6" fill="#FFB020"/><path d="M12 26l12-9 12 9z" fill="#C7452C"/><rect x="15" y="26" width="18" height="10" fill="#F5EFE3"/><path d="M17 36v6M31 36v6M24 36v6" stroke="#7A5A3A" stroke-width="2.5"/><path d="M2 43c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#2FD4C4" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
-    <symbol id="d-srilanka" viewBox="0 0 48 48"><path d="M14 40a10 10 0 0120 0z" fill="#F5EFE3"/><rect x="22" y="20" width="4" height="8" fill="#FFB020"/><path d="M24 12l2 8h-4z" fill="#FFB020"/><path d="M7 40c0-10 1-16 3-20" stroke="#7A5A3A" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 20c-4-4-8-4-9-1 4-1 7 1 9 3zM10 20c4-4 8-3 9 0-4-1-7 1-9 2zM10 20c0-5 3-8 6-8-3 2-4 5-4 8z" fill="#1E8E7E"/><path d="M2 43h44" stroke="#FFB020" stroke-width="2.5" opacity=".6"/></symbol>
+    <symbol id="d-tunisia" viewBox="0 0 48 48"><rect x="12" y="20" width="20" height="20" fill="#F5EFE3"/><path d="M22 10a8 8 0 018 10H14a8 8 0 018-10z" fill="#4DA3FF"/><rect x="19" y="28" width="6" height="12" rx="3" fill="#2A6F8F"/><rect x="34" y="26" width="8" height="14" fill="#F5EFE3"/><path d="M34 26l4-5 4 5z" fill="#4DA3FF"/><path d="M2 43c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#2FD4C4" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="d-oman" viewBox="0 0 48 48"><rect x="6" y="20" width="22" height="20" fill="#E09410"/><g fill="#FFB020"><rect x="6" y="16" width="5" height="4"/><rect x="14" y="16" width="5" height="4"/><rect x="22" y="16" width="6" height="4"/></g><rect x="14" y="28" width="6" height="12" rx="3" fill="#7A5A3A"/><path d="M34 40V22l10 15z" fill="#F5EFE3"/><path d="M30 40h16l-3 4H33z" fill="#C7452C"/><path d="M2 45h44" stroke="#2FD4C4" stroke-width="2.5" opacity=".7"/></symbol>
+    <symbol id="d-qatar" viewBox="0 0 48 48"><path d="M14 42V14l5-6 5 6v28z" fill="#4DA3FF"/><rect x="26" y="20" width="7" height="22" fill="#2A6F8F"/><rect x="5" y="26" width="7" height="16" fill="#2A6F8F"/><g fill="#FFD98A"><rect x="16" y="18" width="6" height="3"/><rect x="16" y="26" width="6" height="3"/><rect x="28" y="26" width="3" height="3"/><rect x="7" y="30" width="3" height="3"/></g><path d="M36 40V26l8 13z" fill="#F5EFE3"/><path d="M2 43h44" stroke="#2FD4C4" stroke-width="2.5" opacity=".7"/></symbol>
+    <symbol id="d-montenegro" viewBox="0 0 48 48"><path d="M2 32L14 12l12 20z" fill="#1E8E7E"/><path d="M22 32l10-16 14 16z" fill="#2A6F8F"/><ellipse cx="24" cy="38" rx="12" ry="5" fill="#E09410"/><rect x="20" y="30" width="8" height="8" fill="#F5EFE3"/><path d="M20 30l4-5 4 5z" fill="#C7452C"/><path d="M2 44c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#4DA3FF" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+
+    <!-- Азия и экзотика -->
     <symbol id="d-thailand" viewBox="0 0 48 48"><path d="M24 4l3 9h-6z" fill="#FFB020"/><path d="M10 25l14-11 14 11z" fill="#C7452C"/><path d="M5 35l19-10 19 10z" fill="#FF6A45"/><rect x="14" y="35" width="20" height="7" fill="#FFD98A"/><path d="M2 44h44" stroke="#FFB020" stroke-width="2.5" opacity=".7"/></symbol>
     <symbol id="d-vietnam" viewBox="0 0 48 48"><path d="M3 31c2-10 6-15 8-15s6 5 8 15z" fill="#1E8E7E"/><path d="M21 31c2-13 6-19 9-19s7 6 9 19z" fill="#2FD4C4"/><path d="M14 40h20l-4 5H18z" fill="#C7452C"/><path d="M24 40V26l8 9z" fill="#FF6A45"/><path d="M2 45c6-2 10 2 16 0s10 2 16 0 8 2 12 0" stroke="#4DA3FF" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
     <symbol id="d-hainan" viewBox="0 0 48 48"><circle cx="37" cy="12" r="7" fill="#FF6A45"/><path d="M16 40c0-12 2-18 4-22" stroke="#7A5A3A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 18c-6-5-12-4-14 0 5-2 10 0 13 3zM20 18c6-5 12-4 14 0-5-2-10 0-13 3zM20 18c-1-7 2-11 6-12-3 4-4 8-3 12z" fill="#1E8E7E"/><path d="M2 43c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#2FD4C4" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="d-srilanka" viewBox="0 0 48 48"><path d="M14 40a10 10 0 0120 0z" fill="#F5EFE3"/><rect x="22" y="20" width="4" height="8" fill="#FFB020"/><path d="M24 12l2 8h-4z" fill="#FFB020"/><path d="M7 40c0-10 1-16 3-20" stroke="#7A5A3A" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 20c-4-4-8-4-9-1 4-1 7 1 9 3zM10 20c4-4 8-3 9 0-4-1-7 1-9 2zM10 20c0-5 3-8 6-8-3 2-4 5-4 8z" fill="#1E8E7E"/><path d="M2 43h44" stroke="#FFB020" stroke-width="2.5" opacity=".6"/></symbol>
     <symbol id="d-bali" viewBox="0 0 48 48"><circle cx="24" cy="15" r="6" fill="#FFB020"/><path d="M6 42l4-26 6 4v22z" fill="#C7452C"/><path d="M42 42l-4-26-6 4v22z" fill="#C7452C"/><path d="M10 17l6 4M38 17l-6 4" stroke="#FFB020" stroke-width="2"/><path d="M2 44h44" stroke="#FFD98A" stroke-width="2.5" opacity=".6"/></symbol>
     <symbol id="d-goa" viewBox="0 0 48 48"><circle cx="22" cy="26" r="12" fill="#FF6A45"/><path d="M2 33h40" stroke="#FFB020" stroke-width="2" opacity=".65"/><path d="M35 42c0-10-2-16-4-20" stroke="#7A5A3A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M31 22c-5-4-10-3-12 1 4-2 8-1 11 2zM31 22c5-4 10-3 12 1-4-2-8-1-11 2z" fill="#1E8E7E"/><path d="M2 43c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#2FD4C4" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="d-tanzania" viewBox="0 0 48 48"><circle cx="36" cy="14" r="8" fill="#FF6A45"/><path d="M14 40V21" stroke="#7A5A3A" stroke-width="3"/><path d="M3 21c4-8 20-10 26-3-8-3-19-2-26 3z" fill="#1E8E7E"/><path d="M14 26l-6-4M14 25l7-5" stroke="#7A5A3A" stroke-width="2" stroke-linecap="round"/><path d="M2 43c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#2FD4C4" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="d-maldives" viewBox="0 0 48 48"><circle cx="39" cy="11" r="6" fill="#FFB020"/><path d="M12 26l12-9 12 9z" fill="#C7452C"/><rect x="15" y="26" width="18" height="10" fill="#F5EFE3"/><path d="M17 36v6M31 36v6M24 36v6" stroke="#7A5A3A" stroke-width="2.5"/><path d="M2 43c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#2FD4C4" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="d-mauritius" viewBox="0 0 48 48"><circle cx="40" cy="10" r="5" fill="#FFB020"/><path d="M4 32l13-19 11 19z" fill="#1E8E7E"/><path d="M26 32l8-12 10 12z" fill="#2A6F8F"/><path d="M2 36c8-3 12 3 20 0s12 3 24 0" stroke="#2FD4C4" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M2 43c8-3 12 3 20 0s12 3 24 0" stroke="#4DA3FF" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="d-indonesia" viewBox="0 0 48 48"><path d="M8 36L22 12l14 24z" fill="#2A6F8F"/><path d="M18 18l4-6 4 6-4 2z" fill="#FF6A45"/><path d="M22 8c2-3 5-3 6-1-2 0-3 1-4 3z" fill="#9FB7C7"/><path d="M2 40c8-2 12 2 20 0s12 2 24 0" stroke="#B6E82A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 45c8-2 12 2 20 0s12 2 24 0" stroke="#2FD4C4" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="d-malaysia" viewBox="0 0 48 48"><path d="M14 42V16l4-6 4 6v26z" fill="#4DA3FF"/><path d="M26 42V16l4-6 4 6v26z" fill="#4DA3FF"/><path d="M18 6v4M30 6v4" stroke="#EAF3F8" stroke-width="2"/><path d="M18 27h12" stroke="#FFB020" stroke-width="2.5"/><g fill="#FFD98A"><rect x="16" y="20" width="4" height="2"/><rect x="28" y="20" width="4" height="2"/><rect x="16" y="33" width="4" height="2"/><rect x="28" y="33" width="4" height="2"/></g><path d="M2 44h44" stroke="#2FD4C4" stroke-width="2.5" opacity=".7"/></symbol>
+    <symbol id="d-seychelles" viewBox="0 0 48 48"><circle cx="39" cy="11" r="6" fill="#FFB020"/><path d="M6 38c-2-8 4-13 8-11s4 9 2 11z" fill="#7A5A3A"/><path d="M18 38c-2-10 6-15 10-12s3 10 1 12z" fill="#8B6B45"/><path d="M34 38V24" stroke="#7A5A3A" stroke-width="2.5"/><path d="M34 24c-5-4-9-3-10 0 4-1 7 0 9 2zM34 24c5-4 9-3 10 0-4-1-7 0-9 2z" fill="#1E8E7E"/><path d="M2 42c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#2FD4C4" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="d-singapore" viewBox="0 0 48 48"><rect x="8" y="20" width="6" height="22" fill="#4DA3FF"/><rect x="17" y="20" width="6" height="22" fill="#4DA3FF"/><rect x="26" y="20" width="6" height="22" fill="#4DA3FF"/><path d="M6 18h28l-4-5H10z" fill="#FFB020"/><path d="M40 42V26" stroke="#B6E82A" stroke-width="2.5"/><path d="M34 26c2-6 10-6 12 0-3-2-9-2-12 0z" fill="#B6E82A"/><path d="M2 44h44" stroke="#2FD4C4" stroke-width="2.5" opacity=".7"/></symbol>
+    <symbol id="d-philippines" viewBox="0 0 48 48"><circle cx="39" cy="12" r="6" fill="#FFB020"/><path d="M4 30c2-8 6-12 8-12s6 4 8 12z" fill="#1E8E7E"/><path d="M22 30c2-6 5-9 7-9s5 3 7 9z" fill="#2FD4C4"/><path d="M12 38h24l-4 5H16z" fill="#C7452C"/><path d="M8 36h32" stroke="#7A5A3A" stroke-width="2" stroke-linecap="round"/><path d="M24 38V26l7 9z" fill="#F5EFE3"/><path d="M2 45c6-2 10 2 16 0s10 2 16 0 8 2 12 0" stroke="#4DA3FF" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+
+    <!-- Экскурсии за границу -->
+    <symbol id="d-china" viewBox="0 0 48 48"><path d="M2 34l12-10 10 6 10-10 12 6" stroke="#C7452C" stroke-width="5" fill="none" stroke-linejoin="round"/><rect x="10" y="18" width="8" height="10" fill="#FF6A45"/><rect x="30" y="14" width="8" height="10" fill="#FF6A45"/><g fill="#FFD98A"><rect x="10" y="15" width="2" height="3"/><rect x="14" y="15" width="2" height="3"/><rect x="30" y="11" width="2" height="3"/><rect x="34" y="11" width="2" height="3"/></g><path d="M2 42h44" stroke="#B6E82A" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="d-korea" viewBox="0 0 48 48"><path d="M3 26l15-9 15 9z" fill="#C7452C"/><rect x="8" y="26" width="20" height="14" fill="#E09410"/><rect x="14" y="30" width="8" height="10" fill="#7A5A3A"/><path d="M38 40V19" stroke="#4DA3FF" stroke-width="3"/><rect x="34" y="12" width="8" height="7" rx="2" fill="#4DA3FF"/><path d="M38 6v6" stroke="#EAF3F8" stroke-width="2"/><path d="M2 43h44" stroke="#B6E82A" stroke-width="2.5" opacity=".8"/></symbol>
+    <symbol id="d-japan" viewBox="0 0 48 48"><circle cx="37" cy="12" r="6" fill="#FF4D9D"/><path d="M18 34L30 14l12 20z" fill="#2A6F8F"/><path d="M30 14l5 8-3 1-2-2-2 2-3-1z" fill="#EAF3F8"/><path d="M3 20h23M5 24h19" stroke="#FF6A45" stroke-width="3" stroke-linecap="round"/><path d="M9 20v20M21 20v20" stroke="#FF6A45" stroke-width="3"/><path d="M2 42h44" stroke="#EAF3F8" stroke-width="2" opacity=".4"/></symbol>
+    <symbol id="d-india" viewBox="0 0 48 48"><path d="M24 10c6 4 8 8 8 12H16c0-4 2-8 8-12z" fill="#F5EFE3"/><rect x="14" y="22" width="20" height="18" fill="#F5EFE3"/><path d="M24 6v4" stroke="#FFB020" stroke-width="2"/><rect x="6" y="18" width="4" height="22" fill="#E3EBF1"/><rect x="38" y="18" width="4" height="22" fill="#E3EBF1"/><path d="M21 30a3 3 0 016 0v10h-6z" fill="#2A6F8F"/><path d="M2 42h44" stroke="#FFB020" stroke-width="2.5" opacity=".7"/></symbol>
+    <symbol id="d-kenya" viewBox="0 0 48 48"><circle cx="37" cy="13" r="7" fill="#FF6A45"/><path d="M2 36c8-7 16-7 24 0z" fill="#E09410"/><path d="M16 36V20" stroke="#7A5A3A" stroke-width="3"/><path d="M4 20c4-8 20-9 26-2-8-3-18-2-26 2z" fill="#1E8E7E"/><path d="M30 40h10l-2-7h-6z" fill="#7A5A3A"/><path d="M2 42h44" stroke="#B6E82A" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="d-sar" viewBox="0 0 48 48"><circle cx="40" cy="11" r="5" fill="#FFB020"/><path d="M4 34l6-14h24l6 14z" fill="#2A6F8F"/><path d="M10 20h24" stroke="#EAF3F8" stroke-width="3" stroke-linecap="round"/><path d="M2 38c8-3 12 3 20 0s12 3 24 0" stroke="#4DA3FF" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M2 44c8-3 12 3 20 0s12 3 24 0" stroke="#2FD4C4" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="d-madagascar" viewBox="0 0 48 48"><circle cx="39" cy="12" r="6" fill="#FF6A45"/><path d="M18 42c-2-10-2-18 0-22h8c2 4 2 12 0 22z" fill="#7A5A3A"/><path d="M22 20c-6-4-12-3-14 1 5-2 10-1 13 2zM22 20c6-4 12-3 14 1-5-2-10-1-13 2zM22 18c0-5 3-8 6-8-3 3-4 6-3 8z" fill="#1E8E7E"/><path d="M2 43h44" stroke="#E09410" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="d-morocco" viewBox="0 0 48 48"><path d="M10 42V22a14 14 0 0128 0v20z" fill="#C7452C"/><path d="M18 42V28a6 6 0 0112 0v14z" fill="#FFB020"/><circle cx="24" cy="21" r="3.5" fill="#FFD98A"/><path d="M2 44c10-4 16 2 24-2s12 2 20-2" stroke="#E09410" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 6l1.5 3.5L45 11l-3.5 1.5L40 16l-1.5-3.5L35 11l3.5-1.5z" fill="#B6E82A"/></symbol>
+    <symbol id="d-uzbekistan" viewBox="0 0 48 48"><rect x="10" y="18" width="28" height="24" fill="#E09410"/><path d="M18 42V29a6 6 0 0112 0v13z" fill="#2A6F8F"/><path d="M24 8c5 3 7 6 7 10H17c0-4 2-7 7-10z" fill="#2FD4C4"/><rect x="4" y="22" width="4" height="20" fill="#FFB020"/><rect x="40" y="22" width="4" height="20" fill="#FFB020"/><path d="M2 44h44" stroke="#F5EFE3" stroke-width="2" opacity=".5"/></symbol>
+    <symbol id="d-armenia" viewBox="0 0 48 48"><path d="M2 30L16 10l12 20z" fill="#2A6F8F"/><path d="M16 10l6 9-4 1-2-2-3 2-3-1z" fill="#EAF3F8"/><path d="M26 30l8-12 10 12z" fill="#1E8E7E"/><rect x="18" y="30" width="12" height="12" fill="#C7452C"/><path d="M24 22l6 8H18z" fill="#FF6A45"/><path d="M2 44h44" stroke="#B6E82A" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="d-azerbaijan" viewBox="0 0 48 48"><path d="M12 42c-4-12 2-22 6-26 0 8 4 10 4 16s-4 10-10 10z" fill="#4DA3FF"/><path d="M24 42c-4-14 2-24 6-28 0 8 4 10 4 17s-4 11-10 11z" fill="#2FD4C4"/><path d="M36 42c-3-10 1-18 4-21 0 6 3 8 3 13s-3 8-7 8z" fill="#4DA3FF"/><path d="M2 44h44" stroke="#FFB020" stroke-width="2.5" opacity=".8"/></symbol>
+
     <symbol id="d-unsure" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#FF4D9D" stroke-width="2.5"/><path d="M32 16l-6 12-12 6 6-12z" fill="#FFB020"/><circle cx="24" cy="24" r="2.6" fill="#EAF3F8"/></symbol>
 
-    <!-- типы отелей -->
+    <!-- Типы отелей -->
     <symbol id="h-city" viewBox="0 0 48 48"><rect x="6" y="16" width="12" height="26" rx="2" fill="#4DA3FF"/><rect x="20" y="8" width="10" height="34" rx="2" fill="#2A6F8F"/><rect x="32" y="22" width="10" height="20" rx="2" fill="#2FD4C4"/><g fill="#04121d" opacity=".55"><rect x="9" y="20" width="3" height="3"/><rect x="14" y="20" width="3" height="3"/><rect x="9" y="27" width="3" height="3"/><rect x="14" y="27" width="3" height="3"/><rect x="23" y="13" width="4" height="3"/><rect x="23" y="20" width="4" height="3"/><rect x="23" y="27" width="4" height="3"/><rect x="35" y="27" width="4" height="3"/></g><path d="M2 44h44" stroke="#EAF3F8" stroke-width="2" opacity=".4"/></symbol>
     <symbol id="h-beach" viewBox="0 0 48 48"><circle cx="39" cy="10" r="6" fill="#FFB020"/><path d="M8 24a16 16 0 0132 0z" fill="#FF6A45"/><path d="M24 8c-4 0-8 7-8 16h8z" fill="#FFD98A"/><path d="M24 24v15" stroke="#7A5A3A" stroke-width="2.5" stroke-linecap="round"/><path d="M2 42c6-3 9 3 15 0s9 3 15 0 8 3 14 0" stroke="#2FD4C4" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
     <symbol id="h-party" viewBox="0 0 48 48"><path d="M24 4v5" stroke="#EAF3F8" stroke-width="2"/><circle cx="24" cy="22" r="13" fill="#FF4D9D"/><g stroke="#04121d" stroke-width="1.2" opacity=".45" fill="none"><path d="M11 22h26M13 15h22M13 29h22M24 9v26M17 10.5v23M31 10.5v23"/></g><path d="M7 41l4-6M41 41l-4-6M24 43v-5" stroke="#FFB020" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="12" r="2" fill="#B6E82A"/><circle cx="41" cy="14" r="2.5" fill="#4DA3FF"/></symbol>
@@ -747,22 +779,17 @@ body{margin:0}
     <svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
       <path id="arc1" class="arc" d="M-80 660 C 320 420, 880 340, 1520 120"/>
       <path id="arc2" class="arc" d="M-80 200 C 400 120, 900 520, 1520 700" style="animation-delay:-1.4s"/>
-      <g class="plane" fill="#FFB020" opacity=".85">
-        <path d="M-9 -6 L11 0 L-9 6 L-5 0 Z"/>
-        <animateMotion dur="30s" repeatCount="indefinite" rotate="auto" href="#arc1" xlink:href="#arc1"><mpath href="#arc1" xlink:href="#arc1"/></animateMotion>
-      </g>
-      <g class="plane" fill="#2FD4C4" opacity=".7">
-        <path d="M-7 -5 L9 0 L-7 5 L-4 0 Z"/>
-        <animateMotion dur="42s" begin="-8s" repeatCount="indefinite" rotate="auto" href="#arc2" xlink:href="#arc2"><mpath href="#arc2" xlink:href="#arc2"/></animateMotion>
-      </g>
+      <g class="plane" fill="#FFB020" opacity=".85"><path d="M-9 -6 L11 0 L-9 6 L-5 0 Z"/>
+        <animateMotion dur="30s" repeatCount="indefinite" rotate="auto"><mpath href="#arc1" xlink:href="#arc1"/></animateMotion></g>
+      <g class="plane" fill="#2FD4C4" opacity=".7"><path d="M-7 -5 L9 0 L-7 5 L-4 0 Z"/>
+        <animateMotion dur="42s" begin="-8s" repeatCount="indefinite" rotate="auto"><mpath href="#arc2" xlink:href="#arc2"/></animateMotion></g>
     </svg>
-    <div class="grain"></div>
-    <div class="vig"></div>
+    <div class="grain"></div><div class="vig"></div>
   </div>
 
   <!-- ==================== ШАПКА ==================== -->
   <header class="topbar" id="topbar">
-    <a class="brand" href="#top" data-scroll>
+    <a class="brand" href="https://xn--21-6kc1cvaaoh7b.xn--p1ai/" target="_top" title="На главную страницу маршрут21.рф">
       <span class="mark"><svg><use href="#u-plane-f"/></svg></span>
       <span><b>Маршрут построен 21</b><span>Чебоксары · турагентство</span></span>
     </a>
@@ -771,7 +798,7 @@ body{margin:0}
       <p><b>Лидия и Ольга</b>турэксперты · ответим в ближайшее время</p>
     </div>
     <div class="topActions">
-      <a class="telbtn" href="tel:+79320629616"><svg><use href="#u-phone"/></svg><span>+7 932 062-96-16</span></a>
+      <a class="telbtn" href="tel:+79320629616" target="_top"><svg><use href="#u-phone"/></svg><span>+7 932 062-96-16</span></a>
       <button class="maxbtn" type="button" data-send="max"><svg><use href="#u-chat"/></svg><span>Написать в MAX</span></button>
       <button class="iconbtn" type="button" id="resetBtn" title="Начать заново" aria-label="Начать заново"><svg><use href="#u-refresh"/></svg></button>
     </div>
@@ -783,11 +810,11 @@ body{margin:0}
     <section class="intro">
       <span class="eyebrow"><i></i>маршрут21.рф · подбор тура онлайн</span>
       <h1>Соберём ваш <em>маршрут</em><br>за 8 коротких шагов</h1>
-      <p class="lede">Отметьте, куда хотите — от Сочи и Кавказа до Москвы, Питера и Турции. Лидия и Ольга сравнят туроператоров и пришлют 3–5 живых вариантов с ценами. Бесплатно и без обязательств.</p>
+      <p class="lede">От Сочи и Кавказа до Занзибара, Японии и Мальдив. Лидия и Ольга сравнят туроператоров и пришлют 3–5 живых вариантов с ценами. <b>Подбор — 3 000 ₽</b>, при покупке тура эта сумма входит в его стоимость.</p>
       <ul class="trust">
         <li><svg><use href="#u-shield"/></svg>Реестр турагентов РТА 0044374</li>
-        <li><svg><use href="#u-spark"/></svg>Подбор бесплатный</li>
-        <li><svg><use href="#u-clock"/></svg>Ответим в ближайшее время</li>
+        <li><svg><use href="#u-wallet"/></svg>Подбор 3 000 ₽ · входит в цену тура</li>
+        <li><svg><use href="#u-doc"/></svg>Договор и кассовый чек</li>
         <li><svg><use href="#u-pin"/></svg>Чебоксары, Ф. Энгельса, 11к1, оф. 3</li>
       </ul>
     </section>
@@ -799,17 +826,13 @@ body{margin:0}
       <button class="rbtn ghost" type="button" id="resumeReset">Начать заново</button>
     </div>
 
-    <noscript>
-      <div class="noscript">Для онлайн-подбора тура включите JavaScript или просто позвоните нам: <a href="tel:+79320629616">+7 932 062-96-16</a>. Лидия и Ольга подберут тур голосом за 5 минут.</div>
-    </noscript>
+    <noscript><div class="noscript">Для онлайн-подбора тура включите JavaScript или просто позвоните нам: <a href="tel:+79320629616">+7 932 062-96-16</a>. Лидия и Ольга подберут тур голосом за 5 минут.</div></noscript>
 
-    <div class="layout">
+    <div class="layout" id="layout">
       <!-- ============ КВИЗ ============ -->
       <section class="card" id="card" aria-label="Подбор тура по шагам">
         <div class="railScroll" id="railScroll">
-          <div class="rail" id="rail">
-            <span class="railPlane" id="railPlane"><svg><use href="#u-plane-f"/></svg></span>
-          </div>
+          <div class="rail" id="rail"><span class="railPlane" id="railPlane"><svg><use href="#u-plane-f"/></svg></span></div>
         </div>
 
         <div class="stepsWrap" id="stepsWrap">
@@ -823,13 +846,22 @@ body{margin:0}
             <div class="dirTools">
               <div class="search">
                 <svg><use href="#u-search"/></svg>
-                <input type="text" id="dirSearch" inputmode="search" placeholder="Сочи, горы, море, без визы…" aria-label="Поиск направления" autocomplete="off">
+                <input type="text" id="dirSearch" inputmode="search" placeholder="Сочи, сафари, горы, без визы, Япония…" aria-label="Поиск направления" autocomplete="off">
                 <button class="clr" type="button" id="dirSearchClear" hidden aria-label="Очистить поиск"><svg><use href="#u-close"/></svg></button>
               </div>
-              <div class="filters" id="dirFilters" role="tablist" aria-label="Группы направлений"></div>
             </div>
+            <div class="seasonRow">
+              <button class="seasonBtn" type="button" id="seasonBtn" title="Порядок блоков меняется по сезону. Нажмите, чтобы переключить вручную">
+                <svg><use href="#u-swap"/></svg>
+                <span><b>Сезон: Зима</b><span>сначала Азия и тёплое море</span></span>
+                <i>авто</i>
+              </button>
+              <button class="miniBtn" type="button" id="expandAll">Развернуть все</button>
+            </div>
+            <div class="filters" id="dirFilters" role="tablist" aria-label="Группы направлений"></div>
+            <p class="searchHint" id="searchHint" hidden>Ищем по всем направлениям сразу — фильтр групп временно отключён.</p>
             <div class="selRow" id="dirSelected" hidden></div>
-            <div class="grid c3" id="dirGrid" role="group" aria-label="Направления"></div>
+            <div id="dirGrid"></div>
             <div class="empty" id="dirEmpty" hidden>
               <p>Такого направления в списке нет — но мы возим и туда. Напишите нам, подберём вручную.</p>
               <div class="row">
@@ -837,6 +869,7 @@ body{margin:0}
                 <button class="btn primary" type="button" data-send="max" style="margin:0">Спросить в MAX</button>
               </div>
             </div>
+            <div class="note"><svg><use href="#u-info"/></svg><span>Визовые правила, стыковки и расписания меняются — <b>актуальные условия проверяем на ваши даты</b> перед бронированием.</span></div>
             <p class="err" data-err="1" hidden><svg><use href="#u-info"/></svg><span></span></p>
           </section>
 
@@ -852,7 +885,7 @@ body{margin:0}
               <span>Ваш город вылета</span>
               <input type="text" id="cityOther" placeholder="Например, Уфа или Йошкар-Ола" maxlength="40" autocomplete="off">
             </label>
-            <div class="note"><svg><use href="#u-info"/></svg><span><b>Нижний Новгород</b> — теперь в списке: из Стригино больше прямых чартеров, чем из Чебоксар. Часто тур оттуда дешевле даже с дорогой до аэропорта. Посчитаем оба варианта.</span></div>
+            <div class="note"><svg><use href="#u-info"/></svg><span><b>Нижний Новгород</b> — теперь в списке: чартеры до Турции и Египта. Иногда дешевле, чем из Казани.</span></div>
             <p class="err" data-err="2" hidden><svg><use href="#u-info"/></svg><span></span></p>
           </section>
 
@@ -861,7 +894,7 @@ body{margin:0}
             <div class="stepHead">
               <span class="stepNum">Шаг <b>03</b> / 08</span>
               <h2 id="t3">Когда и на сколько?</h2>
-              <p class="stepSub">Даты могут быть примерными — мы проверим соседние дни и найдём самый дешёвый вылет.</p>
+              <p class="stepSub">Даты могут быть примерными — мы проверим соседние дни и найдём самый выгодный и удобный вылет.</p>
             </div>
             <div class="blockLabel"><svg><use href="#u-cal"/></svg>Месяц поездки</div>
             <div class="chips" id="monthGrid" role="radiogroup" aria-label="Месяц поездки"></div>
@@ -875,12 +908,9 @@ body{margin:0}
               </div>
               <div class="panel">
                 <div class="pTitle"><svg><use href="#u-cal"/></svg>Точная дата <em style="font-style:normal;color:var(--dim);font-weight:400">— если знаете</em></div>
-                <label class="field" style="margin:0">
-                  <input type="date" id="exactDate" aria-label="Точная дата вылета">
-                </label>
+                <label class="field" style="margin:0"><input type="date" id="exactDate" aria-label="Точная дата вылета"></label>
                 <button class="toggle" type="button" id="flexToggle" role="switch" aria-checked="true">
-                  <span class="sw"></span>
-                  <span><b>Гибкие даты ±3 дня</b><span>Проверим соседние вылеты — так дешевле</span></span>
+                  <span class="sw"></span><span><b>Гибкие даты ±3 дня</b><span>Проверим соседние вылеты — так дешевле</span></span>
                 </button>
               </div>
             </div>
@@ -929,7 +959,7 @@ body{margin:0}
               <p class="stepSub">Выберите до двух форматов — например «пляжный + семейный» или «городской + тусовочный».</p>
             </div>
             <div class="grid c2" id="typeGrid" role="group" aria-label="Тип отеля"></div>
-            <div class="note"><svg><use href="#u-spark"/></svg><span><b>Городской</b> — центр и прогулки, <b>пляжный</b> — море в шаге, <b>тусовочный</b> — бич-клубы и музыка. Это не звёзды, а характер отеля: пятёрка тоже бывает тихой или, наоборот, громкой.</span></div>
+            <div class="note"><svg><use href="#u-spark"/></svg><span><b>Городской</b> — центр и прогулки, <b>пляжный</b> — море совсем рядом, <b>тусовочный</b> — бич-клубы и музыка. Это не звёзды, а характер отеля: пятёрка тоже бывает тихой или, наоборот, громкой и тусовочной.</span></div>
             <p class="err" data-err="5" hidden><svg><use href="#u-info"/></svg><span></span></p>
           </section>
 
@@ -956,19 +986,15 @@ body{margin:0}
               <p class="stepSub">Сумма на всех, вместе с дорогой. Мы не «дотягиваем» до бюджета — мы укладываемся в него.</p>
             </div>
             <div class="panel">
-              <div class="rngHead">
-                <b id="budgetVal">150 000 ₽</b>
-                <span id="budgetPer">≈ 75 000 ₽ на человека</span>
-              </div>
+              <div class="rngHead"><b id="budgetVal">150 000 ₽</b><span id="budgetPer">≈ 75 000 ₽ на человека</span></div>
               <input class="rng" type="range" id="budgetRange" min="40000" max="800000" step="10000" value="150000" aria-label="Бюджет поездки в рублях">
               <div class="rngScale"><span>40 тыс</span><span>400 тыс</span><span>800 тыс</span></div>
               <div class="presets" id="budgetPresets" style="margin:14px 0 0"></div>
               <button class="toggle" type="button" id="budgetUnknown" role="switch" aria-checked="false">
-                <span class="sw"></span>
-                <span><b>Пока не знаю бюджет</b><span>Пришлём три варианта: экономный, оптимальный и «вау»</span></span>
+                <span class="sw"></span><span><b>Пока не знаю бюджет</b><span>Пришлём три варианта: экономный, оптимальный и «вау»</span></span>
               </button>
             </div>
-            <div class="note"><svg><use href="#u-wallet"/></svg><span>Оплата — напрямую туроператору по договору. Наша комиссия уже в цене тура: для вас подбор и сопровождение <b>бесплатны</b>. Возможна оплата частями — спросите нас.</span></div>
+            <div class="note money"><svg><use href="#u-wallet"/></svg><span>Оплата — напрямую на расчётный счёт турагентства по договору, <b>кассовый чек</b>. Оплата с организации — предоставим акт выполненных работ. Наша комиссия уже в цене тура. <b>Подбор — 3 000 ₽</b>, при покупке тура данная сумма входит в стоимость. Возможна оплата в рассрочку — спросите нас.</span></div>
             <p class="err" data-err="7" hidden><svg><use href="#u-info"/></svg><span></span></p>
           </section>
 
@@ -977,7 +1003,7 @@ body{margin:0}
             <div class="stepHead">
               <span class="stepNum">Шаг <b>08</b> / 08</span>
               <h2 id="t8">Куда прислать подборку?</h2>
-              <p class="stepSub">Никакого спама и рассылок. Только ваши варианты тура — и живые Лидия с Ольгой на связи.</p>
+              <p class="stepSub">Никакого спама и рассылок без вашего согласия. Только ваши варианты тура — и живые Лидия с Ольгой на связи.</p>
             </div>
             <div class="row2">
               <label class="field"><span>Как к вам обращаться</span><input type="text" id="fName" placeholder="Например, Анна" maxlength="40" autocomplete="given-name"></label>
@@ -991,14 +1017,15 @@ body{margin:0}
               <label class="cbox" for="fConsent" aria-hidden="true"></label>
               <p><label for="fConsent">Согласен(на) на</label> <button type="button" class="linkish" id="consentOpen">обработку персональных данных</button> <label for="fConsent">и получение подборки тура от ИП Емельянова Л. С.</label></p>
             </div>
+            <div class="note money"><svg><use href="#u-wallet"/></svg><span><b>Подбор — 3 000 ₽.</b> При покупке тура эта сумма входит в его стоимость. Оплата на расчётный счёт по договору, кассовый чек; для организаций — акт выполненных работ.</span></div>
             <p class="err" data-err="8" hidden><svg><use href="#u-info"/></svg><span></span></p>
           </section>
 
-          <!-- ШАГ 9: РЕЗУЛЬТАТ -->
-          <section class="step" data-step="9" role="group" aria-labelledby="t9">
-            <div id="resultBox"></div>
-          </section>
+          <!-- ШАГ 9 -->
+          <section class="step" data-step="9" role="group" aria-labelledby="t9"><div id="resultBox"></div></section>
         </div>
+
+        <div class="inlinePanel" id="inlinePanel" hidden></div>
 
         <div class="cardFoot" id="cardFoot">
           <button class="btn ghost" type="button" id="backBtn"><svg><use href="#u-al"/></svg>Назад</button>
@@ -1014,10 +1041,7 @@ body{margin:0}
             <div class="pass" id="pass">
               <div class="passMain">
                 <div class="passStripe"></div>
-                <div class="passTop">
-                  <span class="bp">BOARDING PASS</span>
-                  <span class="lg"><i><svg><use href="#u-plane-f"/></svg></i>маршрут21.рф</span>
-                </div>
+                <div class="passTop"><span class="bp">BOARDING PASS</span><span class="lg"><i><svg><use href="#u-plane-f"/></svg></i>маршрут21.рф</span></div>
                 <div class="passRoute">
                   <span class="pt"><span class="code" id="passFrom">CSY</span><span class="nm" id="passFromName">Чебоксары</span></span>
                   <span class="passPath"><svg><use href="#u-plane-f"/></svg></span>
@@ -1029,15 +1053,14 @@ body{margin:0}
                   <span class="pf" id="pfPax"><u>PAX / ГОСТИ</u><b id="passPax">2 взр</b></span>
                   <span class="pf empty" id="pfHotel"><u>HOTEL / ФОРМАТ</u><b id="passHotel">— —</b></span>
                   <span class="pf" id="pfClass"><u>CLASS / УРОВЕНЬ</u><b id="passClass">4★</b></span>
-                  <span class="pf" id="pfMeal"><u>MEAL / ПИТАНИЕ</u><b id="passMeal">Не важно</b></span>
+                  <span class="pf" id="pfMeal"><u>MEAL / ПИТАНИЕ</u><b id="passMeal">Подскажите</b></span>
                 </div>
                 <svg class="passStamp" id="passStamp" viewBox="0 0 120 120" aria-hidden="true">
                   <defs><path id="stampArc" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
                   <circle cx="60" cy="60" r="52" fill="none" stroke="#136B3F" stroke-width="3"/>
                   <circle cx="60" cy="60" r="45" fill="none" stroke="#136B3F" stroke-width="1.5"/>
                   <text font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#136B3F" letter-spacing="2.4">
-                    <textPath href="#stampArc" xlink:href="#stampArc" startOffset="4%">МАРШРУТ ПОСТРОЕН 21 · ЧЕБОКСАРЫ ·</textPath>
-                  </text>
+                    <textPath href="#stampArc" xlink:href="#stampArc" startOffset="4%">МАРШРУТ ПОСТРОЕН 21 · ЧЕБОКСАРЫ ·</textPath></text>
                   <text x="60" y="57" text-anchor="middle" font-family="Unbounded, Manrope, sans-serif" font-size="13" font-weight="800" fill="#136B3F">СОБРАНО</text>
                   <text x="60" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#136B3F" id="stampDate">—</text>
                 </svg>
@@ -1052,22 +1075,21 @@ body{margin:0}
                   <span id="passTicket">MP21-0000</span>
                   <span class="passPct">готовность <span class="passPctBar"><i id="passPctBar"></i></span><b id="passPct">0%</b></span>
                 </div>
+                <p class="passFee">Подбор — <b>3 000 ₽</b>, при покупке тура входит в стоимость. Договор, кассовый чек.</p>
               </div>
             </div>
           </div>
 
           <div class="tipCard">
-            <div class="tipHead">
-              <span class="ava"><i>Л</i><i>О</i></span>
-              <span><b>Лидия и Ольга</b><span>советуют на этом шаге</span></span>
-            </div>
+            <div class="tipHead"><span class="ava"><i>Л</i><i>О</i></span><span><b>Лидия и Ольга</b><span>советуют на этом шаге</span></span></div>
             <p id="expertTip"></p>
           </div>
 
           <div class="miniHelp">
-            <a href="tel:+79320629616"><svg><use href="#u-phone"/></svg>+7 932 062-96-16 — позвонить</a>
-            <a href="mailto:marshrut.postroen21@yandex.ru"><svg><use href="#u-mail"/></svg>marshrut.postroen21@yandex.ru</a>
-            <a href="#top" data-scroll><svg><use href="#u-pin"/></svg>Чебоксары, Ф. Энгельса, 11к1, офис 3</a>
+            <a href="https://max.ru/u/f9LHodD0cOKNZAOl4Z8-X-NZnPCc3PSbkYsbLtSepo5F2yFgFuWfYlUkqUc" target="_blank" rel="noopener"><svg><use href="#u-chat"/></svg>Написать в MAX — быстрее всего</a>
+            <a href="tel:+79320629616" target="_top"><svg><use href="#u-phone"/></svg>+7 932 062-96-16 — позвонить</a>
+            <a href="mailto:marshrut.postroen21@yandex.ru" target="_top"><svg><use href="#u-mail"/></svg>marshrut.postroen21@yandex.ru</a>
+            <a href="https://xn--21-6kc1cvaaoh7b.xn--p1ai/" target="_top"><svg><use href="#u-compass"/></svg>маршрут21.рф — на главную</a>
           </div>
         </div>
       </aside>
@@ -1075,23 +1097,23 @@ body{margin:0}
   </main>
 
   <footer class="foot">
-    <div class="fc">
-      <b>Маршрут построен 21</b>
+    <div class="fc"><b>Маршрут построен 21</b>
       ИП Емельянова Л. С. · ИНН 526021307960<br>
       Реестровый номер турагента РТА 0044374<br>
       Чебоксары, ул. Фридриха Энгельса, 11к1, офис 3
     </div>
     <div class="fl">
-      <a href="tel:+79320629616"><svg><use href="#u-phone"/></svg>+7 932 062-96-16</a>
-      <a href="mailto:marshrut.postroen21@yandex.ru"><svg><use href="#u-mail"/></svg>marshrut.postroen21@yandex.ru</a>
-      <a href="https://маршрут21.рф" target="_blank" rel="noopener"><svg><use href="#u-compass"/></svg>маршрут21.рф</a>
+      <a href="https://max.ru/u/f9LHodD0cOKNZAOl4Z8-X-NZnPCc3PSbkYsbLtSepo5F2yFgFuWfYlUkqUc" target="_blank" rel="noopener"><svg><use href="#u-chat"/></svg>MAX — написать нам</a>
+      <a href="tel:+79320629616" target="_top"><svg><use href="#u-phone"/></svg>+7 932 062-96-16</a>
+      <a href="mailto:marshrut.postroen21@yandex.ru" target="_top"><svg><use href="#u-mail"/></svg>marshrut.postroen21@yandex.ru</a>
+      <a href="https://xn--21-6kc1cvaaoh7b.xn--p1ai/" target="_top"><svg><use href="#u-compass"/></svg>маршрут21.рф</a>
     </div>
-    <p class="dis">Информация на сайте не является публичной офертой. Итоговая стоимость тура зависит от дат, курса туроператора и наличия мест и подтверждается при бронировании. Подбор тура и сопровождение — бесплатно для туриста: вознаграждение агентству выплачивает туроператор.</p>
+    <p class="dis">Информация на сайте не является публичной офертой. Итоговая стоимость тура зависит от дат, курса туроператора и наличия мест и подтверждается при бронировании. Подбор тура — 3 000 ₽; при покупке тура данная сумма входит в его стоимость. Оплата — на расчётный счёт турагентства по договору, с кассовым чеком; для организаций предоставляем акт выполненных работ. Возможна оплата в рассрочку.</p>
   </footer>
 
-  <!-- ==================== МОБИЛЬНАЯ ПАНЕЛЬ ==================== -->
+  <!-- ==================== ПАНЕЛЬ / ШТОРКА / МОДАЛКА ==================== -->
   <div class="mobileBar" id="mobileBar">
-    <button class="mSummary" type="button" id="mSummary" aria-label="Открыть посадочный талон">
+    <button class="mSummary" type="button" id="mSummary" aria-label="Показать посадочный талон">
       <span class="mi"><svg><use href="#u-ticket"/></svg></span>
       <span><b id="mRoute">CSY → ···</b><span id="mStep">Шаг 1 из 8 · талон</span></span>
     </button>
@@ -1102,15 +1124,13 @@ body{margin:0}
 
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Ваш посадочный талон" aria-hidden="true">
     <div class="sheetHead"><span class="grip"></span><b>Ваш посадочный талон</b>
-      <button class="iconbtn" type="button" id="sheetClose" aria-label="Закрыть"><svg><use href="#u-close"/></svg></button>
-    </div>
+      <button class="iconbtn" type="button" id="sheetClose" aria-label="Закрыть"><svg><use href="#u-close"/></svg></button></div>
     <div class="sheetBody" id="sheetBody"></div>
   </div>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modalHead"><b id="modalTitle">Согласие</b>
-      <button class="iconbtn" type="button" id="modalClose" aria-label="Закрыть"><svg><use href="#u-close"/></svg></button>
-    </div>
+      <button class="iconbtn" type="button" id="modalClose" aria-label="Закрыть"><svg><use href="#u-close"/></svg></button></div>
     <div class="modalBody" id="modalBody"></div>
     <div class="modalFoot" id="modalFoot"></div>
   </div>
@@ -1125,46 +1145,91 @@ body{margin:0}
 document.documentElement.classList.remove('nojs');
 
 /* ============================ КОНФИГ ============================ */
-var CONFIG = {
+var CONFIG={
   phone:'+79320629616', phoneHuman:'+7 932 062-96-16', phoneDigits:'79320629616',
   email:'marshrut.postroen21@yandex.ru', site:'маршрут21.рф',
-  maxUrl:'https://max.ru/', formUrl:'https://formsubmit.co/ajax/marshrut.postroen21@yandex.ru',
-  store:'mp21-quiz-v1'
+  home:'https://xn--21-6kc1cvaaoh7b.xn--p1ai/',
+  maxUrl:'https://max.ru/u/f9LHodD0cOKNZAOl4Z8-X-NZnPCc3PSbkYsbLtSepo5F2yFgFuWfYlUkqUc',
+  formUrl:'https://formsubmit.co/ajax/marshrut.postroen21@yandex.ru',
+  fee:3000, store:'mp21-quiz-v2'
 };
 var root=document.getElementById('mp21'), $=function(id){return document.getElementById(id)};
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var inFrame=(function(){try{return window.self!==window.top}catch(e){return true}})();
+if(inFrame)root.classList.add('framed');
 
 /* ============================ ДАННЫЕ ============================ */
-var DIRS=[
- {id:'krasnodar',g:'ru',n:'Краснодарский край',s:'Сочи · Адлер · Анапа · Геленджик',c:'AER',i:'d-krasnodar',t:'Хит лета',k:'сочи адлер анапа геленджик туапсе море пляж россия'},
- {id:'kavkaz',g:'ru',n:'Кавказ',s:'Кисловодск · Домбай · Архыз · Дагестан',c:'MRV',i:'d-kavkaz',t:'Горы и нарзаны',k:'кавказ кисловодск пятигорск домбай архыз дагестан эльбрус горы санаторий лыжи россия'},
- {id:'moscow',g:'ru',n:'Москва',s:'Выходные, каникулы, события',c:'MOW',i:'d-moscow',t:'Уик-энд',k:'москва столица красная площадь экскурсии выходные россия'},
- {id:'spb',g:'ru',n:'Санкт-Петербург',s:'Музеи, каналы, белые ночи',c:'LED',i:'d-spb',t:'Белые ночи',k:'санкт петербург питер спб эрмитаж развод мостов белые ночи россия'},
- {id:'kaliningrad',g:'ru',n:'Калининград',s:'Балтика, дюны, европейские улочки',c:'KGD',i:'d-kaliningrad',k:'калининград балтика куршская коса зеленоградск светлогорск россия'},
- {id:'karelia',g:'ru',n:'Карелия',s:'Ладога, Рускеала, водопады',c:'PES',i:'d-karelia',k:'карелия ладога рускеала петрозаводск природа россия'},
- {id:'altai',g:'ru',n:'Алтай',s:'Чемал, Катунь, горные базы',c:'RGK',i:'d-altai',k:'алтай горно-алтайск чемал катунь природа россия'},
- {id:'baikal',g:'ru',n:'Байкал',s:'Иркутск, Ольхон, зимний лёд',c:'IKT',i:'d-baikal',k:'байкал иркутск ольхон лед природа россия'},
- {id:'turkey',g:'sea',n:'Турция',s:'Анталья · Кемер · Белек · всё включено',c:'AYT',i:'d-turkey',t:'Хит',k:'турция анталья кемер белек аланья сиде все включено море'},
- {id:'egypt',g:'sea',n:'Египет',s:'Хургада, Шарм — море круглый год',c:'HRG',i:'d-egypt',t:'Зимой тепло',k:'египет хургада шарм-эль-шейх море риф зима'},
- {id:'uae',g:'sea',n:'ОАЭ',s:'Дубай, Шарджа, Рас-эль-Хайма',c:'DXB',i:'d-uae',k:'оаэ дубай шарджа рас-эль-хайма фуджейра шопинг'},
- {id:'abkhazia',g:'sea',n:'Абхазия',s:'Гагра, Пицунда, Новый Афон',c:'AER',i:'d-abkhazia',t:'Без визы',k:'абхазия гагра пицунда новый афон сухум море бюджет'},
- {id:'maldives',g:'sea',n:'Мальдивы',s:'Атоллы и виллы над водой',c:'MLE',i:'d-maldives',k:'мальдивы атолл вилла океан медовый месяц премиум'},
- {id:'srilanka',g:'sea',n:'Шри-Ланка',s:'Океан, чайные плантации, слоны',c:'CMB',i:'d-srilanka',k:'шри-ланка цейлон океан чай слоны серфинг'},
- {id:'thailand',g:'asia',n:'Таиланд',s:'Пхукет, Паттайя, Самуи',c:'HKT',i:'d-thailand',t:'Зимой тепло',k:'таиланд пхукет паттайя самуи бангкок море зима'},
- {id:'vietnam',g:'asia',n:'Вьетнам',s:'Нячанг, Фукуок, Дананг',c:'CXR',i:'d-vietnam',k:'вьетнам нячанг фукуок дананг море'},
- {id:'hainan',g:'asia',n:'Хайнань · Китай',s:'Санья — тропики без визы',c:'SYX',i:'d-hainan',t:'Без визы',k:'хайнань китай санья тропики без визы море'},
- {id:'bali',g:'asia',n:'Бали',s:'Убуд, Семиньяк, вулканы и рис',c:'DPS',i:'d-bali',k:'бали индонезия убуд семиньяк серфинг йога'},
- {id:'goa',g:'asia',n:'Индия · Гоа',s:'Пляжи, йога, закаты',c:'GOI',i:'d-goa',k:'индия гоа йога пляж закаты'},
- {id:'unsure',g:'all',n:'Не определился',s:'Подберите под наши даты и бюджет',c:'???',i:'d-unsure',k:'не знаю подскажите любое'}
+var GROUPS=[
+ {id:'asia',n:'Азия и экзотика',short:'Азия и экзотика'},
+ {id:'sea',n:'Море и пляж',short:'Море и пляж'},
+ {id:'ru',n:'Россия, Абхазия — без визы',short:'Россия, Абхазия'},
+ {id:'exru',n:'Экскурсии по России',short:'Экскурсии по России'},
+ {id:'exc',n:'Экскурсии за границу',short:'Экскурсии за границу'}
 ];
-var GROUPS=[{id:'all',n:'Все'},{id:'ru',n:'Россия'},{id:'sea',n:'Море и пляж'},{id:'asia',n:'Азия и экзотика'}];
+var SEASON={
+  summer:{name:'Лето',hint:'сначала Россия и Абхазия — своё море и горы',order:['asia','ru','sea','exru','exc']},
+  winter:{name:'Зима',hint:'сначала Азия и тёплое море — Турция, Египет, ОАЭ',order:['asia','sea','ru','exru','exc']}
+};
+var DIRS=[
+ /* --- Россия, Абхазия --- */
+ {id:'krasnodar',g:['ru'],n:'Краснодарский край',s:'Сочи · Адлер · Анапа · Геленджик',c:'AER',i:'d-krasnodar',t:'Хит лета',k:'сочи адлер анапа геленджик туапсе море пляж россия красная поляна'},
+ {id:'kavkaz',g:['ru'],n:'Кавказ',s:'Кисловодск · Домбай · Архыз · Эльбрус',c:'MRV',i:'d-kavkaz',t:'Горы и нарзаны',k:'кавказ кисловодск пятигорск домбай архыз эльбрус горы санаторий лыжи россия'},
+ {id:'moscow',g:['ru'],n:'Москва',s:'Выходные, каникулы, события',c:'MOW',i:'d-moscow',t:'Уик-энд',k:'москва столица красная площадь экскурсии выходные россия'},
+ {id:'spb',g:['ru','exru'],n:'Санкт-Петербург',s:'Музеи, каналы, белые ночи',c:'LED',i:'d-spb',t:'Белые ночи',k:'санкт петербург питер спб эрмитаж мосты белые ночи россия экскурсии'},
+ {id:'abkhazia',g:['ru'],n:'Абхазия',s:'Гагра · Пицунда · Новый Афон',c:'AER',i:'d-abkhazia',t:'Без визы',tc:'visa',k:'абхазия гагра пицунда новый афон сухум море бюджет без визы россия'},
+ /* --- Экскурсии по России --- */
+ {id:'dagestan',g:['exru','ru'],n:'Дагестан',s:'Дербент · Сулакский каньон · Гуниб',c:'MCX',i:'d-dagestan',t:'Хит сезона',tc:'hot',k:'дагестан махачкала дербент сулакский каньон гуниб горы экскурсии россия'},
+ {id:'karelia',g:['exru','ru'],n:'Карелия',s:'Ладога · Рускеала · водопады',c:'PES',i:'d-karelia',k:'карелия ладога рускеала петрозаводск природа экскурсии россия'},
+ {id:'altai',g:['exru','ru'],n:'Алтай',s:'Чемал · Катунь · горные базы',c:'RGK',i:'d-altai',k:'алтай горно-алтайск чемал катунь природа экскурсии россия'},
+ {id:'baikal',g:['exru','ru'],n:'Байкал',s:'Иркутск · Ольхон · зимний лёд',c:'IKT',i:'d-baikal',k:'байкал иркутск ольхон лед природа экскурсии россия'},
+ {id:'kaliningrad',g:['exru','ru'],n:'Калининград',s:'Балтика · дюны · Куршская коса',c:'KGD',i:'d-kaliningrad',k:'калининград балтика куршская коса зеленоградск светлогорск экскурсии россия'},
+ {id:'ustyug',g:['exru','ru'],n:'Великий Устюг',s:'Вотчина Деда Мороза · зима',c:'VUS',i:'d-ustyug',t:'Новый год',tc:'cool',k:'великий устюг дед мороз вотчина новый год дети зима россия'},
+ /* --- Море и пляж --- */
+ {id:'turkey',g:['sea'],n:'Турция',s:'Анталья · Кемер · Белек · всё включено',c:'AYT',i:'d-turkey',t:'Хит',k:'турция анталья кемер белек аланья сиде все включено море пляж'},
+ {id:'egypt',g:['sea'],n:'Египет',s:'Хургада · Шарм — море круглый год',c:'HRG',i:'d-egypt',t:'Зимой тепло',k:'египет хургада шарм-эль-шейх море риф зима пляж'},
+ {id:'uae',g:['sea'],n:'ОАЭ',s:'Дубай · Шарджа · Рас-эль-Хайма',c:'DXB',i:'d-uae',t:'Без визы',tc:'visa',k:'оаэ дубай шарджа рас-эль-хайма фуджейра шопинг пляж'},
+ {id:'tunisia',g:['sea'],n:'Тунис',s:'Хаммамет · Сусс · Джерба',c:'DJE',i:'d-tunisia',t:'Без визы',tc:'visa',k:'тунис хаммамет сусс джерба талассо море пляж'},
+ {id:'oman',g:['sea'],n:'Оман',s:'Маскат · Салала · фьорды',c:'MCT',i:'d-oman',t:'Зимой тепло',k:'оман маскат салала фьорды море пляж восток'},
+ {id:'qatar',g:['sea'],n:'Катар',s:'Доха · пляжи и небоскрёбы',c:'DOH',i:'d-qatar',t:'Без визы',tc:'visa',k:'катар доха пляж шопинг небоскребы'},
+ {id:'montenegro',g:['sea'],n:'Черногория',s:'Будва · Котор · Адриатика',c:'TIV',i:'d-montenegro',t:'Адриатика',tc:'cool',k:'черногория будва котор тиват бар адриатика море европа'},
+ /* --- Азия и экзотика --- */
+ {id:'thailand',g:['asia'],n:'Таиланд',s:'Пхукет · Паттайя · Самуи',c:'HKT',i:'d-thailand',t:'Зимой тепло',k:'таиланд пхукет паттайя самуи бангкок море зима азия'},
+ {id:'vietnam',g:['asia'],n:'Вьетнам',s:'Нячанг · Фукуок · Дананг',c:'CXR',i:'d-vietnam',k:'вьетнам нячанг фукуок дананг море азия'},
+ {id:'hainan',g:['asia'],n:'Китай · Хайнань',s:'Санья — тропики у моря',c:'SYX',i:'d-hainan',t:'Тропики',k:'китай хайнань санья тропики море пляж азия'},
+ {id:'srilanka',g:['asia'],n:'Шри-Ланка',s:'Океан · чай · слоны',c:'CMB',i:'d-srilanka',k:'шри-ланка цейлон океан чай слоны серфинг азия экзотика'},
+ {id:'bali',g:['asia'],n:'Бали',s:'Убуд · Семиньяк · вулканы и рис',c:'DPS',i:'d-bali',k:'бали индонезия убуд семиньяк серфинг йога азия экзотика'},
+ {id:'goa',g:['asia'],n:'Индия · Гоа',s:'Пляжи, йога, закаты',c:'GOI',i:'d-goa',k:'индия гоа йога пляж закаты азия экзотика'},
+ {id:'tanzania',g:['asia'],n:'Танзания · Занзибар',s:'Океан + сафари и специи',c:'ZNZ',i:'d-tanzania',t:'Сафари + океан',tc:'hot',k:'танзания занзибар сафари океан килиманджаро азия экзотика африка'},
+ {id:'maldives',g:['asia','sea'],n:'Мальдивы',s:'Атоллы и виллы над водой',c:'MLE',i:'d-maldives',t:'Виза по прилёте',tc:'visa',k:'мальдивы атолл вилла океан медовый месяц премиум море пляж экзотика'},
+ {id:'mauritius',g:['asia'],n:'Маврикий',s:'Лагуны, рифы, премиум-отели',c:'MRU',i:'d-mauritius',t:'Без визы',tc:'visa',k:'маврикий лагуна риф океан премиум экзотика'},
+ {id:'indonesia',g:['asia'],n:'Индонезия',s:'Ява · Комодо · вулканы',c:'CGK',i:'d-indonesia',k:'индонезия ява комодо вулканы джакарта экзотика азия'},
+ {id:'malaysia',g:['asia'],n:'Малайзия',s:'Куала-Лумпур · Лангкави · Борнео',c:'KUL',i:'d-malaysia',t:'Без визы',tc:'visa',k:'малайзия куала-лумпур лангкави борнео азия экзотика'},
+ {id:'seychelles',g:['asia'],n:'Сейшелы',s:'Гранитные пляжи и атоллы',c:'SEZ',i:'d-seychelles',t:'Без визы',tc:'visa',k:'сейшелы маэ гранит пляж океан премиум экзотика'},
+ {id:'singapore',g:['asia'],n:'Сингапур',s:'Город-сад и Марина-Бэй',c:'SIN',i:'d-singapore',t:'Город',tc:'cool',k:'сингапур марина бэй город сад азия экскурсии'},
+ {id:'philippines',g:['asia'],n:'Филиппины',s:'Боракай · Палаван · Себу',c:'CEB',i:'d-philippines',t:'Без визы',tc:'visa',k:'филиппины боракай палаван себу манила море экзотика азия'},
+ /* --- Экскурсии за границу --- */
+ {id:'china',g:['exc'],n:'Китай',s:'Пекин · Шанхай · Великая стена',c:'PEK',i:'d-china',k:'китай пекин шанхай великая стена экскурсии'},
+ {id:'korea',g:['exc'],n:'Южная Корея',s:'Сеул · Пусан · K-культура',c:'ICN',i:'d-korea',t:'K-культура',tc:'cool',k:'южная корея сеул пусан k-pop экскурсии'},
+ {id:'japan',g:['exc'],n:'Япония',s:'Токио · Киото · Фудзи',c:'TYO',i:'d-japan',t:'Сакура весной',k:'япония токио киото фудзи сакура экскурсии'},
+ {id:'india',g:['exc'],n:'Индия',s:'Дели · Агра · Тадж-Махал',c:'DEL',i:'d-india',k:'индия дели агра джайпур тадж-махал золотой треугольник экскурсии'},
+ {id:'kenya',g:['exc'],n:'Кения',s:'Сафари · Масаи-Мара · океан',c:'NBO',i:'d-kenya',t:'Сафари',tc:'hot',k:'кения сафари масаи-мара найроби африка экскурсии'},
+ {id:'sar',g:['exc'],n:'ЮАР',s:'Кейптаун · мыс · сафари',c:'CPT',i:'d-sar',t:'Без визы',tc:'visa',k:'юар кейптаун йоханнесбург сафари мыс африка экскурсии'},
+ {id:'madagascar',g:['exc'],n:'Мадагаскар',s:'Баобабы · лемуры · океан',c:'TNR',i:'d-madagascar',t:'Экзотика',k:'мадагаскар баобабы лемуры океан африка экскурсии экзотика'},
+ {id:'morocco',g:['exc'],n:'Марокко',s:'Марракеш · Сахара · Атлас',c:'RAK',i:'d-morocco',t:'Без визы',tc:'visa',k:'марокко марракеш касабланка сахара атлас африка экскурсии'},
+ {id:'uzbekistan',g:['exc'],n:'Узбекистан',s:'Самарканд · Бухара · Хива',c:'TAS',i:'d-uzbekistan',t:'Без визы',tc:'visa',k:'узбекистан самарканд бухара хива ташкент экскурсии'},
+ {id:'armenia',g:['exc'],n:'Армения',s:'Ереван · Гарни · Севан',c:'EVN',i:'d-armenia',t:'Без визы',tc:'visa',k:'армения ереван гарни севан арарат экскурсии'},
+ {id:'azerbaijan',g:['exc'],n:'Азербайджан',s:'Баку · Гобустан · горы',c:'GYD',i:'d-azerbaijan',t:'Э-виза',tc:'cool',k:'азербайджан баку гобустан каспий экскурсии'},
+ {id:'unsure',g:['all'],n:'Не определился',s:'Подберите под наши даты и бюджет',c:'???',i:'d-unsure',k:'не знаю подскажите любое'}
+];
 var CITIES=[
- {id:'cheboksary',n:'Чебоксары',s:'Аэропорт Чебоксары · ближе всего',c:'CSY',i:'u-plane'},
- {id:'nn',n:'Нижний Новгород',s:'Стригино · больше прямых рейсов',c:'GOJ',i:'u-plane',t:'Новое',tn:1},
- {id:'kazan',n:'Казань',s:'≈2 часа на авто от Чебоксар',c:'KZN',i:'u-plane'},
+ {id:'cheboksary',n:'Чебоксары',s:'Родной аэропорт · ближе всего',c:'CSY',i:'u-plane',t:'Родной',tc:'visa'},
+ {id:'kazan',n:'Казань',s:'≈2 часа на авто · близко и популярно',c:'KZN',i:'u-plane',t:'Популярно'},
+ {id:'nn',n:'Нижний Новгород',s:'Чартеры в Турцию и Египет · иногда дешевле Казани',c:'GOJ',i:'u-plane',t:'Чартеры',tc:'hot'},
+ {id:'sochi',n:'Сочи',s:'Адлер · вылеты по югу и за границу',c:'AER',i:'u-plane'},
  {id:'moscow',n:'Москва',s:'Шереметьево · Внуково · Домодедово',c:'MOW',i:'u-plane'},
  {id:'spb',n:'Санкт-Петербург',s:'Пулково',c:'LED',i:'u-plane'},
- {id:'samara',n:'Самара',s:'Курумоч',c:'KUF',i:'u-plane'},
+ {id:'minvody',n:'Минеральные Воды',s:'Для Кавказа, санаториев и гор',c:'MRV',i:'u-plane'},
+ {id:'kaliningrad',n:'Калининград',s:'Храброво · Балтика и Европа рядом',c:'KGD',i:'u-plane'},
  {id:'ground',n:'Без перелёта',s:'Поезд или свой автомобиль',c:'ЖД',i:'u-train'},
  {id:'other',n:'Другой город',s:'Напишем свой вариант',c:'???',i:'u-pin'}
 ];
@@ -1178,31 +1243,32 @@ var TYPES=[
  {id:'eco',n:'Эко и природа',s:'Горы, лес, глэмпинг, санатории',i:'h-eco'},
  {id:'apart',n:'Апартаменты',s:'Кухня и стиралка — живём как дома',i:'h-apart'}
 ];
-var STARS=[{id:'3',n:'3',s:'Разумно'},{id:'4',n:'4',s:'Комфорт'},{id:'5',n:'5',s:'Премиум'},{id:'guest',n:'Дом',s:'Гостевой, база'},{id:'any',n:'?',s:'Подскажете'}];
-var MEALS=[{id:'all',n:'Всё включено'},{id:'bb',n:'Завтраки'},{id:'fb',n:'Полный пансион'},{id:'ro',n:'Без питания'},{id:'any',n:'Не важно'}];
-var CHANS=[{id:'max',n:'MAX',i:'u-chat'},{id:'wa',n:'WhatsApp',i:'u-chat'},{id:'tg',n:'Telegram',i:'u-plane'},{id:'call',n:'Звонок',i:'u-phone'}];
+var STARS=[{id:'3',n:'3',s:'Разумно'},{id:'4',n:'4',s:'Комфорт'},{id:'5',n:'5',s:'Премиум'},{id:'guest',n:'Дом',s:'Гостевой, база'},{id:'any',n:'?',s:'Подскажите'}];
+var MEALS=[{id:'all',n:'Всё включено'},{id:'bb',n:'Завтраки'},{id:'fb',n:'Полный пансион'},{id:'ro',n:'Без питания'},{id:'any',n:'Подскажите'}];
+var CHANS=[{id:'max',n:'MAX'},{id:'wa',n:'WhatsApp'},{id:'tg',n:'Telegram'},{id:'call',n:'Звонок'}];
 var RAIL=['Куда','Откуда','Даты','Кто','Отель','Уровень','Бюджет','Контакты'];
 var ACC={1:'#2FD4C4',2:'#4DA3FF',3:'#FFB020',4:'#FF6A45',5:'#FF4D9D',6:'#B6E82A',7:'#8C7BFF',8:'#FFB020',9:'#33D68A'};
 var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 var MS=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
-var QUICK=['Только первая линия','Нужен ранний заезд','Только прямые рейсы','Тихий отель, без анимации','Загранпаспорт есть','Нужна рассрочка','Хочём у моря','Везём коляску'];
+var QUICK=['Только первая линия','Нужен ранний заезд','Только прямые рейсы','Тихий отель, без анимации','Загранпаспорт есть','Нужна рассрочка','Нужны документы для бухгалтерии','Везём коляску'];
 var MONTHS=(function(){var out=[],d=new Date();for(var i=0;i<12;i++){var t=new Date(d.getFullYear(),d.getMonth()+i,1),m=t.getMonth();
   var tag=m===11?'Новый год':m===0?'Каникулы':m===4?'Майские':(m>=5&&m<=7)?'Лето':m===8?'Бархат':'';
-  out.push({key:t.getFullYear()+'-'+m,m:m,y:t.getFullYear(),n:MS[m],full:MN[m],tag:tag,cls:m>=5&&m<=7?'summer':m===8?'velvet':''});}return out;})();
+  out.push({key:t.getFullYear()+'-'+m,m:m,y:t.getFullYear(),n:MS[m],full:MN[m],tag:tag,cls:(m>=5&&m<=7)?'summer':(m===8?'velvet':'')});}return out;})();
 
 /* ============================ СОСТОЯНИЕ ============================ */
 var DEF={step:1,maxStep:1,dirs:[],city:'cheboksary',cityOther:'',month:'',exact:'',nights:7,flex:true,
   adults:2,kids:0,ages:[],types:[],stars:'4',meal:'any',budget:150000,budgetUnknown:false,
-  name:'',phone:'',channel:'max',comment:'',consent:false,sent:false,delivered:false};
-var S=JSON.parse(JSON.stringify(DEF)), savedStep=0, sending=false, dirFilter='all', dirQuery='', autoTimer=null, undoBackup=null;
+  name:'',phone:'',channel:'max',comment:'',consent:false,sent:false,delivered:false,season:null};
+var S=JSON.parse(JSON.stringify(DEF)),savedStep=0,sending=false,dirFilter='all',dirQuery='',openGroups={},autoTimer=null,undoBackup=null,lastH=0;
 
 function save(){try{localStorage.setItem(CONFIG.store,JSON.stringify(S))}catch(e){}}
 function load(){
   try{var raw=localStorage.getItem(CONFIG.store);if(!raw)return false;var o=JSON.parse(raw);if(!o||typeof o!=='object')return false;
-    for(var k in DEF){if(o[k]!==undefined&&o[k]!==null)S[k]=o[k];}
+    for(var k in DEF){if(o[k]!==undefined&&o[k]!==null)S[k]=o[k]}
     if(!Array.isArray(S.dirs))S.dirs=[];if(!Array.isArray(S.types))S.types=[];if(!Array.isArray(S.ages))S.ages=[];
+    S.dirs=S.dirs.filter(function(id){return !!dirById(id)});
     S.sent=false;S.delivered=false;savedStep=Math.min(Math.max(1,S.step|0),8);S.step=1;S.maxStep=Math.min(Math.max(1,S.maxStep|0),8);
-    return savedStep>1||S.dirs.length>0||S.name||S.phone;
+    return savedStep>1||S.dirs.length>0||!!S.name||!!S.phone;
   }catch(e){return false}
 }
 
@@ -1214,20 +1280,25 @@ function nightsWord(n){return plural(n,'ночь','ночи','ночей')}
 function adultsWord(n){return plural(n,'взрослый','взрослых','взрослых')}
 function kidsWord(n){return plural(n,'ребёнок','ребёнка','детей')}
 function dirById(id){for(var i=0;i<DIRS.length;i++)if(DIRS[i].id===id)return DIRS[i];return null}
+function groupById(id){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].id===id)return GROUPS[i];return null}
 function cityById(id){for(var i=0;i<CITIES.length;i++)if(CITIES[i].id===id)return CITIES[i];return CITIES[0]}
 function typeById(id){for(var i=0;i<TYPES.length;i++)if(TYPES[i].id===id)return TYPES[i];return null}
 function monthByKey(k){for(var i=0;i<MONTHS.length;i++)if(MONTHS[i].key===k)return MONTHS[i];return null}
-function ico(id,cls){return '<svg'+(cls?' class="'+cls+'"':'')+' aria-hidden="true"><use href="#'+id+'"/></svg>'}
+function ico(id){return '<svg aria-hidden="true"><use href="#'+id+'"/></svg>'}
+function autoSeason(){var m=new Date().getMonth();return (m>=4&&m<=8)?'summer':'winter'}
+function curSeason(){return S.season||autoSeason()}
+function seasonOrder(){return SEASON[curSeason()].order}
 function cityName(){return S.city==='other'?(S.cityOther.trim()||'Другой город'):cityById(S.city).n}
 function cityCode(){if(S.city==='other'){var t=S.cityOther.trim();return t?t.slice(0,3).toUpperCase():'???'}return cityById(S.city).c}
-function dirsLabel(){if(!S.dirs.length)return '';return S.dirs.map(function(id){var d=dirById(id);return d?d.n:''}).filter(Boolean).join(', ')}
+function dirsLabel(){return S.dirs.map(function(id){var d=dirById(id);return d?d.n:''}).filter(Boolean).join(', ')}
 function typesLabel(){return S.types.map(function(id){var t=typeById(id);return t?t.n:''}).filter(Boolean).join(' + ')}
-function starsLabel(){for(var i=0;i<STARS.length;i++)if(STARS[i].id===S.stars)return STARS[i].id==='any'?'Любой':STARS[i].id==='guest'?'Гостевой дом':STARS[i].n+'★';return '4★'}
-function mealLabel(){for(var i=0;i<MEALS.length;i++)if(MEALS[i].id===S.meal)return MEALS[i].n;return 'Не важно'}
+function starsLabel(){for(var i=0;i<STARS.length;i++)if(STARS[i].id===S.stars)return S.stars==='any'?'Подскажите':S.stars==='guest'?'Гостевой дом':STARS[i].n+'★';return '4★'}
+function mealLabel(){for(var i=0;i<MEALS.length;i++)if(MEALS[i].id===S.meal)return MEALS[i].n;return 'Подскажите'}
 function chanLabel(){for(var i=0;i<CHANS.length;i++)if(CHANS[i].id===S.channel)return CHANS[i].n;return 'MAX'}
 function paxLabel(){var s=S.adults+' '+adultsWord(S.adults);if(S.kids)s+=' + '+S.kids+' '+kidsWord(S.kids)+(S.ages.length?' ('+S.ages.slice().sort(function(a,b){return a-b}).join(', ')+' '+plural(S.ages.length,'год','года','лет')+')':'');return s}
 function paxShort(){return S.adults+' взр'+(S.kids?' · '+S.kids+' реб':'')}
-function whenLabel(){var m=monthByKey(S.month),p=[];if(S.exact){var d=new Date(S.exact+'T00:00:00');if(!isNaN(d))p.push(('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear())}
+function whenLabel(){var m=monthByKey(S.month),p=[];
+  if(S.exact){var d=new Date(S.exact+'T00:00:00');if(!isNaN(d))p.push(('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear())}
   else if(m)p.push(m.full+' '+m.y);
   p.push(S.nights+' '+nightsWord(S.nights));if(S.flex)p.push('даты гибкие ±3 дня');return p.join(' · ')}
 function dateShort(){if(S.exact){var d=new Date(S.exact+'T00:00:00');if(!isNaN(d))return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+String(d.getFullYear()).slice(2)}
@@ -1242,7 +1313,21 @@ function barcodeSVG(seed){var h=hash(seed)||1,x=0,out='';function rnd(){h=(Math.
   while(x<250){var w=1+Math.round(rnd()*3);if(rnd()>.32)out+='<rect x="'+x+'" y="0" width="'+w+'" height="34" fill="currentColor"/>';x+=w+1+Math.round(rnd()*2)}
   return '<svg viewBox="0 0 '+x+' 34" preserveAspectRatio="none" aria-hidden="true">'+out+'</svg>'}
 
-/* ============================ ТОСТЫ / МОДАЛКИ ============================ */
+/* ============================ СВЯЗЬ С РОДИТЕЛЕМ (iframe) ============================ */
+function post(msg){if(!inFrame)return;try{parent.postMessage(msg,'*')}catch(e){}}
+function reportHeight(){
+  if(!inFrame)return;
+  var h=Math.ceil(root.getBoundingClientRect().height);
+  if(h>200&&Math.abs(h-lastH)>2){lastH=h;post({type:'mp21:height',h:h})}
+}
+function parentScroll(y){if(inFrame)post({type:'mp21:scroll',y:Math.max(0,Math.round(y))})}
+function scrollToEl(el,offset){
+  if(!el)return;
+  var y=el.getBoundingClientRect().top+window.pageYOffset-(offset||16);
+  if(inFrame)parentScroll(y);else window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+}
+
+/* ============================ ТОСТЫ / ОКНА ============================ */
 var toasts=$('toasts');
 function toast(msg,kind,action){
   var el=document.createElement('div');el.className='toast '+(kind||'');
@@ -1252,28 +1337,40 @@ function toast(msg,kind,action){
     b.addEventListener('click',function(){action.fn();close()});el.appendChild(b)}
   toasts.appendChild(el);
   var t=setTimeout(close,action?7000:4200);
-  function close(){clearTimeout(t);if(!el.parentNode)return;el.classList.add('out');setTimeout(function(){el.remove()},300)}
+  function close(){clearTimeout(t);if(!el.parentNode)return;el.classList.add('out');setTimeout(function(){el.remove();reportHeight()},300)}
   while(toasts.children.length>3)toasts.firstChild.remove();
-  return close;
+  reportHeight();
 }
 var lastFocus=null;
 function openModal(title,body,foot){
-  lastFocus=document.activeElement;$('modalTitle').textContent=title;$('modalBody').innerHTML=body;
-  $('modalFoot').innerHTML=foot||'<button class="btn ghost" type="button" data-close-modal>Закрыть</button>';
+  lastFocus=document.activeElement;
+  var f=foot||'<button class="btn ghost" type="button" data-close-modal>Закрыть</button>';
+  if(inFrame){
+    var p=$('inlinePanel');
+    p.innerHTML='<div class="ipHead"><b>'+esc(title)+'</b><button class="iconbtn" type="button" data-close-modal aria-label="Закрыть">'+ico('u-close')+'</button></div>'+
+      '<div class="ipBody">'+body+'</div><div class="ipFoot">'+f+'</div>';
+    p.hidden=false;reportHeight();scrollToEl(p,90);
+    setTimeout(function(){var x=p.querySelector('textarea,button');if(x)x.focus()},60);
+    return;
+  }
+  $('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalFoot').innerHTML=f;
   $('modal').classList.add('on');$('modal').setAttribute('aria-hidden','false');$('scrim').classList.add('on');
   document.body.style.overflow='hidden';
-  setTimeout(function(){var f=$('modal').querySelector('textarea,button,input');if(f)f.focus()},60);
+  setTimeout(function(){var x=$('modal').querySelector('textarea,button,input');if(x)x.focus()},60);
 }
 function closeModal(){
+  if(inFrame){var p=$('inlinePanel');if(p.hidden)return;p.hidden=true;p.innerHTML='';reportHeight();if(lastFocus&&lastFocus.focus)lastFocus.focus();return}
   $('modal').classList.remove('on');$('modal').setAttribute('aria-hidden','true');
   if(!$('sheet').classList.contains('on')){$('scrim').classList.remove('on');document.body.style.overflow=''}
   if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
 function openSheet(){
+  if(inFrame){scrollToEl($('passCol'),20);return}
   lastFocus=document.activeElement;$('sheet').classList.add('on');$('sheet').setAttribute('aria-hidden','false');
   $('scrim').classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){$('sheetClose').focus()},80);
 }
 function closeSheet(){
+  if(inFrame)return;
   $('sheet').classList.remove('on');$('sheet').setAttribute('aria-hidden','true');
   if(!$('modal').classList.contains('on')){$('scrim').classList.remove('on');document.body.style.overflow=''}
   if(lastFocus&&lastFocus.focus)lastFocus.focus();
@@ -1282,9 +1379,10 @@ $('modalClose').addEventListener('click',closeModal);
 $('sheetClose').addEventListener('click',closeSheet);
 $('scrim').addEventListener('click',function(){closeModal();closeSheet()});
 $('modalFoot').addEventListener('click',function(e){if(e.target.closest('[data-close-modal]'))closeModal()});
+$('inlinePanel').addEventListener('click',function(e){if(e.target.closest('[data-close-modal]'))closeModal()});
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){closeModal();closeSheet()}
-  if(e.key==='Tab'){
+  if(e.key==='Tab'&&!inFrame){
     var box=$('modal').classList.contains('on')?$('modal'):$('sheet').classList.contains('on')?$('sheet'):null;
     if(!box)return;
     var f=box.querySelectorAll('button,[href],input,textarea,select,[tabindex]:not([tabindex="-1"])');
@@ -1294,7 +1392,7 @@ document.addEventListener('keydown',function(e){
   }
 });
 
-/* ============================ ПОСТРОЕНИЕ СПИСКОВ ============================ */
+/* ============================ СПИСКИ ============================ */
 var rail=$('rail');
 RAIL.forEach(function(label,i){
   var b=document.createElement('button');b.type='button';b.className='railDot';b.dataset.goto=String(i+1);
@@ -1303,36 +1401,66 @@ RAIL.forEach(function(label,i){
 });
 var railDots=[].slice.call(rail.querySelectorAll('.railDot'));
 
-$('dirFilters').innerHTML=GROUPS.map(function(g){
-  var n=g.id==='all'?DIRS.length-1:DIRS.filter(function(d){return d.g===g.id}).length;
-  return '<button type="button" role="tab" data-filter="'+g.id+'" aria-selected="'+(g.id==='all')+'">'+g.n+'<i>'+n+'</i></button>'}).join('');
-
+function renderFilters(){
+  var searching=!!dirQuery.trim();
+  var html='<button type="button" role="tab" data-filter="all" aria-selected="'+(!searching&&dirFilter==='all')+'">Все<i>'+
+    DIRS.filter(function(d){return d.id!=='unsure'}).length+'</i></button>';
+  seasonOrder().forEach(function(gid){
+    var G=groupById(gid),n=DIRS.filter(function(d){return d.g.indexOf(gid)>=0}).length;
+    html+='<button type="button" role="tab" data-filter="'+gid+'" aria-selected="'+(!searching&&dirFilter===gid)+'">'+esc(G.short)+'<i>'+n+'</i></button>';
+  });
+  $('dirFilters').innerHTML=html;
+}
 function dirCard(d){
   var on=S.dirs.indexOf(d.id)>=0;
   return '<button type="button" class="opt'+(d.id==='unsure'?' wide':'')+'" role="checkbox" aria-checked="'+on+'" data-dir="'+d.id+'">'+
     '<span class="optIco">'+ico(d.i)+'</span><span class="optTxt"><b>'+esc(d.n)+'</b><span>'+esc(d.s)+'</span>'+
-    (d.t?'<span class="optTag'+(d.id==='abkhazia'||d.id==='hainan'?' new':'')+'">'+esc(d.t)+'</span>':'')+
+    (d.t?'<span class="optTag'+(d.tc?' '+d.tc:'')+'">'+esc(d.t)+'</span>':'')+
     '</span><span class="tick">'+ico('u-check')+'</span></button>';
 }
 function renderDirs(){
-  var q=dirQuery.trim().toLowerCase(), list=DIRS.filter(function(d){
-    if(d.id==='unsure')return !q||(d.k+' '+d.n).toLowerCase().indexOf(q)>=0;
-    if(dirFilter!=='all'&&d.g!==dirFilter)return false;
-    if(q&&(d.n+' '+d.s+' '+d.k).toLowerCase().indexOf(q)<0)return false;
-    return true;
+  renderFilters();
+  var q=dirQuery.trim().toLowerCase(),searching=!!q;
+  var order=seasonOrder(),multi=searching||dirFilter==='all',gids=multi?order:[dirFilter];
+  var html='',shown=0;
+  gids.forEach(function(gid,gi){
+    var G=groupById(gid);if(!G)return;
+    var list=DIRS.filter(function(d){
+      if(d.id==='unsure')return false;
+      if(multi){if(d.g[0]!==gid)return false}else{if(d.g.indexOf(gid)<0)return false}
+      if(searching&&(d.n+' '+d.s+' '+d.k).toLowerCase().indexOf(q)<0)return false;
+      return true;
+    });
+    if(!list.length)return;
+    shown+=list.length;
+    var hasSel=list.some(function(d){return S.dirs.indexOf(d.id)>=0});
+    var open=(searching||!multi)?true:(openGroups[gid]===undefined?(gi===0||hasSel):!!openGroups[gid]);
+    html+='<section class="dgroup'+(open?'':' collapsed')+'" data-g="'+gid+'">';
+    if(multi){
+      html+='<button type="button" class="groupTitle" data-gtoggle="'+gid+'" aria-expanded="'+open+'">'+
+        '<span class="gtChev">'+ico('u-chev')+'</span><b>'+esc(G.n)+'</b><i>'+list.length+'</i>'+
+        ((gi===0&&!searching)?'<em>сезон</em>':'')+(hasSel?'<u>выбрано</u>':'')+'</button>';
+    }else{
+      html+='<div class="groupTitle static"><b>'+esc(G.n)+'</b><i>'+list.length+'</i></div>';
+    }
+    html+='<div class="grid c3 groupBody">'+list.map(dirCard).join('')+'</div></section>';
   });
-  var html='',lastG='';
-  list.forEach(function(d){
-    if(d.id==='unsure')return;
-    if(dirFilter==='all'&&d.g!==lastG){lastG=d.g;
-      var gn=d.g==='ru'?'Россия · без визы и загранпаспорта':d.g==='sea'?'Море и пляж':'Азия и экзотика';
-      html+='<div class="groupTitle"><b>◆</b>'+gn+'</div>';}
-    html+=dirCard(d);
-  });
-  var u=dirById('unsure');if(!q||list.indexOf(u)>=0)html+=dirCard(u);
+  html+='<div class="grid c3 unsureRow">'+dirCard(dirById('unsure'))+'</div>';
   $('dirGrid').innerHTML=html;
-  $('dirEmpty').hidden=list.length>0;
+  $('dirEmpty').hidden=shown>0;
   $('dirSearchClear').hidden=!dirQuery;
+  $('searchHint').hidden=!searching;
+  updateSeasonUI();
+}
+function updateSeasonUI(){
+  var s=SEASON[curSeason()],btn=$('seasonBtn');
+  btn.querySelector('b').textContent='Сезон: '+s.name;
+  btn.querySelector('span span').textContent=s.hint;
+  btn.querySelector('i').textContent=S.season?'вручную':'авто';
+  var secs=[].slice.call($('dirGrid').querySelectorAll('.dgroup'));
+  var allOpen=secs.length>0&&secs.every(function(x){return !x.classList.contains('collapsed')});
+  $('expandAll').textContent=allOpen?'Свернуть все':'Развернуть все';
+  $('expandAll').hidden=!(dirFilter==='all'&&!dirQuery.trim());
 }
 function syncDirs(){
   [].forEach.call($('dirGrid').querySelectorAll('[data-dir]'),function(b){b.setAttribute('aria-checked',String(S.dirs.indexOf(b.dataset.dir)>=0))});
@@ -1345,7 +1473,7 @@ function syncDirs(){
 $('cityGrid').innerHTML=CITIES.map(function(c){
   return '<button type="button" class="opt" role="radio" aria-checked="false" data-city="'+c.id+'">'+
     '<span class="optIco ui">'+ico(c.i)+'</span><span class="optTxt"><b>'+esc(c.n)+'</b><span>'+esc(c.s)+'</span>'+
-    (c.t?'<span class="optTag'+(c.tn?' new':'')+'">'+esc(c.t)+'</span>':'')+'</span><span class="tick">'+ico('u-check')+'</span></button>'}).join('');
+    (c.t?'<span class="optTag'+(c.tc?' '+c.tc:'')+'">'+esc(c.t)+'</span>':'')+'</span><span class="tick">'+ico('u-check')+'</span></button>'}).join('');
 $('monthGrid').innerHTML=MONTHS.map(function(m){
   return '<button type="button" class="chip" role="radio" aria-checked="false" data-month="'+m.key+'">'+
     (m.tag?'<em class="'+m.cls+'">'+m.tag+'</em>':'')+'<b>'+m.n+'</b><span>'+m.y+'</span></button>'}).join('');
@@ -1368,65 +1496,76 @@ function renderAges(){
     return '<button type="button" role="checkbox" aria-checked="'+(S.ages.indexOf(i)>=0)+'" data-age="'+i+'">'+i+'</button>'}).join('');
 }
 
-/* ============================ СОВЕТ ЭКСПЕРТА ============================ */
+/* ============================ СОВЕТЫ ============================ */
 function tip(){
-  var m=monthByKey(S.month), mm=m?m.m:-1, has=function(id){return S.dirs.indexOf(id)>=0};
-  if(S.step===9)return S.delivered?'Заявка у нас. Если вопрос срочный — звоните: <b>+7 932 062-96-16</b>, номер один на двоих.':'Текст заявки уже собран. Отправьте его в <b>MAX</b> — так мы увидим её быстрее всего.';
-  if(S.step===8)return 'Пишем и звоним только по делу: варианты тура, цены и бронь. Никаких рассылок. Срочно — <b>звонок или MAX</b>.';
-  if(S.step===7){if(S.budgetUnknown)return 'Не знать бюджет — нормально. Пришлём три сценария: <b>экономный</b>, оптимальный и «вау», а вы выберете по ощущениям.';
-    return 'Считаем <b>на всех с дорогой</b>. Если бюджет плотный — двигаем даты на 2–3 дня или берём отель на полкатегории ниже: экономия до 25%.'}
+  var m=monthByKey(S.month),mm=m?m.m:-1,has=function(id){return S.dirs.indexOf(id)>=0};
+  if(S.step===9)return S.delivered?'Заявка у нас. Если вопрос срочный — пишите в <b>MAX</b> или звоните: <b>+7 932 062-96-16</b>, номер один на двоих.':'Текст заявки уже собран. Отправьте его в <b>MAX</b> — так мы увидим её быстрее всего.';
+  if(S.step===8)return 'Пишем и звоним только по делу: варианты тура, цены и бронь. Рассылки — <b>только с вашего согласия</b>. Срочно — звонок или MAX.';
+  if(S.step===7){
+    if(S.budgetUnknown)return 'Не знать бюджет — нормально. Пришлём три сценария: <b>экономный</b>, оптимальный и «вау», а вы выберете по ощущениям.';
+    return 'Считаем <b>на всех с дорогой</b>. Подбор 3 000 ₽ входит в цену тура при покупке — то есть при бронировании вы за него не платите дважды.'}
   if(S.step===6){
-    if(has('moscow')||has('spb')||has('kaliningrad'))return 'Для городов России чаще берут <b>3–4★ с завтраками</b> в центре: вы всё равно весь день на ногах, а доплата за «всё включено» тут не нужна.';
-    if(S.types.indexOf('party')>=0)return 'Тусовочные отели и «всё включено» — лучшая связка: напитки уже в цене, а бары за территорией бьют по кошельку.';
-    return 'Звёзды в Турции и Египте честнее, чем в России: <b>5★</b> там — это пляж, питание и анимация. В городах Европы и РФ ориентируйтесь на район и отзывы.'}
+    if(S.dirs.length&&S.dirs.every(function(id){return ['moscow','spb','kaliningrad','china','korea','japan','uzbekistan','armenia','azerbaijan'].indexOf(id)>=0}))
+      return 'Для экскурсионных поездок обычно берут <b>3–4★ с завтраками</b> в центре: вы весь день на маршруте, «всё включено» тут просто не нужно.';
+    if(S.types.indexOf('party')>=0)return 'Тусовочный отель и «всё включено» — лучшая связка: напитки уже в цене, а бары за территорией бьют по кошельку.';
+    return 'Если сомневаетесь — оставьте <b>«Подскажите»</b>: посоветуем, при каком формате отдыха лучше брать «Всё включено», а где достаточно завтраков, и пришлём варианты.'}
   if(S.step===5){
     if(S.types.indexOf('party')>=0&&S.types.indexOf('family')>=0)return 'Тусовка + дети — сочетание рабочее, но ищем отели с <b>разделёнными зонами</b>: детская анимация до 22:00, взрослая — отдельно.';
     if(S.types.indexOf('city')>=0)return 'Городской отель: смотрим не на звёзды, а на <b>пешую доступность центра</b> и тишину окон. Подскажем конкретные адреса.';
     if(S.types.indexOf('beach')>=0)return '«Первая линия» у всех разная: где-то 30 метров, где-то через дорогу и ж/д. Мы проверяем <b>реальный путь до пляжа</b> по карте.';
     return 'Формат отеля важнее звёзд: тихая «четвёрка» у моря часто даёт больше отдыха, чем шумная «пятёрка».'}
-  if(S.step===4){if(S.kids>0)return 'Укажите возраст <b>на дату возвращения</b>: если ребёнку исполняется 2 или 12 лет в поездке, тариф меняется. Это реальная экономия.';
-    return 'Если едете компанией от 4 человек — считаем и <b>групповой тариф</b> у оператора, и два соседних номера: иногда второй вариант дешевле.'}
+  if(S.step===4){
+    if(S.kids>0)return 'Укажите возраст <b>на дату возвращения</b>: если ребёнку исполняется 2 или 12 лет в поездке, тариф меняется. Это реальная экономия.';
+    return 'Если едете компанией от 4 человек — считаем и <b>групповой тариф</b>, и два соседних номера: иногда второй вариант дешевле.'}
   if(S.step===3){
     if(has('krasnodar')&&(mm===6||mm===7))return 'Июль–август в Сочи — пик цен. <b>Сентябрь</b>: то же тёплое море, свободные пляжи и минус 20–30% к стоимости.';
-    if(has('spb')&&(mm===5||mm===6))return 'Белые ночи — с конца мая по начало июля. Отели в центре на эти даты разбирают за <b>2–3 месяца</b>, лучше бронировать сейчас.';
-    if(has('kavkaz')&&(mm===11||mm===0||mm===1))return 'Зимой Кавказ двойной: <b>Домбай и Архыз</b> — катание, <b>Кисловодск</b> — санатории, нарзан и прогулки без снега.';
-    if(mm===11||mm===0)return 'Новогодние заезды дорожают ближе к дате. Раннее бронирование на Новый год даёт <b>до 30%</b> и лучший выбор номеров.';
+    if(has('spb')&&(mm===5||mm===6))return 'Белые ночи — с конца мая по начало июля. Отели в центре на эти даты разбирают за <b>2–3 месяца</b>.';
+    if((has('kavkaz')||has('dagestan'))&&(mm===11||mm===0||mm===1))return 'Зимой Кавказ двойной: <b>Домбай и Архыз</b> — катание, <b>Кисловодск</b> — санатории и прогулки. Дагестан зимой мягче, но в горах снег.';
+    if(has('japan')&&(mm===2||mm===3))return 'Сакура в Токио и Киото — конец марта–начало апреля. Отели на эти даты бронируют <b>за полгода</b>, иначе цена удваивается.';
+    if(has('ustyug')&&(mm===10||mm===11||mm===0))return 'Великий Устюг зимой — это программа Деда Мороза: места в группах и билеты разбирают <b>с сентября</b>. Успеем, если не тянуть.';
+    if((has('kenya')||has('tanzania'))&&mm>=5&&mm<=9)return 'Июль–сентябрь — <b>великая миграция</b> в Масаи-Мара и Серенгети. Лучшее сафари в году, но лоджи бронируют заранее.';
+    if(mm===11||mm===0)return 'Новогодние заезды дорожают ближе к дате. Раннее бронирование даёт <b>до 30%</b> и лучший выбор номеров.';
     return 'Гибкие даты ±3 дня почти всегда находят вылет дешевле. Мы покажем разницу в рублях, а не на словах.'}
   if(S.step===2){
-    if(S.city==='nn')return 'Верно: из <b>Стригино</b> чартерная сетка шире. Сравним с Чебоксарами и Казанью и честно скажем, где итог дешевле с учётом дороги.';
-    if(S.city==='ground')return 'По России без перелёта — отличная идея: <b>поезд</b> до Москвы и Питера, свой автомобиль — в Сочи и на Кавказ. Подберём отель без авиаблока.';
+    if(S.city==='nn')return 'Из <b>Нижнего Новгорода</b> есть чартеры в Турцию и Египет — иногда дешевле, чем из Казани. Сравним оба города и честно скажем, где итог выгоднее.';
+    if(S.city==='sochi'&&has('krasnodar'))return 'Вы вылетаете из Сочи и хотите отдыхать в Краснодарском крае — считаем <b>без перелёта</b>: только отель, это заметно дешевле.';
+    if(S.city==='ground')return 'По России без перелёта — отличная идея: <b>поезд</b> до Москвы и Питера, свой автомобиль — в Сочи, на Кавказ и в Дагестан.';
+    if(S.city==='minvody')return 'Минеральные Воды — правильная точка для <b>Кавказа и санаториев</b>: Кисловодск, Пятигорск, Домбай и Архыз рядом.';
     return 'Мы всегда проверяем <b>2–3 города вылета</b>: перелёт — половина стоимости тура, и разница бывает в десятки тысяч.'}
-  if(has('turkey')&&(mm===11||mm===0||mm===1))return 'Турция зимой — это <b>SPA-отели с подогреваемым бассейном</b>, а не пляж. За морем в январе лучше в Египет, ОАЭ или Таиланд.';
-  if(has('kavkaz'))return 'Кавказ — это три разных отпуска: <b>санатории</b> Кисловодска, <b>горы</b> Домбая и Архыза и <b>впечатления</b> Дагестана. Скажите, что ближе.';
+  if(has('turkey')&&(mm===11||mm===0||mm===1))return 'Турция зимой — это <b>SPA-отели с подогреваемым бассейном</b>, а не пляж. За морем в январе лучше в Египет, ОАЭ, Оман или Таиланд.';
+  if(has('dagestan'))return 'Дагестан — это <b>экскурсионный тур</b>, а не пляж: Дербент, Сулакский каньон, Гуниб и Гамсутль. Лучший сезон — май–октябрь.';
+  if(has('kavkaz'))return 'Кавказ — три разных отпуска: <b>санатории</b> Кисловодска, <b>горы</b> Домбая и Архыза, <b>лыжи</b> зимой. Скажите, что ближе.';
   if(has('moscow')||has('spb'))return 'Города России дешевле в будни: заезд <b>с воскресенья по четверг</b> экономит до 25% против пятницы–субботы.';
-  if(has('krasnodar'))return 'Краснодарский край — это не только Сочи: <b>Анапа</b> дешевле и лучше для малышей, <b>Геленджик</b> — для прогулок, <b>Сочи</b> — для гор и движухи.';
+  if(has('krasnodar'))return 'Краснодарский край — не только Сочи: <b>Анапа</b> дешевле и лучше для малышей, <b>Геленджик</b> — для прогулок, <b>Сочи</b> — для гор и движухи.';
+  if(has('abkhazia'))return 'Абхазия — <b>без визы и загранпаспорта</b>, въезд по российскому паспорту. Море и горы рядом, но сервис проще: подберём проверенные отели.';
   if(S.dirs.length>1)return 'Отличный набор для сравнения. Посчитаем все выбранные направления на одни даты — увидите <b>цену за одинаковый уровень</b>.';
-  return 'Россия — без визы, загранпаспорта и валютных сюрпризов. Отметьте до трёх направлений: покажем, где ваши деньги дадут больше отдыха.';
+  if(curSeason()==='summer')return 'Летом первым блоком идёт <b>Россия и Абхазия</b>: своё море, горы и экскурсии без визы. Азия и Турция — ниже, но их тоже считаем.';
+  return 'Зимой наверху <b>Азия и тёплое море</b> — там сейчас сезон. Россия и Абхазия — third блок: горы, санатории и лыжи тоже в продаже.';
 }
 function levelNote(){
-  var cityOnly=S.dirs.length&&S.dirs.every(function(id){var d=dirById(id);return d&&(id==='moscow'||id==='spb'||id==='kaliningrad')});
-  if(cityOnly)return 'Для Москвы, Питера и Калининграда обычно берут <b>3–4★ с завтраками</b> в центре — это оптимум по цене и впечатлениям.';
+  var cityOnly=S.dirs.length&&S.dirs.every(function(id){return ['moscow','spb','kaliningrad','china','korea','japan','uzbekistan','armenia','azerbaijan','india','morocco'].indexOf(id)>=0});
+  if(cityOnly)return 'Для экскурсионных поездок обычно берут <b>3–4★ с завтраками</b> в центре — это оптимум по цене и впечатлениям.';
   if(S.stars==='5')return 'Пятёрки разные: <b>premium</b> и «условные 5★» отличаются в разы. Пришлём только те, где сами уверены, с отзывами.';
   if(S.stars==='3')return 'Хорошая «тройка» у моря часто выигрывает у плохой «четвёрки». Смотрим на <b>свежие отзывы и пляж</b>, а не на цифру.';
-  if(S.stars==='guest')return 'Гостевые дома и базы — сильный вариант по России: <b>Сочи, Кавказ, Алтай, Карелия</b>. Проверяем отопление, питание и дорогу.';
-  return 'Если сомневаетесь — оставьте «Подскажете»: пришлём варианты в двух уровнях, и разница будет видна сразу.';
+  if(S.stars==='guest')return 'Гостевые дома и базы — сильный вариант по России: <b>Сочи, Кавказ, Дагестан, Алтай, Карелия</b>. Проверяем отопление, питание и дорогу.';
+  return 'Если сомневаетесь — оставьте <b>«Подскажите»</b>: посоветуем, при каком формате отдыха лучше брать «Всё включено», а где достаточно завтраков, и пришлём варианты.';
 }
 
-/* ============================ ОБНОВЛЕНИЕ ИНТЕРФЕЙСА ============================ */
+/* ============================ ОБНОВЛЕНИЕ ============================ */
 function setField(id,val,emptyId,isEmpty){
   var el=$(id);if(!el)return;
-  if(el.textContent!==val){el.textContent=val;var p=el.parentNode;p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');}
+  if(el.textContent!==val){el.textContent=val;var p=el.parentNode;p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash')}
   if(emptyId)$(emptyId).classList.toggle('empty',!!isEmpty);
 }
 function completeness(){
   var checks=[S.dirs.length>0,!!S.city&&!(S.city==='other'&&!S.cityOther.trim()),!!S.month||!!S.exact,S.types.length>0,!!S.stars,
     S.budgetUnknown||S.budget>0,S.name.trim().length>1,S.phone.length===11,S.consent];
-  var n=checks.filter(Boolean).length;return Math.round(n/checks.length*100);
+  return Math.round(checks.filter(Boolean).length/checks.length*100);
 }
 function updatePass(){
-  var to=S.dirs.length?dirById(S.dirs[0]).c:'···';
   setField('passFrom',cityCode());setField('passFromName',cityName());
-  setField('passTo',to);setField('passToName',S.dirs.length?dirsLabel():'выберите направление');
+  setField('passTo',S.dirs.length?dirById(S.dirs[0]).c:'···');
+  setField('passToName',S.dirs.length?dirsLabel():'выберите направление');
   $('passToName').title=dirsLabel();
   setField('passDate',dateShort(),'pfDate',dateShort()==='— —');
   setField('passNights',S.nights+' '+nightsWord(S.nights));
@@ -1442,7 +1581,7 @@ function updatePass(){
   st.textContent=S.sent?(S.delivered?'Отправлено':'К отправке'):'Черновик';
   var stamp=$('passStamp');
   if(S.sent){var d=new Date();$('stampDate').textContent=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();
-    if(!stamp.classList.contains('on'))stamp.classList.add('on');}
+    if(!stamp.classList.contains('on'))stamp.classList.add('on')}
   else stamp.classList.remove('on');
 }
 function updateRail(){
@@ -1459,14 +1598,11 @@ function updateRail(){
   $('topProg').style.width=(S.step===9?100:((S.step-1)/8*100))+'%';
 }
 function updateFoot(){
-  var last=S.step===8;
   $('backBtn').disabled=S.step===1;
   $('cardFoot').style.display=S.step===9?'none':'flex';
-  var label=sending?'Отправляем…':last?'Отправить заявку':'Далее';
+  var last=S.step===8,label=sending?'Отправляем…':last?'Отправить заявку':'Далее';
   [$('nextBtn'),$('mNext')].forEach(function(b){
-    b.querySelector('span').textContent=label;
-    b.disabled=sending;
-    b.classList.toggle('ready',!sending&&valid(S.step).ok);
+    b.querySelector('span').textContent=label;b.disabled=sending;
     var u=b.querySelector('svg use');if(u)u.setAttribute('href',sending?'#u-clock':last?'#u-plane-f':'#u-ar');
     if(sending&&!b.querySelector('.spin')){var s=document.createElement('span');s.className='spin';b.appendChild(s)}
     if(!sending){var sp=b.querySelector('.spin');if(sp)sp.remove()}
@@ -1477,7 +1613,7 @@ function updateFoot(){
     7:budgetLabel(),8:'Ответим в ближайшее время'};
   $('footHint').textContent=hints[S.step]||'';
   $('mRoute').textContent=cityCode()+' → '+(S.dirs.length?dirById(S.dirs[0]).c:'···');
-  $('mStep').textContent='Шаг '+Math.min(S.step,8)+' из 8 · '+S.nights+' '+nightsWord(S.nights)+' · талон';
+  $('mStep').textContent='Шаг '+Math.min(S.step,8)+' из 8 · '+(inFrame?'талон ниже ↓':'открыть талон');
 }
 function sync(){
   var acc=ACC[S.step]||ACC[1];
@@ -1507,16 +1643,15 @@ function sync(){
   $('budgetRange').value=S.budget;$('budgetRange').disabled=S.budgetUnknown;
   $('budgetRange').style.setProperty('--p',((S.budget-40000)/760000*100)+'%');
   $('budgetUnknown').setAttribute('aria-checked',String(S.budgetUnknown));
-  $('consentWrap').classList.toggle('bad',false);
-  $('expertTip').innerHTML=tip();
-  updatePass();updateRail();updateFoot();save();
+  $('expertTip').innerHTML=tip().replace('third блок','третий блок');
+  updatePass();updateRail();updateFoot();save();reportHeight();
 }
 
 /* ============================ НАВИГАЦИЯ ============================ */
 function valid(n){
   if(n===1&&!S.dirs.length)return{ok:false,msg:'Выберите хотя бы одно направление — или отметьте «Не определился».'};
   if(n===2){if(!S.city)return{ok:false,msg:'Укажите город вылета.'};
-    if(S.city==='other'&&S.cityOther.trim().length<2)return{ok:false,msg:'Напишите город вылета — хотя бы две буквы.',focus:$('cityOther')};}
+    if(S.city==='other'&&S.cityOther.trim().length<2)return{ok:false,msg:'Напишите город вылета — хотя бы две буквы.',focus:$('cityOther')}}
   if(n===3&&!S.month&&!S.exact)return{ok:false,msg:'Выберите месяц поездки или укажите точную дату.'};
   if(n===5&&!S.types.length)return{ok:false,msg:'Отметьте формат отеля — хотя бы один из восьми.'};
   if(n===8){
@@ -1536,6 +1671,7 @@ function showErr(n,v){
     $('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake');
     $('live').textContent=v.msg;
     if(v.focus)v.focus();
+    reportHeight();
   }
 }
 function go(n,skipValidate){
@@ -1546,8 +1682,12 @@ function go(n,skipValidate){
   if(n===9)renderResult();
   sync();
   $('live').textContent=n===9?'Заявка собрана':'Шаг '+n+' из 8';
-  var card=$('card'),top=card.getBoundingClientRect().top+window.pageYOffset-(parseInt(getComputedStyle(root).getPropertyValue('--hh'))||70)-16;
-  if(window.pageYOffset>top+40||window.innerWidth<1080)window.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'});
+  var card=$('card'),hh=parseInt(getComputedStyle(root).getPropertyValue('--hh'))||70;
+  if(inFrame)parentScroll(card.getBoundingClientRect().top+window.pageYOffset-12);
+  else{
+    var top=card.getBoundingClientRect().top+window.pageYOffset-hh-16;
+    if(window.pageYOffset>top+40||window.innerWidth<1080)window.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'});
+  }
 }
 function next(){if(sending)return;if(S.step===8){var v=valid(8);if(!v.ok){showErr(8,v);return}submit()}else go(S.step+1)}
 function back(){if(S.step>1)go(S.step-1,true)}
@@ -1561,13 +1701,16 @@ $('card').addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
   var d=t.dataset;
   if(d.goto){go(+d.goto,true);return}
-  if(d.filter){dirFilter=d.filter;[].forEach.call($('dirFilters').children,function(b){b.setAttribute('aria-selected',String(b.dataset.filter===dirFilter))});renderDirs();syncDirs();return}
+  if(d.filter){dirFilter=d.filter;dirQuery='';$('dirSearch').value='';renderDirs();syncDirs();sync();return}
+  if(d.gtoggle){
+    var sec=t.closest('.dgroup'),isOpen=!sec.classList.contains('collapsed');
+    openGroups[d.gtoggle]=!isOpen;renderDirs();syncDirs();reportHeight();return;
+  }
   if(d.dir){toggleDir(d.dir);return}
-  if(d.unselect){S.dirs=S.dirs.filter(function(x){return x!==d.unselect});syncDirs();sync();return}
+  if(d.unselect){S.dirs=S.dirs.filter(function(x){return x!==d.unselect});renderDirs();sync();return}
   if(d.city){
-    S.city=d.city;sync();
-    clearTimeout(autoTimer);
-    if(d.city!=='other'){autoTimer=setTimeout(function(){if(S.step===2&&S.city===d.city)go(3)},420)}
+    S.city=d.city;sync();clearTimeout(autoTimer);
+    if(d.city!=='other')autoTimer=setTimeout(function(){if(S.step===2&&S.city===d.city)go(3)},420);
     else setTimeout(function(){$('cityOther').focus()},60);
     return;
   }
@@ -1606,9 +1749,20 @@ $('card').addEventListener('click',function(e){
   if(d.send){sendVia(d.send);return}
   if(t.id==='flexToggle'){S.flex=!S.flex;sync();return}
   if(t.id==='budgetUnknown'){S.budgetUnknown=!S.budgetUnknown;sync();return}
-  if(t.id==='dirSearchClear'){dirQuery='';$('dirSearch').value='';renderDirs();syncDirs();$('dirSearch').focus();return}
-  if(t.id==='dirEmptyReset'){dirQuery='';dirFilter='all';$('dirSearch').value='';
-    [].forEach.call($('dirFilters').children,function(b){b.setAttribute('aria-selected',String(b.dataset.filter==='all'))});renderDirs();syncDirs();return}
+  if(t.id==='seasonBtn'){
+    S.season=curSeason()==='summer'?'winter':'summer';openGroups={};
+    renderDirs();sync();
+    toast(S.season==='summer'?'Порядок блоков: лето — Россия и Абхазия поднялись выше':'Порядок блоков: зима — Азия и тёплое море наверху','ok');
+    return;
+  }
+  if(t.id==='expandAll'){
+    var secs=[].slice.call($('dirGrid').querySelectorAll('.dgroup'));
+    var allOpen=secs.length>0&&secs.every(function(x){return !x.classList.contains('collapsed')});
+    secs.forEach(function(x){openGroups[x.dataset.g]=!allOpen});
+    renderDirs();syncDirs();reportHeight();return;
+  }
+  if(t.id==='dirSearchClear'){dirQuery='';$('dirSearch').value='';renderDirs();syncDirs();$('dirSearch').focus();reportHeight();return}
+  if(t.id==='dirEmptyReset'){dirQuery='';dirFilter='all';$('dirSearch').value='';renderDirs();syncDirs();reportHeight();return}
   if(t.id==='consentOpen'){openConsent();return}
 });
 function toggleDir(id){
@@ -1619,23 +1773,23 @@ function toggleDir(id){
     if(i>=0)S.dirs.splice(i,1);
     else{if(S.dirs.length>=3){toast('Максимум три направления — уберите одно, чтобы добавить новое','warn');return}S.dirs.push(id)}
   }
-  syncDirs();sync();
+  renderDirs();sync();
 }
-$('dirSearch').addEventListener('input',function(){dirQuery=this.value;renderDirs();syncDirs()});
+$('dirSearch').addEventListener('input',function(){dirQuery=this.value;renderDirs();syncDirs();reportHeight()});
 $('cityOther').addEventListener('input',function(){S.cityOther=this.value;sync()});
 $('exactDate').addEventListener('change',function(){
   S.exact=this.value;
   if(S.exact){var d=new Date(S.exact+'T00:00:00');if(!isNaN(d))S.month=d.getFullYear()+'-'+d.getMonth()}
   sync();
 });
-(function(){var d=new Date(),iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);$('exactDate').min=iso})();
+(function(){var d=new Date();$('exactDate').min=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)})();
 $('nightsRange').addEventListener('input',function(){S.nights=+this.value;sync()});
 $('budgetRange').addEventListener('input',function(){S.budget=+this.value;S.budgetUnknown=false;sync()});
 $('fName').addEventListener('input',function(){S.name=this.value;sync()});
 $('fComment').addEventListener('input',function(){S.comment=this.value;save()});
 $('fPhone').addEventListener('input',function(){
   var v=maskPhone(this.value);this.value=v;S.phone=v.replace(/\D/g,'');
-  var p=v.length;try{this.setSelectionRange(p,p)}catch(e){}
+  try{this.setSelectionRange(v.length,v.length)}catch(e){}
   sync();
 });
 $('fPhone').addEventListener('focus',function(){if(!this.value){this.value='+7 (';S.phone='7'}});
@@ -1648,10 +1802,8 @@ $('card').addEventListener('keydown',function(e){
   e.preventDefault();next();
 });
 document.addEventListener('click',function(e){
-  var a=e.target.closest('[data-scroll]');
-  if(a){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
   var s=e.target.closest('[data-send]');
-  if(s&&!$('card').contains(s)){sendVia(s.dataset.send)}
+  if(s&&!$('card').contains(s))sendVia(s.dataset.send);
 });
 window.addEventListener('scroll',function(){$('topbar').classList.toggle('scrolled',window.pageYOffset>12)},{passive:true});
 
@@ -1673,16 +1825,15 @@ function requestText(){
   L.push('Телефон: '+(S.phone?fmtPhone(S.phone):'—'));
   L.push('Удобный канал: '+chanLabel());
   L.push('Пожелания: '+(S.comment.trim()||'—'));
+  L.push('———————————————');
+  L.push('Подбор: 3 000 ₽ — при покупке тура входит в стоимость.');
+  L.push('Оплата: расчётный счёт по договору, кассовый чек; для организаций — акт.');
   L.push('Согласие на обработку ПД: '+(S.consent?'да':'нет'));
   return L.join('\n');
 }
 function copyText(silent){
   var text=requestText();
   function ok(){if(!silent)toast('Текст заявки скопирован в буфер обмена','ok');return true}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    return navigator.clipboard.writeText(text).then(ok).catch(function(){return fallback()});
-  }
-  return Promise.resolve(fallback());
   function fallback(){
     try{
       var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
@@ -1694,16 +1845,23 @@ function copyText(silent){
     setTimeout(function(){var t=$('manualCopy');if(t){t.focus();t.select()}},80);
     return false;
   }
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text).then(ok).catch(fallback);
+  return Promise.resolve(fallback());
 }
 function sendVia(ch){
-  var text=requestText(), enc=encodeURIComponent(text);
+  var text=requestText(),enc=encodeURIComponent(text);
   if(ch==='wa'){window.open('https://wa.me/'+CONFIG.phoneDigits+'?text='+enc,'_blank','noopener');toast('Открыли WhatsApp с готовым текстом — нажмите «Отправить»','ok');return}
-  if(ch==='mail'){window.location.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Заявка на подбор тура '+ticketId())+'&body='+enc;toast('Открыли почтовую программу с готовым письмом','ok');return}
-  if(ch==='call'){window.location.href='tel:'+CONFIG.phone;return}
+  if(ch==='mail'){window.open('mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Заявка на подбор тура '+ticketId())+'&body='+enc,'_top');toast('Открыли почтовую программу с готовым письмом','ok');return}
+  if(ch==='call'){window.open('tel:'+CONFIG.phone,'_top');return}
+  var hasData=S.dirs.length>0||S.step>2||S.phone.length===11;
+  if(ch==='max'&&!hasData){
+    window.open(CONFIG.maxUrl,'_blank','noopener');
+    toast('Открыли чат MAX — напишите нам, ответим в ближайшее время','ok');return;
+  }
   copyText(true).then(function(copied){
     if(ch==='max'){
       window.open(CONFIG.maxUrl,'_blank','noopener');
-      toast(copied?'Текст заявки скопирован. В MAX откройте чат с '+CONFIG.phoneHuman+' и вставьте его.':'Скопируйте текст заявки ниже и отправьте в MAX на '+CONFIG.phoneHuman,'ok',
+      toast(copied?'Текст заявки скопирован — вставьте его в чат MAX и нажмите «Отправить»':'Скопируйте текст заявки и отправьте его в MAX',copied?'ok':'warn',
         {label:'Показать текст',fn:function(){openModal('Текст заявки','<textarea readonly id="manualCopy">'+esc(text)+'</textarea>')}});
     }else{
       window.open('https://t.me/+'+CONFIG.phoneDigits,'_blank','noopener');
@@ -1720,7 +1878,7 @@ function downloadText(){
   }catch(e){toast('Браузер не дал сохранить файл — скопируйте текст','warn')}
 }
 function shareText(){
-  if(navigator.share){navigator.share({title:'Заявка на подбор тура · Маршрут построен 21',text:requestText()}).catch(function(){})}
+  if(navigator.share)navigator.share({title:'Заявка на подбор тура · Маршрут построен 21',text:requestText()}).catch(function(){});
   else copyText();
 }
 
@@ -1731,19 +1889,16 @@ function submit(){
     'Талон':ticketId(),'Направления':dirsLabel()||'—','Вылет':cityName(),'Когда':whenLabel(),
     'Гости':paxLabel(),'Формат отеля':typesLabel()||'—','Уровень':starsLabel(),'Питание':mealLabel(),
     'Бюджет':budgetLabel(),'Имя':S.name.trim(),'Телефон':fmtPhone(S.phone),'Канал связи':chanLabel(),
-    'Пожелания':S.comment.trim()||'—','Источник':CONFIG.site+' · квиз подбора тура',
-    _subject:'Новая заявка на подбор тура · '+ticketId()+' · '+(dirsLabel()||'без направления'),
+    'Пожелания':S.comment.trim()||'—','Подбор':'3 000 ₽ — при покупке тура входит в стоимость',
+    'Источник':CONFIG.site+' · квиз подбора тура',
+    _subject:'Заявка на подбор тура · '+ticketId()+' · '+(dirsLabel()||'без направления'),
     _template:'table',_captcha:'false',_honey:''
   };
   var ctrl=('AbortController' in window)?new AbortController():null;
   var timer=setTimeout(function(){if(ctrl)ctrl.abort()},9000);
   var req=window.fetch?fetch(CONFIG.formUrl,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined}).then(function(r){return r.json().catch(function(){return{}})}):Promise.reject(new Error('no fetch'));
-  req.then(function(data){
-    clearTimeout(timer);
-    var ok=data&&(data.success===true||data.success==='true');
-    finish(ok);
-  }).catch(function(){clearTimeout(timer);finish(false)});
+  req.then(function(data){clearTimeout(timer);finish(!!(data&&(data.success===true||data.success==='true')))}).catch(function(){clearTimeout(timer);finish(false)});
 }
 function finish(ok){
   sending=false;S.sent=true;S.delivered=!!ok;S.maxStep=8;
@@ -1753,31 +1908,28 @@ function finish(ok){
 function renderResult(){
   var ok=S.delivered;
   var head='<div class="resHead"><span class="resBadge'+(ok?'':' warn')+'">'+ico(ok?'u-check':'u-ticket')+'</span><div>'+
-    '<h2 id="t9">'+(ok?'Заявка отправлена. Маршрут строим!':'Заявка собрана — остался один клик')+'</h2>'+
-    '<p>'+(ok
-      ? esc(S.name.trim()||'Спасибо')+', ваша заявка '+ticketId()+' уже на почте у Лидии и Ольги. Ответим в ближайшее время и пришлём 3–5 вариантов с ценами. Хотите быстрее — напишите нам в MAX, текст заявки уже готов.'
-      : 'Мы собрали всё в готовый текст и талон. Автоотправка сейчас недоступна, поэтому просто выберите канал ниже — сообщение уже заполнено, вам останется нажать «Отправить».')+
+    '<h2 id="t9">'+(ok?'Заявка отправлена. Маршрут строим!':'Заявка собрана — остался один клик')+'</h2><p>'+
+    (ok?esc(S.name.trim()||'Спасибо')+', ваша заявка '+ticketId()+' уже на почте у Лидии и Ольги. Ответим в ближайшее время и пришлём 3–5 вариантов с ценами. Хотите быстрее — напишите в MAX, текст заявки уже готов.'
+       :'Мы собрали всё в готовый текст и талон. Автоотправка сейчас недоступна, поэтому просто выберите канал ниже — сообщение уже заполнено, останется нажать «Отправить».')+
     '</p></div></div>';
   var sends='<div class="sendGrid">'+
     '<button class="send max" type="button" data-send="max"><span class="si">'+ico('u-chat')+'</span><span><b>MAX</b><span>быстрее всего · скопируем текст</span></span></button>'+
     '<a class="send wa" href="https://wa.me/'+CONFIG.phoneDigits+'?text='+encodeURIComponent(requestText())+'" target="_blank" rel="noopener"><span class="si">'+ico('u-chat')+'</span><span><b>WhatsApp</b><span>текст подставим сами</span></span></a>'+
     '<button class="send tg" type="button" data-send="tg"><span class="si">'+ico('u-plane')+'</span><span><b>Telegram</b><span>откроем чат по номеру</span></span></button>'+
-    '<a class="send mail" href="mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Заявка на подбор тура '+ticketId())+'&body='+encodeURIComponent(requestText())+'"><span class="si">'+ico('u-mail')+'</span><span><b>Почта</b><span>письмо уже готово</span></span></a>'+
-    '<a class="send call" href="tel:'+CONFIG.phone+'"><span class="si">'+ico('u-phone')+'</span><span><b>Позвонить</b><span>'+CONFIG.phoneHuman+'</span></span></a>'+
+    '<a class="send mail" href="mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Заявка на подбор тура '+ticketId())+'&body='+encodeURIComponent(requestText())+'" target="_top"><span class="si">'+ico('u-mail')+'</span><span><b>Почта</b><span>письмо уже готово</span></span></a>'+
+    '<a class="send call" href="tel:'+CONFIG.phone+'" target="_top"><span class="si">'+ico('u-phone')+'</span><span><b>Позвонить</b><span>'+CONFIG.phoneHuman+'</span></span></a>'+
     '</div>';
   var tools='<div class="resTools">'+
     '<button type="button" id="resCopy">'+ico('u-copy')+'Скопировать заявку</button>'+
     '<button type="button" id="resDl">'+ico('u-dl')+'Скачать .txt</button>'+
     '<button type="button" id="resShare">'+ico('u-share')+'Поделиться</button>'+
     '<button type="button" id="resEdit">'+ico('u-edit')+'Изменить ответы</button>'+
-    '<button type="button" id="resReset">'+ico('u-refresh')+'Новая подборка</button>'+
-    '</div>';
+    '<button type="button" id="resReset">'+ico('u-refresh')+'Новая подборка</button></div>';
   var steps='<ul class="next3">'+
-    '<li><u>01 · СЕЙЧАС</u><b>Читаем заявку</b><span>Проверяем наличие мест, стыковки и реальные отзывы по отелям.</span></li>'+
-    '<li><u>02 · В БЛИЖАЙШЕЕ ВРЕМЯ</u><b>Присылаем 3–5 вариантов</b><span>С ценами, фото и честными минусами каждого отеля.</span></li>'+
-    '<li><u>03 · ПОСЛЕ ВЫБОРА</u><b>Бронируем и ведём</b><span>Договор, документы, напоминания и связь с нами всю поездку.</span></li>'+
-    '</ul>';
-  var req='<div class="reqBox"><div class="rh"><span>Текст заявки · '+ticketId()+'</span><span>'+CONFIG.phoneHuman+'</span></div><pre id="reqPre">'+esc(requestText())+'</pre></div>';
+    '<li><u>01 · СЕЙЧАС</u><b>Читаем заявку</b><span>Уточняем детали в MAX или по телефону и согласовываем подбор — 3 000 ₽.</span></li>'+
+    '<li><u>02 · В БЛИЖАЙШЕЕ ВРЕМЯ</u><b>Присылаем 3–5 вариантов</b><span>С ценами, фото и честными минусами. При покупке тура подбор входит в его стоимость.</span></li>'+
+    '<li><u>03 · ПОСЛЕ ВЫБОРА</u><b>Бронируем и ведём</b><span>Договор, кассовый чек, документы. Для организаций — акт выполненных работ.</span></li></ul>';
+  var req='<div class="reqBox"><div class="rh"><span>Текст заявки · '+ticketId()+'</span><span>'+CONFIG.phoneHuman+'</span></div><pre>'+esc(requestText())+'</pre></div>';
   $('resultBox').innerHTML=head+sends+tools+steps+req;
   $('resCopy').addEventListener('click',function(){copyText()});
   $('resDl').addEventListener('click',downloadText);
@@ -1789,11 +1941,11 @@ function renderResult(){
 /* ============================ СБРОС / ЧЕРНОВИК ============================ */
 function resetAll(){
   undoBackup=JSON.parse(JSON.stringify(S));
-  S=JSON.parse(JSON.stringify(DEF));
-  dirFilter='all';dirQuery='';$('dirSearch').value='';
-  [].forEach.call($('dirFilters').children,function(b){b.setAttribute('aria-selected',String(b.dataset.filter==='all'))});
+  var keepSeason=S.season;
+  S=JSON.parse(JSON.stringify(DEF));S.season=keepSeason;
+  dirFilter='all';dirQuery='';openGroups={};$('dirSearch').value='';
   $('cityOther').value='';$('exactDate').value='';$('fName').value='';$('fPhone').value='';$('fComment').value='';$('fConsent').checked=false;
-  $('resumeBar').hidden=true;
+  $('resumeBar').hidden=true;closeModal();
   renderDirs();renderAges();go(1,true);
   toast('Ответы очищены','warn',{label:'Вернуть',fn:function(){
     if(!undoBackup)return;S=undoBackup;undoBackup=null;
@@ -1802,8 +1954,8 @@ function resetAll(){
     renderDirs();renderAges();go(Math.min(S.step,8),true);toast('Черновик возвращён','ok');
   }});
 }
-$('resetBtn').addEventListener('click',function(){resetAll()});
-$('resumeReset').addEventListener('click',function(){resetAll()});
+$('resetBtn').addEventListener('click',resetAll);
+$('resumeReset').addEventListener('click',resetAll);
 $('resumeGo').addEventListener('click',function(){$('resumeBar').hidden=true;go(savedStep,true)});
 
 /* ============================ СОГЛАСИЕ ============================ */
@@ -1811,7 +1963,8 @@ function openConsent(){
   openModal('Согласие на обработку персональных данных',
   '<p>Я даю согласие <b>ИП Емельянова Л. С.</b> (ИНН 526021307960, реестровый номер турагента РТА 0044374, адрес: г. Чебоксары, ул. Фридриха Энгельса, 11к1, офис 3) на обработку моих персональных данных в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>'+
   '<p><b>Какие данные:</b> имя, номер телефона, выбранные параметры поездки и пожелания, указанные в форме.</p>'+
-  '<p><b>Зачем:</b> подобрать тур, связаться со мной по указанным контактам, направить варианты отдыха и ответить на вопросы. Данные не передаются третьим лицам, кроме туроператоров, необходимых для бронирования, и не используются для рекламных рассылок.</p>'+
+  '<p><b>Зачем:</b> подобрать тур, связаться со мной по указанным контактам, направить варианты отдыха и ответить на вопросы. Данные не передаются третьим лицам, кроме туроператоров, необходимых для бронирования. Рекламные рассылки — только с отдельного согласия.</p>'+
+  '<p><b>Условия услуги:</b> подбор тура — 3 000 ₽; при покупке тура данная сумма входит в его стоимость. Оплата на расчётный счёт по договору, кассовый чек; для организаций — акт выполненных работ.</p>'+
   '<p><b>Срок и отзыв:</b> согласие действует до его отзыва. Отозвать можно письмом на <b>'+CONFIG.email+'</b> — данные удалим в течение 3 рабочих дней.</p>'+
   '<p><b>Как хранится:</b> черновик подборки сохраняется только в вашем браузере (localStorage) и очищается кнопкой «Начать заново».</p>');
 }
@@ -1820,39 +1973,45 @@ function openConsent(){
 function celebrate(){
   if(reduce)return;
   var c=document.createElement('canvas');c.className='fx';root.appendChild(c);
+  var W=inFrame?root.clientWidth:window.innerWidth,H=inFrame?Math.min(root.clientHeight,window.innerHeight*1.2):window.innerHeight;
   var ctx=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);
-  c.width=window.innerWidth*dpr;c.height=window.innerHeight*dpr;
-  c.style.width=window.innerWidth+'px';c.style.height=window.innerHeight+'px';
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+  c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
   var cols=['#FFB020','#FF6A45','#FF4D9D','#2FD4C4','#4DA3FF','#B6E82A'],P=[];
-  for(var i=0;i<96;i++)P.push({x:window.innerWidth*(.18+Math.random()*.64),y:window.innerHeight*.44+Math.random()*40,
+  for(var i=0;i<96;i++)P.push({x:W*(.18+Math.random()*.64),y:H*.42+Math.random()*40,
     vx:(Math.random()-.5)*8,vy:-7-Math.random()*10,w:5+Math.random()*8,h:9+Math.random()*10,
     a:Math.random()*6.28,va:(Math.random()-.5)*.32,c:cols[i%6],life:0});
   var start=performance.now(),prev=start,raf=0;
   function frame(t){
-    var dt=Math.min((t-prev)/16.7,3);prev=t;
-    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
-    var alive=0;
+    var dt=Math.min((t-prev)/16.7,3);prev=t;ctx.clearRect(0,0,W,H);var alive=0;
     for(var i=0;i<P.length;i++){var p=P[i];
       p.vy+=.3*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;p.vx*=.995;p.life+=dt;
-      if(p.y<window.innerHeight+70){alive++;
-        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=Math.max(0,1-p.life/160);
-        ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}
-    }
-    if(alive&&t-start<4200)raf=requestAnimationFrame(frame);
-    else{cancelAnimationFrame(raf);c.remove()}
+      if(p.y<H+70){alive++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);
+        ctx.globalAlpha=Math.max(0,1-p.life/160);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()}}
+    if(alive&&t-start<4200)raf=requestAnimationFrame(frame);else{cancelAnimationFrame(raf);c.remove()}
   }
   raf=requestAnimationFrame(frame);
 }
 
-/* ============================ ПЕРЕНОС ТАЛОНА ============================ */
+/* ============================ РАЗМЕЩЕНИЕ БЛОКОВ ============================ */
 var mq=window.matchMedia('(max-width:1080px)');
 function place(){
-  var col=$('passCol');
-  if(mq.matches){if(col.parentNode!==$('sheetBody'))$('sheetBody').appendChild(col)}
+  var col=$('passCol'),mb=$('mobileBar'),ts=$('toasts');
+  if(mq.matches&&!inFrame){if(col.parentNode!==$('sheetBody'))$('sheetBody').appendChild(col)}
   else{if(col.parentNode!==$('asideSlot'))$('asideSlot').appendChild(col);closeSheet()}
+  if(inFrame){
+    if(mb.parentNode!==$('layout'))$('layout').insertBefore(mb,$('asideSlot'));
+    if(ts.parentNode!==$('card'))$('card').insertBefore(ts,$('cardFoot'));
+  }else{
+    if(mb.parentNode!==root)root.appendChild(mb);
+    if(ts.parentNode!==root)root.appendChild(ts);
+  }
+  reportHeight();
 }
 if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place);
+window.addEventListener('resize',reportHeight);
+window.addEventListener('load',reportHeight);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reportHeight);
+if(inFrame&&window.ResizeObserver){try{new ResizeObserver(function(){reportHeight()}).observe(root)}catch(e){}}
 
 /* ============================ СТАРТ ============================ */
 var restored=load();
@@ -1866,6 +2025,7 @@ if(restored){
   $('resumeBar').hidden=false;
 }
 $('passBarcode').innerHTML=barcodeSVG(ticketId());
+reportHeight();
 window.addEventListener('beforeunload',save);
 })();
 </script>
