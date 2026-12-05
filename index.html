@@ -1,19 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="ru" class="nojs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Подбор тура онлайн — Маршрут построен 21</title>
-<meta name="description" content="Онлайн-подбор тура за 8 шагов: Россия и Абхазия без визы, Азия и экзотика, море и пляж, экскурсионные туры. Вылет из Чебоксар, Казани, Нижнего Новгорода, Москвы, Сочи. Лидия и Ольга, турагентство «Маршрут построен 21».">
+<meta name="description" content="Подберём тур под ваши даты и бюджет: Россия и Абхазия без визы, Азия, море и экскурсии. Вылет из Чебоксар, Казани, Нижнего Новгорода, Москвы. 3–5 вариантов с ценами.">
 <meta name="theme-color" content="#04121d">
 <meta property="og:title" content="Подбор тура онлайн — Маршрут построен 21">
 <meta property="og:description" content="8 коротких шагов — и мы соберём 3–5 вариантов тура под ваши даты и бюджет.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://маршрут21.рф/">
+<meta property="og:url" content="https://xn--21-6kc1cvaaoh7b.xn--p1ai/quiz">
+<!-- og-cover.png лежит рядом с этим файлом; загрузите его в корень сайта и укажите фактический абсолютный URL -->
+<meta property="og:image" content="https://xn--21-6kc1cvaaoh7b.xn--p1ai/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Подбор тура онлайн — Маршрут построен 21">
+<meta name="twitter:description" content="8 коротких вопросов — и 3–5 вариантов тура с ценами под ваши даты и бюджет.">
+<meta name="twitter:image" content="https://xn--21-6kc1cvaaoh7b.xn--p1ai/og-cover.png">
+<meta name="robots" content="index,follow">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://xn--21-6kc1cvaaoh7b.xn--p1ai/quiz">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304121d'/%3E%3Cpath d='M52 12L10 29l16 6 6 16z' fill='%23FFB020'/%3E%3Cpath d='M52 12L26 35' stroke='%23FF6A45' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <!--
   ============================================================================
   МАРШРУТ ПОСТРОЕН 21 · квиз подбора тура · один самодостаточный файл
@@ -26,6 +38,15 @@
   Автоотправка на почту: formsubmit.co. ОДИН РАЗ нажать «Activate form»
   в первом письме на marshrut.postroen21@yandex.ru. Если сервис недоступен —
   квиз собирает текст заявки и отдаёт в MAX / WhatsApp / Telegram / почту.
+  ----------------------------------------------------------------------------
+  v3 (свод четырёх ревью): исправлены обход валидации при отправке, гонка
+  автоперехода, каретка телефона и прошедшие даты; добавлены FAQ + JSON-LD,
+  og:image, события аналитики и захват UTM, необязательные email и «когда
+  удобно ответить», контекстные подписи кнопок, повтор автоотправки, тач-цели
+  44px и облегчённый фон на мобильных. Реквизиты и данные направлений не меняны.
+  ----------------------------------------------------------------------------
+  formsubmit.co: после активации формы сервис выдаёт случайный endpoint вместо
+  открытой почты — замените CONFIG.formUrl на него, чтобы не светить email в HTML.
   ============================================================================
 -->
 <style>
@@ -34,7 +55,7 @@ body{margin:0}
 .mp21{
   --ink:#04121d; --ink2:#08202f; --surface:#0c2434;
   --line:rgba(150,196,222,.16); --line2:rgba(150,196,222,.28);
-  --text:#EAF3F8; --muted:#9FB7C7; --dim:#6F8A9C;
+  --text:#EAF3F8; --muted:#9FB7C7; --dim:#7E97A8;
   --paper:#F5EFE3; --pink:#0B1F2C;
   --sea:#2FD4C4; --sky:#4DA3FF; --sun:#FFB020; --coral:#FF6A45;
   --magenta:#FF4D9D; --lime:#B6E82A; --indigo:#8C7BFF;
@@ -46,7 +67,7 @@ body{margin:0}
   --fm:'JetBrains Mono',ui-monospace,'SF Mono',Consolas,monospace;
   position:relative; isolation:isolate; min-height:100vh; min-height:100svh;
   background:var(--ink); color:var(--text); font-family:var(--fb);
-  font-size:16px; line-height:1.5; overflow-x:clip;
+  font-size:16px; line-height:1.5; overflow-x:hidden; overflow-x:clip;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
 .mp21.framed{min-height:0}
@@ -250,7 +271,7 @@ body{margin:0}
 .filters button{padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:13.5px;font-weight:600;
   color:var(--muted);transition:.22s;white-space:nowrap}
 .filters button:hover{color:var(--text);border-color:var(--line2)}
-.filters button[aria-selected="true"]{background:var(--accent);border-color:transparent;color:#04121d;font-weight:800}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:#04121d;font-weight:800}
 .filters button i{font-style:normal;font-family:var(--fm);font-size:11px;opacity:.7;margin-left:6px}
 .searchHint{font-size:12.2px;color:var(--sun);margin:-4px 0 12px}
 
@@ -340,7 +361,7 @@ body{margin:0}
 .chip[aria-checked="true"]{background:var(--a12);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .chip[aria-checked="true"] span{color:var(--muted)}
 .ageChips{display:flex;flex-wrap:wrap;gap:6px}
-.ageChips button{width:42px;height:38px;border-radius:10px;border:1px solid var(--line);font-family:var(--fm);font-size:13px;color:var(--muted);transition:.2s}
+.ageChips button{width:44px;height:42px;border-radius:10px;border:1px solid var(--line);font-family:var(--fm);font-size:13px;color:var(--muted);transition:.2s}
 .ageChips button:hover{border-color:var(--a60);color:var(--text)}
 .ageChips button[aria-checked="true"]{background:var(--accent);color:#04121d;border-color:transparent;font-weight:700}
 
@@ -563,6 +584,8 @@ body{margin:0}
 .foot .fl{display:flex;flex-direction:column;gap:7px}
 .foot .fl a{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted);transition:.2s}
 .foot .fl a:hover{color:var(--accent)}
+.foot .fc a.maplink{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;margin-top:4px;transition:.2s}
+.foot .fc a.maplink:hover{color:var(--sun)}
 .foot .fl svg{width:16px;height:16px;color:var(--accent)}
 .foot .dis{width:100%;font-size:11.5px;color:#5A7385;border-top:1px dashed var(--line);padding-top:14px;line-height:1.6}
 
@@ -626,6 +649,30 @@ body{margin:0}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 
+/* ============================ v3: ДОСТУПНОСТЬ / FAQ / ТАЧ-ЦЕЛИ ============================ */
+@supports not ((background-clip:text) or (-webkit-background-clip:text)){.intro h1 em{color:var(--sun)}}
+.stepper button{width:44px;height:44px}
+.iconbtn{width:44px;height:44px}
+.filters button,.seg button{min-height:44px}
+.resTools button{min-height:44px}
+.search .clr{width:32px;height:32px}
+.selChip button{width:22px;height:22px}
+.telbtn,.maxbtn{min-height:44px}
+[aria-invalid="true"]{border-color:var(--danger)!important;box-shadow:0 0 0 4px rgba(255,107,107,.14)!important}
+.step h2[tabindex="-1"]:focus{outline:none}
+.faq{max-width:1280px;margin:0 auto;padding:6px clamp(14px,3vw,30px) 34px}
+.faqTitle{font-family:var(--fd);font-weight:600;font-size:clamp(19px,2.4vw,25px);letter-spacing:-.5px;margin-bottom:14px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);margin-bottom:9px;overflow:hidden;transition:border-color .25s,background .25s}
+.faq details[open]{border-color:var(--a60);background:var(--a12)}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:15px 17px;font-weight:700;font-size:14.5px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';margin-left:auto;font-family:var(--fm);font-size:19px;color:var(--accent);transition:transform .25s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .fa{padding:0 17px 15px;font-size:13.5px;color:var(--muted);line-height:1.6;max-width:78ch}
+.faq .fa b{color:var(--text)}
+.faq .fa a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.foot .fl a.maplink svg{color:var(--sun)}
+
 /* ============================ АДАПТИВ ============================ */
 @media (max-width:1080px){
   .layout{grid-template-columns:minmax(0,1fr)}
@@ -635,11 +682,18 @@ body{margin:0}
   .stage{padding-bottom:110px}
   .foot{padding-bottom:110px}
   .framed .stage,.framed .foot{padding-bottom:24px}
-  .card{min-height:460px}
+  .card{min-height:420px}
 }
 @media (max-width:860px){.experts{display:none}.brand span{display:none}}
 @media (max-width:640px){
   .mp21{--hh:62px;font-size:15px}
+  .bg .b3,.bg .b4{display:none}
+  .bg .blob{filter:blur(46px);opacity:.3}
+  .bg .sky{opacity:.32}
+  .card{backdrop-filter:none;-webkit-backdrop-filter:none;min-height:420px}
+  .railScroll{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+  .intro .lede{font-size:14.5px}
+  .trust{gap:6px}.trust li{font-size:11px;padding:5px 9px}
   .telbtn span,.maxbtn span{display:none}
   .telbtn{padding:10px 12px}.maxbtn{padding:10px 13px}
   .brand .mark{width:36px;height:36px}
@@ -669,6 +723,26 @@ body{margin:0}
 }
 @media print{.topbar,.mobileBar,.bg,.cardFoot{display:none}.mp21{background:#fff;color:#000}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Маршрут построен 21", "legalName": "ИП Емельянова Л. С.", "url": "https://xn--21-6kc1cvaaoh7b.xn--p1ai/", "telephone": "+79320629616", "email": "marshrut.postroen21@yandex.ru", "priceRange": "₽₽", "address": {"@type": "PostalAddress", "streetAddress": "ул. Фридриха Энгельса, 11к1, офис 3", "addressLocality": "Чебоксары", "addressCountry": "RU"}, "areaServed": "RU", "identifier": [{"@type": "PropertyValue", "name": "Реестр турагентов РТА", "value": "0044374"}, {"@type": "PropertyValue", "name": "ИНН", "value": "526021307960"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит подбор тура и когда его оплачивать?", "acceptedAnswer": {"@type": "Answer", "text": "Подбор — 3 000 ₽. Сначала вы отправляете заявку, мы уточняем детали и согласовываем подбор. При покупке тура эта сумма входит в его стоимость — дважды за подбор вы не платите. Оплата — на расчётный счёт по договору, с кассовым чеком."}}, {"@type": "Question", "name": "Что я получу и как быстро?", "acceptedAnswer": {"@type": "Answer", "text": "3–5 проработанных вариантов с ценами, фото и честными минусами под ваши даты и бюджет. Ответим в ближайшее время; быстрее всего — в MAX или по телефону +7 932 062-96-16."}}, {"@type": "Question", "name": "А если я не куплю тур?", "acceptedAnswer": {"@type": "Answer", "text": "Подбор — самостоятельная услуга: вы получаете готовые варианты с ценами и можете бронировать сами. Ничего не навязываем и не подписываем на рассылки без вашего согласия."}}, {"@type": "Question", "name": "Можно ли оплатить в рассрочку?", "acceptedAnswer": {"@type": "Answer", "text": "Да, возможна оплата в рассрочку — спросите нас при согласовании. Для организаций предоставляем акт выполненных работ."}}, {"@type": "Question", "name": "Нужен ли загранпаспорт и виза?", "acceptedAnswer": {"@type": "Answer", "text": "По России и Абхазии загранпаспорт не нужен — достаточно российского. Для остальных направлений визовые правила меняются: актуальные условия проверяем на ваши даты перед бронированием."}}, {"@type": "Question", "name": "Безопасно ли платить?", "acceptedAnswer": {"@type": "Answer", "text": "Мы в реестре турагентов РТА 0044374 (ИП Емельянова Л. С., ИНН 526021307960). Договор, кассовый чек, оплата на расчётный счёт агентства. Информация на сайте не является публичной офертой."}}]}</script>
+<!--
+  Яндекс.Метрика (рекомендация маркетолога). Квиз уже шлёт события через track().
+  1) Создайте счётчик на metrika.yandex.ru и впишите его номер в CONFIG.ymId ниже.
+  2) Раскомментируйте стандартный сниппет Метрики, заменив XXXXXXXX на номер счётчика.
+  3) Создайте цели типа «JavaScript-событие» с идентификаторами:
+     quiz_start, quiz_half, quiz_contacts, lead_sent, lead_manual, quiz_resume,
+     channel_max, channel_wa, channel_tg, channel_mail, channel_call.
+     (quiz_step дополнительно пишется в dataLayer для анализа воронки по шагам.)
+  4) Включайте счётчик только после решения по cookie-уведомлению (152-ФЗ).
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,
+k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script",
+"https://mc.yandex.ru/metrika/tag.js","ym");
+ym(XXXXXXXX,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/XXXXXXXX" style="position:absolute;left:-9999px" alt=""></div></noscript>
+-->
 </head>
 <body>
 <div class="mp21" id="mp21">
@@ -809,8 +883,8 @@ body{margin:0}
   <main class="stage" id="top">
     <section class="intro">
       <span class="eyebrow"><i></i>маршрут21.рф · подбор тура онлайн</span>
-      <h1>Соберём ваш <em>маршрут</em><br>за 8 коротких шагов</h1>
-      <p class="lede">От Сочи и Кавказа до Занзибара, Японии и Мальдив. Лидия и Ольга сравнят туроператоров и пришлют 3–5 живых вариантов с ценами. <b>Подбор — 3 000 ₽</b>, при покупке тура эта сумма входит в его стоимость.</p>
+      <h1>Соберём ваш <em>маршрут</em> —<br>под даты и бюджет</h1>
+      <p class="lede">8 коротких вопросов, около двух минут — и Лидия с Ольгой сравнят предложения туроператоров и пришлют <b>3–5 вариантов с ценами</b>. От Сочи и Кавказа до Занзибара, Японии и Мальдив.</p>
       <ul class="trust">
         <li><svg><use href="#u-shield"/></svg>Реестр турагентов РТА 0044374</li>
         <li><svg><use href="#u-wallet"/></svg>Подбор 3 000 ₽ · входит в цену тура</li>
@@ -858,7 +932,7 @@ body{margin:0}
               </button>
               <button class="miniBtn" type="button" id="expandAll">Развернуть все</button>
             </div>
-            <div class="filters" id="dirFilters" role="tablist" aria-label="Группы направлений"></div>
+            <div class="filters" id="dirFilters" role="group" aria-label="Группы направлений"></div>
             <p class="searchHint" id="searchHint" hidden>Ищем по всем направлениям сразу — фильтр групп временно отключён.</p>
             <div class="selRow" id="dirSelected" hidden></div>
             <div id="dirGrid"></div>
@@ -885,7 +959,7 @@ body{margin:0}
               <span>Ваш город вылета</span>
               <input type="text" id="cityOther" placeholder="Например, Уфа или Йошкар-Ола" maxlength="40" autocomplete="off">
             </label>
-            <div class="note"><svg><use href="#u-info"/></svg><span><b>Нижний Новгород</b> — теперь в списке: чартеры до Турции и Египта. Иногда дешевле, чем из Казани.</span></div>
+            <div class="note"><svg><use href="#u-info"/></svg><span><b>Нижний Новгород</b> — чартеры в Турцию и Египет. Иногда дешевле, чем из Казани.</span></div>
             <p class="err" data-err="2" hidden><svg><use href="#u-info"/></svg><span></span></p>
           </section>
 
@@ -994,7 +1068,7 @@ body{margin:0}
                 <span class="sw"></span><span><b>Пока не знаю бюджет</b><span>Пришлём три варианта: экономный, оптимальный и «вау»</span></span>
               </button>
             </div>
-            <div class="note money"><svg><use href="#u-wallet"/></svg><span>Оплата — напрямую на расчётный счёт турагентства по договору, <b>кассовый чек</b>. Оплата с организации — предоставим акт выполненных работ. Наша комиссия уже в цене тура. <b>Подбор — 3 000 ₽</b>, при покупке тура данная сумма входит в стоимость. Возможна оплата в рассрочку — спросите нас.</span></div>
+            <div class="note money"><svg><use href="#u-wallet"/></svg><span>Оплата — напрямую на расчётный счёт турагентства по договору, <b>кассовый чек</b>. Для организаций — акт выполненных работ. Наша комиссия уже в цене тура. <b>Подбор — 3 000 ₽</b>; при покупке тура эта сумма входит в его стоимость. Возможна оплата в рассрочку — спросите нас.</span></div>
             <p class="err" data-err="7" hidden><svg><use href="#u-info"/></svg><span></span></p>
           </section>
 
@@ -1009,6 +1083,10 @@ body{margin:0}
               <label class="field"><span>Как к вам обращаться</span><input type="text" id="fName" placeholder="Например, Анна" maxlength="40" autocomplete="given-name"></label>
               <label class="field"><span>Телефон для связи</span><input type="tel" id="fPhone" placeholder="+7 (___) ___-__-__" maxlength="18" inputmode="tel" autocomplete="tel"></label>
             </div>
+            <div class="row2">
+              <label class="field"><span>Email для копии подборки <i>— необязательно</i></span><input type="email" id="fEmail" placeholder="you@example.ru" maxlength="60" inputmode="email" autocomplete="email"></label>
+              <div class="field"><span>Когда удобно ответить <i>— необязательно</i></span><div class="seg" id="timeSeg" role="radiogroup" aria-label="Когда удобно ответить"></div></div>
+            </div>
             <div class="field"><span>Куда удобнее ответить</span><div class="seg" id="chanSeg" role="radiogroup" aria-label="Канал связи"></div></div>
             <label class="field"><span>Пожелания <i>— необязательно</i></span><textarea id="fComment" rows="3" maxlength="600" placeholder="Первая линия, тихий отель, нужен ранний заезд, есть загранпаспорт до 2030…"></textarea></label>
             <div class="quickChips" id="quickChips"></div>
@@ -1022,7 +1100,7 @@ body{margin:0}
           </section>
 
           <!-- ШАГ 9 -->
-          <section class="step" data-step="9" role="group" aria-labelledby="t9"><div id="resultBox"></div></section>
+          <section class="step" data-step="9" role="group" aria-labelledby="t9" aria-label="Результат подбора"><div id="resultBox"></div></section>
         </div>
 
         <div class="inlinePanel" id="inlinePanel" hidden></div>
@@ -1096,11 +1174,22 @@ body{margin:0}
     </div>
   </main>
 
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 class="faqTitle" id="faqTitle">Частые вопросы</h2>
+    <details><summary>Сколько стоит подбор тура и когда его оплачивать?</summary><div class="fa">Подбор — 3 000 ₽. Сначала вы отправляете заявку, мы уточняем детали и согласовываем подбор. При покупке тура эта сумма входит в его стоимость — дважды за подбор вы не платите. Оплата — на расчётный счёт по договору, с кассовым чеком.</div></details>
+    <details><summary>Что я получу и как быстро?</summary><div class="fa">3–5 проработанных вариантов с ценами, фото и честными минусами под ваши даты и бюджет. Ответим в ближайшее время; быстрее всего — в MAX или по телефону +7 932 062-96-16.</div></details>
+    <details><summary>А если я не куплю тур?</summary><div class="fa">Подбор — самостоятельная услуга: вы получаете готовые варианты с ценами и можете бронировать сами. Ничего не навязываем и не подписываем на рассылки без вашего согласия.</div></details>
+    <details><summary>Можно ли оплатить в рассрочку?</summary><div class="fa">Да, возможна оплата в рассрочку — спросите нас при согласовании. Для организаций предоставляем акт выполненных работ.</div></details>
+    <details><summary>Нужен ли загранпаспорт и виза?</summary><div class="fa">По России и Абхазии загранпаспорт не нужен — достаточно российского. Для остальных направлений визовые правила меняются: актуальные условия проверяем на ваши даты перед бронированием.</div></details>
+    <details><summary>Безопасно ли платить?</summary><div class="fa">Мы в реестре турагентов РТА 0044374 (ИП Емельянова Л. С., ИНН 526021307960). Договор, кассовый чек, оплата на расчётный счёт агентства. Информация на сайте не является публичной офертой.</div></details>
+  </section>
+
   <footer class="foot">
     <div class="fc"><b>Маршрут построен 21</b>
       ИП Емельянова Л. С. · ИНН 526021307960<br>
       Реестровый номер турагента РТА 0044374<br>
-      Чебоксары, ул. Фридриха Энгельса, 11к1, офис 3
+      Чебоксары, ул. Фридриха Энгельса, 11к1, офис 3<br>
+      <a class="maplink" href="https://yandex.ru/maps/?text=%D0%A7%D0%B5%D0%B1%D0%BE%D0%BA%D1%81%D0%B0%D1%80%D1%8B%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A4%D1%80%D0%B8%D0%B4%D1%80%D0%B8%D1%85%D0%B0%20%D0%AD%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%B0%2C%2011%D0%BA1" target="_blank" rel="noopener">Показать на карте</a>
     </div>
     <div class="fl">
       <a href="https://max.ru/u/f9LHodD0cOKNZAOl4Z8-X-NZnPCc3PSbkYsbLtSepo5F2yFgFuWfYlUkqUc" target="_blank" rel="noopener"><svg><use href="#u-chat"/></svg>MAX — написать нам</a>
@@ -1108,7 +1197,7 @@ body{margin:0}
       <a href="mailto:marshrut.postroen21@yandex.ru" target="_top"><svg><use href="#u-mail"/></svg>marshrut.postroen21@yandex.ru</a>
       <a href="https://xn--21-6kc1cvaaoh7b.xn--p1ai/" target="_top"><svg><use href="#u-compass"/></svg>маршрут21.рф</a>
     </div>
-    <p class="dis">Информация на сайте не является публичной офертой. Итоговая стоимость тура зависит от дат, курса туроператора и наличия мест и подтверждается при бронировании. Подбор тура — 3 000 ₽; при покупке тура данная сумма входит в его стоимость. Оплата — на расчётный счёт турагентства по договору, с кассовым чеком; для организаций предоставляем акт выполненных работ. Возможна оплата в рассрочку.</p>
+    <p class="dis">Информация на сайте не является публичной офертой. Итоговая стоимость тура зависит от дат, курса туроператора и наличия мест и подтверждается при бронировании. Подбор тура — 3 000 ₽; при покупке тура эта сумма входит в его стоимость. Оплата — на расчётный счёт турагентства по договору, с кассовым чеком; для организаций предоставляем акт выполненных работ. Возможна оплата в рассрочку.</p>
   </footer>
 
   <!-- ==================== ПАНЕЛЬ / ШТОРКА / МОДАЛКА ==================== -->
@@ -1151,12 +1240,29 @@ var CONFIG={
   home:'https://xn--21-6kc1cvaaoh7b.xn--p1ai/',
   maxUrl:'https://max.ru/u/f9LHodD0cOKNZAOl4Z8-X-NZnPCc3PSbkYsbLtSepo5F2yFgFuWfYlUkqUc',
   formUrl:'https://formsubmit.co/ajax/marshrut.postroen21@yandex.ru',
-  fee:3000, store:'mp21-quiz-v2'
+  fee:3000, store:'mp21-quiz-v2',
+  ymId:0,                 /* TODO: номер счётчика Яндекс.Метрики (см. комментарий в шапке документа) */
+  parentOrigin:'',        /* origin родителя в Tilda для postMessage; '' = '*' */
+  responseTime:'в ближайшее время' /* TODO: согласуйте реальный SLA и часы работы */
 };
 var root=document.getElementById('mp21'), $=function(id){return document.getElementById(id)};
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var inFrame=(function(){try{return window.self!==window.top}catch(e){return true}})();
 if(inFrame)root.classList.add('framed');
+
+/* ============================ v3: АНАЛИТИКА / АТРИБУЦИЯ / ССЫЛКИ ============================ */
+var UTM=(function(){var q={};try{String(location.search).replace(/[?&]([^=&]+)=([^&]*)/g,function(_,k,v){q[decodeURIComponent(k)]=decodeURIComponent(String(v).replace(/\+/g,' '))});}catch(e){}
+  var out=[];['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(q[k])out.push(k+'='+q[k])});return out.join(' · ')})();
+var REF=(function(){try{var r=document.referrer;if(!r)return '';var h=new URL(r).hostname;return (location.hostname&&h.indexOf(location.hostname)>=0)?'':h}catch(e){return ''}})();
+function track(goal,data){try{var p={event:'mp21_'+goal};if(data)for(var k in data)p[k]=data[k];
+  (window.dataLayer=window.dataLayer||[]).push(p);
+  if(CONFIG.ymId&&window.ym&&goal!=='quiz_step'&&goal!=='retry')window.ym(CONFIG.ymId,'reachGoal',goal,data||{});}catch(e){}}
+function openLink(url,target){var a=document.createElement('a');a.href=url;a.target=target||'_blank';
+  if((target||'_blank')!=='_top')a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();
+  setTimeout(function(){a.remove()},0)}
+var NEXT={1:'К городу вылета',2:'К датам',3:'К составу',4:'К отелю',5:'К уровню',6:'К бюджету',7:'К контактам'};
+var TIMES=[{id:'asap',n:'Как можно скорее'},{id:'morning',n:'Утро'},{id:'day',n:'День'},{id:'evening',n:'Вечер'}];
+var started=false,half=false;
 
 /* ============================ ДАННЫЕ ============================ */
 var GROUPS=[
@@ -1167,7 +1273,7 @@ var GROUPS=[
  {id:'exc',n:'Экскурсии за границу',short:'Экскурсии за границу'}
 ];
 var SEASON={
-  summer:{name:'Лето',hint:'сначала Россия и Абхазия — своё море и горы',order:['asia','ru','sea','exru','exc']},
+  summer:{name:'Лето',hint:'сначала Россия и Абхазия — своё море и горы',order:['ru','sea','exru','exc','asia']},
   winter:{name:'Зима',hint:'сначала Азия и тёплое море — Турция, Египет, ОАЭ',order:['asia','sea','ru','exru','exc']}
 };
 var DIRS=[
@@ -1224,8 +1330,8 @@ var DIRS=[
 var CITIES=[
  {id:'cheboksary',n:'Чебоксары',s:'Родной аэропорт · ближе всего',c:'CSY',i:'u-plane',t:'Родной',tc:'visa'},
  {id:'kazan',n:'Казань',s:'≈2 часа на авто · близко и популярно',c:'KZN',i:'u-plane',t:'Популярно'},
- {id:'nn',n:'Нижний Новгород',s:'Чартеры в Турцию и Египет · иногда дешевле Казани',c:'GOJ',i:'u-plane',t:'Чартеры',tc:'hot'},
- {id:'sochi',n:'Сочи',s:'Адлер · вылеты по югу и за границу',c:'AER',i:'u-plane'},
+ {id:'nn',n:'Нижний Новгород',s:'Чартеры в Турцию и Египет · иногда дешевле, чем из Казани',c:'GOJ',i:'u-plane',t:'Чартеры',tc:'hot'},
+ {id:'sochi',n:'Сочи',s:'Адлер · вылеты по югу России и за границу',c:'AER',i:'u-plane'},
  {id:'moscow',n:'Москва',s:'Шереметьево · Внуково · Домодедово',c:'MOW',i:'u-plane'},
  {id:'spb',n:'Санкт-Петербург',s:'Пулково',c:'LED',i:'u-plane'},
  {id:'minvody',n:'Минеральные Воды',s:'Для Кавказа, санаториев и гор',c:'MRV',i:'u-plane'},
@@ -1250,7 +1356,7 @@ var RAIL=['Куда','Откуда','Даты','Кто','Отель','Урове
 var ACC={1:'#2FD4C4',2:'#4DA3FF',3:'#FFB020',4:'#FF6A45',5:'#FF4D9D',6:'#B6E82A',7:'#8C7BFF',8:'#FFB020',9:'#33D68A'};
 var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 var MS=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
-var QUICK=['Только первая линия','Нужен ранний заезд','Только прямые рейсы','Тихий отель, без анимации','Загранпаспорт есть','Нужна рассрочка','Нужны документы для бухгалтерии','Везём коляску'];
+var QUICK=['Только первая линия','Нужен ранний заезд','Только прямые рейсы','Тихий отель, без анимации','Загранпаспорт есть','Нужна рассрочка','Нужны документы для бухгалтерии','Везём коляску','Вылет в ближайшие 2 недели','Едем с питомцем','Нужен доступный номер'];
 var MONTHS=(function(){var out=[],d=new Date();for(var i=0;i<12;i++){var t=new Date(d.getFullYear(),d.getMonth()+i,1),m=t.getMonth();
   var tag=m===11?'Новый год':m===0?'Каникулы':m===4?'Майские':(m>=5&&m<=7)?'Лето':m===8?'Бархат':'';
   out.push({key:t.getFullYear()+'-'+m,m:m,y:t.getFullYear(),n:MS[m],full:MN[m],tag:tag,cls:(m>=5&&m<=7)?'summer':(m===8?'velvet':'')});}return out;})();
@@ -1258,23 +1364,29 @@ var MONTHS=(function(){var out=[],d=new Date();for(var i=0;i<12;i++){var t=new D
 /* ============================ СОСТОЯНИЕ ============================ */
 var DEF={step:1,maxStep:1,dirs:[],city:'cheboksary',cityOther:'',month:'',exact:'',nights:7,flex:true,
   adults:2,kids:0,ages:[],types:[],stars:'4',meal:'any',budget:150000,budgetUnknown:false,
-  name:'',phone:'',channel:'max',comment:'',consent:false,sent:false,delivered:false,season:null};
+  name:'',phone:'',email:'',channel:'max',callTime:'asap',comment:'',consent:false,sent:false,delivered:false,season:null};
 var S=JSON.parse(JSON.stringify(DEF)),savedStep=0,sending=false,dirFilter='all',dirQuery='',openGroups={},autoTimer=null,undoBackup=null,lastH=0;
 
-function save(){try{localStorage.setItem(CONFIG.store,JSON.stringify(S))}catch(e){}}
+var saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
+function saveNow(){clearTimeout(saveT);try{localStorage.setItem(CONFIG.store,JSON.stringify(S))}catch(e){}}
 function load(){
   try{var raw=localStorage.getItem(CONFIG.store);if(!raw)return false;var o=JSON.parse(raw);if(!o||typeof o!=='object')return false;
     for(var k in DEF){if(o[k]!==undefined&&o[k]!==null)S[k]=o[k]}
     if(!Array.isArray(S.dirs))S.dirs=[];if(!Array.isArray(S.types))S.types=[];if(!Array.isArray(S.ages))S.ages=[];
     S.dirs=S.dirs.filter(function(id){return !!dirById(id)});
+    if(S.month&&!monthByKey(S.month))S.month='';
+    if(S.exact){var dd=new Date(S.exact+'T00:00:00'),t0=new Date();t0.setHours(0,0,0,0);if(isNaN(dd)||dd<t0)S.exact='';}
+    if(typeof S.email!=='string')S.email='';if(!S.callTime)S.callTime='asap';
     S.sent=false;S.delivered=false;savedStep=Math.min(Math.max(1,S.step|0),8);S.step=1;S.maxStep=Math.min(Math.max(1,S.maxStep|0),8);
-    return savedStep>1||S.dirs.length>0||!!S.name||!!S.phone;
+    return savedStep>1||S.dirs.length>0||!!S.name||S.phone.length>1;
   }catch(e){return false}
 }
 
 /* ============================ УТИЛИТЫ ============================ */
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function rub(v){return new Intl.NumberFormat('ru-RU').format(Math.round(v))+' ₽'}
+var NF=new Intl.NumberFormat('ru-RU');
+function rub(v){return NF.format(Math.round(v))+' ₽'}
 function plural(n,a,b,c){var m=n%100;if(m>=11&&m<=14)return c;var k=n%10;return k===1?a:(k>=2&&k<=4?b:c)}
 function nightsWord(n){return plural(n,'ночь','ночи','ночей')}
 function adultsWord(n){return plural(n,'взрослый','взрослых','взрослых')}
@@ -1295,6 +1407,7 @@ function typesLabel(){return S.types.map(function(id){var t=typeById(id);return 
 function starsLabel(){for(var i=0;i<STARS.length;i++)if(STARS[i].id===S.stars)return S.stars==='any'?'Подскажите':S.stars==='guest'?'Гостевой дом':STARS[i].n+'★';return '4★'}
 function mealLabel(){for(var i=0;i<MEALS.length;i++)if(MEALS[i].id===S.meal)return MEALS[i].n;return 'Подскажите'}
 function chanLabel(){for(var i=0;i<CHANS.length;i++)if(CHANS[i].id===S.channel)return CHANS[i].n;return 'MAX'}
+function timeLabel(){for(var i=0;i<TIMES.length;i++)if(TIMES[i].id===S.callTime)return TIMES[i].n;return 'Как можно скорее'}
 function paxLabel(){var s=S.adults+' '+adultsWord(S.adults);if(S.kids)s+=' + '+S.kids+' '+kidsWord(S.kids)+(S.ages.length?' ('+S.ages.slice().sort(function(a,b){return a-b}).join(', ')+' '+plural(S.ages.length,'год','года','лет')+')':'');return s}
 function paxShort(){return S.adults+' взр'+(S.kids?' · '+S.kids+' реб':'')}
 function whenLabel(){var m=monthByKey(S.month),p=[];
@@ -1314,7 +1427,7 @@ function barcodeSVG(seed){var h=hash(seed)||1,x=0,out='';function rnd(){h=(Math.
   return '<svg viewBox="0 0 '+x+' 34" preserveAspectRatio="none" aria-hidden="true">'+out+'</svg>'}
 
 /* ============================ СВЯЗЬ С РОДИТЕЛЕМ (iframe) ============================ */
-function post(msg){if(!inFrame)return;try{parent.postMessage(msg,'*')}catch(e){}}
+function post(msg){if(!inFrame)return;try{parent.postMessage(msg,CONFIG.parentOrigin||'*')}catch(e){}}
 function reportHeight(){
   if(!inFrame)return;
   var h=Math.ceil(root.getBoundingClientRect().height);
@@ -1403,11 +1516,11 @@ var railDots=[].slice.call(rail.querySelectorAll('.railDot'));
 
 function renderFilters(){
   var searching=!!dirQuery.trim();
-  var html='<button type="button" role="tab" data-filter="all" aria-selected="'+(!searching&&dirFilter==='all')+'">Все<i>'+
+  var html='<button type="button" data-filter="all" aria-pressed="'+(!searching&&dirFilter==='all')+'">Все<i>'+
     DIRS.filter(function(d){return d.id!=='unsure'}).length+'</i></button>';
   seasonOrder().forEach(function(gid){
     var G=groupById(gid),n=DIRS.filter(function(d){return d.g.indexOf(gid)>=0}).length;
-    html+='<button type="button" role="tab" data-filter="'+gid+'" aria-selected="'+(!searching&&dirFilter===gid)+'">'+esc(G.short)+'<i>'+n+'</i></button>';
+    html+='<button type="button" data-filter="'+gid+'" aria-pressed="'+(!searching&&dirFilter===gid)+'">'+esc(G.short)+'<i>'+n+'</i></button>';
   });
   $('dirFilters').innerHTML=html;
 }
@@ -1489,6 +1602,7 @@ $('starSeg').innerHTML=STARS.map(function(s){
   return '<button type="button" role="radio" aria-checked="false" data-star="'+s.id+'"><b>'+lab+'</b><span>'+s.s+'</span></button>'}).join('');
 $('mealSeg').innerHTML=MEALS.map(function(m){return '<button type="button" role="radio" aria-checked="false" data-meal="'+m.id+'">'+m.n+'</button>'}).join('');
 $('chanSeg').innerHTML=CHANS.map(function(c){return '<button type="button" role="radio" aria-checked="false" data-chan="'+c.id+'">'+c.n+'</button>'}).join('');
+$('timeSeg').innerHTML=TIMES.map(function(t){return '<button type="button" role="radio" aria-checked="false" data-time="'+t.id+'">'+t.n+'</button>'}).join('');
 $('budgetPresets').innerHTML=[100000,200000,350000,500000].map(function(v){return '<button type="button" data-budget="'+v+'">до '+new Intl.NumberFormat('ru-RU').format(v)+' ₽</button>'}).join('');
 $('quickChips').innerHTML=QUICK.map(function(q){return '<button type="button" data-quick="'+esc(q)+'">+ '+esc(q)+'</button>'}).join('');
 function renderAges(){
@@ -1532,7 +1646,7 @@ function tip(){
     if(S.city==='ground')return 'По России без перелёта — отличная идея: <b>поезд</b> до Москвы и Питера, свой автомобиль — в Сочи, на Кавказ и в Дагестан.';
     if(S.city==='minvody')return 'Минеральные Воды — правильная точка для <b>Кавказа и санаториев</b>: Кисловодск, Пятигорск, Домбай и Архыз рядом.';
     return 'Мы всегда проверяем <b>2–3 города вылета</b>: перелёт — половина стоимости тура, и разница бывает в десятки тысяч.'}
-  if(has('turkey')&&(mm===11||mm===0||mm===1))return 'Турция зимой — это <b>SPA-отели с подогреваемым бассейном</b>, а не пляж. За морем в январе лучше в Египет, ОАЭ, Оман или Таиланд.';
+  if(has('turkey')&&(mm===11||mm===0||mm===1))return 'Турция зимой — это <b>СПА-отели с подогреваемым бассейном</b>, а не пляж. За морем в январе лучше в Египет, ОАЭ, Оман или Таиланд.';
   if(has('dagestan'))return 'Дагестан — это <b>экскурсионный тур</b>, а не пляж: Дербент, Сулакский каньон, Гуниб и Гамсутль. Лучший сезон — май–октябрь.';
   if(has('kavkaz'))return 'Кавказ — три разных отпуска: <b>санатории</b> Кисловодска, <b>горы</b> Домбая и Архыза, <b>лыжи</b> зимой. Скажите, что ближе.';
   if(has('moscow')||has('spb'))return 'Города России дешевле в будни: заезд <b>с воскресенья по четверг</b> экономит до 25% против пятницы–субботы.';
@@ -1540,12 +1654,12 @@ function tip(){
   if(has('abkhazia'))return 'Абхазия — <b>без визы и загранпаспорта</b>, въезд по российскому паспорту. Море и горы рядом, но сервис проще: подберём проверенные отели.';
   if(S.dirs.length>1)return 'Отличный набор для сравнения. Посчитаем все выбранные направления на одни даты — увидите <b>цену за одинаковый уровень</b>.';
   if(curSeason()==='summer')return 'Летом первым блоком идёт <b>Россия и Абхазия</b>: своё море, горы и экскурсии без визы. Азия и Турция — ниже, но их тоже считаем.';
-  return 'Зимой наверху <b>Азия и тёплое море</b> — там сейчас сезон. Россия и Абхазия — third блок: горы, санатории и лыжи тоже в продаже.';
+  return 'Зимой наверху <b>Азия и тёплое море</b> — там сейчас сезон. Россия и Абхазия — ниже: горы, санатории и лыжи тоже в продаже.';
 }
 function levelNote(){
   var cityOnly=S.dirs.length&&S.dirs.every(function(id){return ['moscow','spb','kaliningrad','china','korea','japan','uzbekistan','armenia','azerbaijan','india','morocco'].indexOf(id)>=0});
   if(cityOnly)return 'Для экскурсионных поездок обычно берут <b>3–4★ с завтраками</b> в центре — это оптимум по цене и впечатлениям.';
-  if(S.stars==='5')return 'Пятёрки разные: <b>premium</b> и «условные 5★» отличаются в разы. Пришлём только те, где сами уверены, с отзывами.';
+  if(S.stars==='5')return 'Пятёрки разные: <b>премиум</b> и «условные 5★» отличаются в разы. Пришлём только те, где сами уверены, с отзывами.';
   if(S.stars==='3')return 'Хорошая «тройка» у моря часто выигрывает у плохой «четвёрки». Смотрим на <b>свежие отзывы и пляж</b>, а не на цифру.';
   if(S.stars==='guest')return 'Гостевые дома и базы — сильный вариант по России: <b>Сочи, Кавказ, Дагестан, Алтай, Карелия</b>. Проверяем отопление, питание и дорогу.';
   return 'Если сомневаетесь — оставьте <b>«Подскажите»</b>: посоветуем, при каком формате отдыха лучше брать «Всё включено», а где достаточно завтраков, и пришлём варианты.';
@@ -1600,7 +1714,7 @@ function updateRail(){
 function updateFoot(){
   $('backBtn').disabled=S.step===1;
   $('cardFoot').style.display=S.step===9?'none':'flex';
-  var last=S.step===8,label=sending?'Отправляем…':last?'Отправить заявку':'Далее';
+  var last=S.step===8,label=sending?'Отправляем…':last?'Отправить заявку':(NEXT[S.step]||'Далее');
   [$('nextBtn'),$('mNext')].forEach(function(b){
     b.querySelector('span').textContent=label;b.disabled=sending;
     var u=b.querySelector('svg use');if(u)u.setAttribute('href',sending?'#u-clock':last?'#u-plane-f':'#u-ar');
@@ -1610,7 +1724,7 @@ function updateFoot(){
   $('mobileBar').style.display=S.step===9?'none':'';
   var hints={1:S.dirs.length?'Выбрано '+S.dirs.length+' из 3':'Можно выбрать до трёх',2:'Город: '+cityName(),
     3:whenLabel(),4:paxLabel(),5:typesLabel()||'Выберите формат отеля',6:starsLabel()+' · '+mealLabel(),
-    7:budgetLabel(),8:'Ответим в ближайшее время'};
+    7:budgetLabel(),8:'Ответим '+CONFIG.responseTime};
   $('footHint').textContent=hints[S.step]||'';
   $('mRoute').textContent=cityCode()+' → '+(S.dirs.length?dirById(S.dirs[0]).c:'···');
   $('mStep').textContent='Шаг '+Math.min(S.step,8)+' из 8 · '+(inFrame?'талон ниже ↓':'открыть талон');
@@ -1636,6 +1750,7 @@ function sync(){
   [].forEach.call($('starSeg').querySelectorAll('[data-star]'),function(b){b.setAttribute('aria-checked',String(b.dataset.star===S.stars))});
   [].forEach.call($('mealSeg').querySelectorAll('[data-meal]'),function(b){b.setAttribute('aria-checked',String(b.dataset.meal===S.meal))});
   [].forEach.call($('chanSeg').querySelectorAll('[data-chan]'),function(b){b.setAttribute('aria-checked',String(b.dataset.chan===S.channel))});
+  [].forEach.call($('timeSeg').querySelectorAll('[data-time]'),function(b){b.setAttribute('aria-checked',String(b.dataset.time===S.callTime))});
   $('levelNote').querySelector('span').innerHTML=levelNote();
   $('budgetVal').textContent=S.budgetUnknown?'По запросу':rub(S.budget);
   var ppl=S.adults+S.kids;
@@ -1643,7 +1758,7 @@ function sync(){
   $('budgetRange').value=S.budget;$('budgetRange').disabled=S.budgetUnknown;
   $('budgetRange').style.setProperty('--p',((S.budget-40000)/760000*100)+'%');
   $('budgetUnknown').setAttribute('aria-checked',String(S.budgetUnknown));
-  $('expertTip').innerHTML=tip().replace('third блок','третий блок');
+  $('expertTip').innerHTML=tip();
   updatePass();updateRail();updateFoot();save();reportHeight();
 }
 
@@ -1652,11 +1767,14 @@ function valid(n){
   if(n===1&&!S.dirs.length)return{ok:false,msg:'Выберите хотя бы одно направление — или отметьте «Не определился».'};
   if(n===2){if(!S.city)return{ok:false,msg:'Укажите город вылета.'};
     if(S.city==='other'&&S.cityOther.trim().length<2)return{ok:false,msg:'Напишите город вылета — хотя бы две буквы.',focus:$('cityOther')}}
-  if(n===3&&!S.month&&!S.exact)return{ok:false,msg:'Выберите месяц поездки или укажите точную дату.'};
+  if(n===3){if(!S.month&&!S.exact)return{ok:false,msg:'Выберите месяц поездки или укажите точную дату.'};
+    if(S.exact){var d=new Date(S.exact+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);
+      if(isNaN(d)||d<t)return{ok:false,msg:'Дата вылета уже прошла — выберите будущую дату.',focus:$('exactDate')}}}
   if(n===5&&!S.types.length)return{ok:false,msg:'Отметьте формат отеля — хотя бы один из восьми.'};
   if(n===8){
     if(S.name.trim().length<2)return{ok:false,msg:'Как к вам обращаться? Напишите имя.',focus:$('fName'),bad:'fName'};
     if(S.phone.length!==11)return{ok:false,msg:'Проверьте телефон: нужно 11 цифр, например +7 932 062-96-16.',focus:$('fPhone'),bad:'fPhone'};
+    if(S.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email.trim()))return{ok:false,msg:'Проверьте email — кажется, в адресе опечатка.',focus:$('fEmail'),bad:'fEmail'};
     if(!S.consent)return{ok:false,msg:'Нужно согласие на обработку данных — без него мы не можем вам написать.',consent:true};
   }
   return{ok:true};
@@ -1665,8 +1783,9 @@ function showErr(n,v){
   var box=document.querySelector('[data-err="'+n+'"]');
   if(box){box.hidden=v.ok;box.querySelector('span').textContent=v.ok?'':v.msg}
   [].forEach.call(document.querySelectorAll('.field.bad'),function(f){f.classList.remove('bad')});
+  [].forEach.call(document.querySelectorAll('[aria-invalid="true"]'),function(f){f.removeAttribute('aria-invalid')});
   if(!v.ok){
-    if(v.bad)$(v.bad).parentNode.classList.add('bad');
+    if(v.bad){$(v.bad).parentNode.classList.add('bad');$(v.bad).setAttribute('aria-invalid','true')}
     if(v.consent)$('consentWrap').classList.add('bad');
     $('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake');
     $('live').textContent=v.msg;
@@ -1675,12 +1794,19 @@ function showErr(n,v){
   }
 }
 function go(n,skipValidate){
+  clearTimeout(autoTimer);
   n=Math.max(1,Math.min(9,n));
   if(n>S.step&&!skipValidate){var v=valid(S.step);if(!v.ok){showErr(S.step,v);return}}
   var box=document.querySelector('[data-err="'+S.step+'"]');if(box)box.hidden=true;
   S.step=n;if(n<=8)S.maxStep=Math.max(S.maxStep,n);
   if(n===9)renderResult();
   sync();
+  var h2=document.querySelector('.step.is-active h2');
+  if(h2){h2.setAttribute('tabindex','-1');try{h2.focus({preventScroll:true})}catch(e){h2.focus()}}
+  if(!started&&n>1){started=true;track('quiz_start')}
+  if(!half&&n>=5&&n<=8){half=true;track('quiz_half')}
+  if(n===8)track('quiz_contacts');
+  if(n>=1&&n<=8)track('quiz_step',{step:n});
   $('live').textContent=n===9?'Заявка собрана':'Шаг '+n+' из 8';
   var card=$('card'),hh=parseInt(getComputedStyle(root).getPropertyValue('--hh'))||70;
   if(inFrame)parentScroll(card.getBoundingClientRect().top+window.pageYOffset-12);
@@ -1689,7 +1815,10 @@ function go(n,skipValidate){
     if(window.pageYOffset>top+40||window.innerWidth<1080)window.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'});
   }
 }
-function next(){if(sending)return;if(S.step===8){var v=valid(8);if(!v.ok){showErr(8,v);return}submit()}else go(S.step+1)}
+function firstInvalid(){for(var n=1;n<=8;n++){var v=valid(n);if(!v.ok)return{step:n,v:v}}return null}
+function next(){if(sending)return;
+  if(S.step===8){var bad=firstInvalid();if(bad){go(bad.step,true);showErr(bad.step,bad.v);return}submit()}
+  else go(S.step+1)}
 function back(){if(S.step>1)go(S.step-1,true)}
 $('nextBtn').addEventListener('click',next);
 $('mNext').addEventListener('click',next);
@@ -1710,7 +1839,7 @@ $('card').addEventListener('click',function(e){
   if(d.unselect){S.dirs=S.dirs.filter(function(x){return x!==d.unselect});renderDirs();sync();return}
   if(d.city){
     S.city=d.city;sync();clearTimeout(autoTimer);
-    if(d.city!=='other')autoTimer=setTimeout(function(){if(S.step===2&&S.city===d.city)go(3)},420);
+    if(d.city!=='other')autoTimer=setTimeout(function(){if(S.step===2&&S.city===d.city)go(3)},600);
     else setTimeout(function(){$('cityOther').focus()},60);
     return;
   }
@@ -1732,6 +1861,7 @@ $('card').addEventListener('click',function(e){
   if(d.star){S.stars=d.star;sync();return}
   if(d.meal){S.meal=d.meal;sync();return}
   if(d.chan){S.channel=d.chan;sync();return}
+  if(d.time){S.callTime=d.time;sync();return}
   if(d.budget){S.budget=+d.budget;S.budgetUnknown=false;sync();return}
   if(d.quick){
     var cur=$('fComment').value.trim();
@@ -1782,22 +1912,42 @@ $('exactDate').addEventListener('change',function(){
   if(S.exact){var d=new Date(S.exact+'T00:00:00');if(!isNaN(d))S.month=d.getFullYear()+'-'+d.getMonth()}
   sync();
 });
-(function(){var d=new Date();$('exactDate').min=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)})();
+(function(){var d=new Date();function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
+$('exactDate').min=iso(d);var last=MONTHS[MONTHS.length-1];$('exactDate').max=iso(new Date(last.y,last.m+1,0));})();
 $('nightsRange').addEventListener('input',function(){S.nights=+this.value;sync()});
 $('budgetRange').addEventListener('input',function(){S.budget=+this.value;S.budgetUnknown=false;sync()});
 $('fName').addEventListener('input',function(){S.name=this.value;sync()});
 $('fComment').addEventListener('input',function(){S.comment=this.value;save()});
 $('fPhone').addEventListener('input',function(){
-  var v=maskPhone(this.value);this.value=v;S.phone=v.replace(/\D/g,'');
-  try{this.setSelectionRange(v.length,v.length)}catch(e){}
+  var el=this,raw=el.value,sel=el.selectionStart||raw.length;
+  var before=raw.slice(0,sel).replace(/\D/g,'').length;
+  var d=raw.replace(/\D/g,'');
+  if(!d){el.value='';S.phone='';sync();return}
+  if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);
+  var v=fmtPhone(d);el.value=v;S.phone=d;
+  var pos=v.length,cnt=0;for(var i=0;i<v.length;i++){if(/\d/.test(v[i])){cnt++;if(cnt===before){pos=i+1;break}}}
+  try{el.setSelectionRange(pos,pos)}catch(e){}
   sync();
 });
-$('fPhone').addEventListener('focus',function(){if(!this.value){this.value='+7 (';S.phone='7'}});
+$('fPhone').addEventListener('focus',function(){if(!this.value)this.value='+7 ('});
+$('fPhone').addEventListener('blur',function(){if(this.value==='+7 ('){this.value='';S.phone='';sync()}});
+$('fEmail').addEventListener('input',function(){S.email=this.value;save()});
 $('fConsent').addEventListener('change',function(){S.consent=this.checked;$('consentWrap').classList.remove('bad');sync()});
 $('card').addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k!=='ArrowLeft'&&k!=='ArrowRight'&&k!=='ArrowUp'&&k!=='ArrowDown')return;
+  var t=e.target;if(!t||!t.getAttribute||t.getAttribute('role')!=='radio')return;
+  var g=t.closest('[role="radiogroup"]');if(!g)return;
+  var items=[].slice.call(g.querySelectorAll('[role="radio"]')),i=items.indexOf(t);if(i<0)return;
+  var dir=(k==='ArrowRight'||k==='ArrowDown')?1:-1;
+  var n=items[(i+dir+items.length)%items.length];
+  e.preventDefault();n.focus();n.click();
+});
+$('card').addEventListener('keydown',function(e){
   if(e.key!=='Enter')return;
-  var tag=(e.target.tagName||'').toLowerCase();
+  var t=e.target, tag=(t.tagName||'').toLowerCase();
   if(tag==='textarea'||tag==='button'||tag==='a')return;
+  if(t.id==='dirSearch'||t.type==='date')return;
   if($('modal').classList.contains('on'))return;
   e.preventDefault();next();
 });
@@ -1824,11 +1974,14 @@ function requestText(){
   L.push('Имя: '+(S.name.trim()||'—'));
   L.push('Телефон: '+(S.phone?fmtPhone(S.phone):'—'));
   L.push('Удобный канал: '+chanLabel());
+  L.push('Когда удобно ответить: '+timeLabel());
+  if(S.email.trim())L.push('Email для копии: '+S.email.trim());
   L.push('Пожелания: '+(S.comment.trim()||'—'));
   L.push('———————————————');
   L.push('Подбор: 3 000 ₽ — при покупке тура входит в стоимость.');
   L.push('Оплата: расчётный счёт по договору, кассовый чек; для организаций — акт.');
   L.push('Согласие на обработку ПД: '+(S.consent?'да':'нет'));
+  L.push('Источник: '+CONFIG.site+' · квиз'+(UTM?' · '+UTM:'')+(REF?' · ref '+REF:''));
   return L.join('\n');
 }
 function copyText(silent){
@@ -1850,21 +2003,21 @@ function copyText(silent){
 }
 function sendVia(ch){
   var text=requestText(),enc=encodeURIComponent(text);
-  if(ch==='wa'){window.open('https://wa.me/'+CONFIG.phoneDigits+'?text='+enc,'_blank','noopener');toast('Открыли WhatsApp с готовым текстом — нажмите «Отправить»','ok');return}
-  if(ch==='mail'){window.open('mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Заявка на подбор тура '+ticketId())+'&body='+enc,'_top');toast('Открыли почтовую программу с готовым письмом','ok');return}
-  if(ch==='call'){window.open('tel:'+CONFIG.phone,'_top');return}
+  if(ch==='wa'){openLink('https://wa.me/'+CONFIG.phoneDigits+'?text='+enc);track('channel_wa');toast('Открыли WhatsApp с готовым текстом — нажмите «Отправить»','ok');return}
+  if(ch==='mail'){openLink('mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Заявка на подбор тура '+ticketId())+'&body='+enc,'_top');track('channel_mail');toast('Открыли почтовую программу с готовым письмом','ok');return}
+  if(ch==='call'){openLink('tel:'+CONFIG.phone,'_top');track('channel_call');return}
   var hasData=S.dirs.length>0||S.step>2||S.phone.length===11;
   if(ch==='max'&&!hasData){
-    window.open(CONFIG.maxUrl,'_blank','noopener');
+    openLink(CONFIG.maxUrl);track('channel_max');
     toast('Открыли чат MAX — напишите нам, ответим в ближайшее время','ok');return;
   }
   copyText(true).then(function(copied){
     if(ch==='max'){
-      window.open(CONFIG.maxUrl,'_blank','noopener');
+      openLink(CONFIG.maxUrl);track('channel_max');
       toast(copied?'Текст заявки скопирован — вставьте его в чат MAX и нажмите «Отправить»':'Скопируйте текст заявки и отправьте его в MAX',copied?'ok':'warn',
         {label:'Показать текст',fn:function(){openModal('Текст заявки','<textarea readonly id="manualCopy">'+esc(text)+'</textarea>')}});
     }else{
-      window.open('https://t.me/+'+CONFIG.phoneDigits,'_blank','noopener');
+      openLink('https://t.me/+'+CONFIG.phoneDigits);track('channel_tg');
       toast(copied?'Текст скопирован — вставьте его в чат Telegram':'Открыли Telegram. Текст заявки — в блоке ниже','ok');
     }
   });
@@ -1889,8 +2042,9 @@ function submit(){
     'Талон':ticketId(),'Направления':dirsLabel()||'—','Вылет':cityName(),'Когда':whenLabel(),
     'Гости':paxLabel(),'Формат отеля':typesLabel()||'—','Уровень':starsLabel(),'Питание':mealLabel(),
     'Бюджет':budgetLabel(),'Имя':S.name.trim(),'Телефон':fmtPhone(S.phone),'Канал связи':chanLabel(),
+    'Когда удобно ответить':timeLabel(),'Email':S.email.trim()||'—',
     'Пожелания':S.comment.trim()||'—','Подбор':'3 000 ₽ — при покупке тура входит в стоимость',
-    'Источник':CONFIG.site+' · квиз подбора тура',
+    'Источник':CONFIG.site+' · квиз подбора тура'+(UTM?' · '+UTM:'')+(REF?' · ref '+REF:''),
     _subject:'Заявка на подбор тура · '+ticketId()+' · '+(dirsLabel()||'без направления'),
     _template:'table',_captcha:'false',_honey:''
   };
@@ -1902,6 +2056,7 @@ function submit(){
 }
 function finish(ok){
   sending=false;S.sent=true;S.delivered=!!ok;S.maxStep=8;
+  track(ok?'lead_sent':'lead_manual');
   go(9,true);celebrate();
   toast(ok?'Заявка ушла на почту агентства':'Заявка собрана — отправьте её в один клик',ok?'ok':'warn');
 }
@@ -1909,7 +2064,7 @@ function renderResult(){
   var ok=S.delivered;
   var head='<div class="resHead"><span class="resBadge'+(ok?'':' warn')+'">'+ico(ok?'u-check':'u-ticket')+'</span><div>'+
     '<h2 id="t9">'+(ok?'Заявка отправлена. Маршрут строим!':'Заявка собрана — остался один клик')+'</h2><p>'+
-    (ok?esc(S.name.trim()||'Спасибо')+', ваша заявка '+ticketId()+' уже на почте у Лидии и Ольги. Ответим в ближайшее время и пришлём 3–5 вариантов с ценами. Хотите быстрее — напишите в MAX, текст заявки уже готов.'
+    (ok?esc(S.name.trim()||'Спасибо')+', ваша заявка '+ticketId()+' уже на почте у Лидии и Ольги. Ответим '+esc(CONFIG.responseTime)+' и пришлём 3–5 вариантов с ценами. Хотите быстрее — напишите в MAX, текст заявки уже готов.'
        :'Мы собрали всё в готовый текст и талон. Автоотправка сейчас недоступна, поэтому просто выберите канал ниже — сообщение уже заполнено, останется нажать «Отправить».')+
     '</p></div></div>';
   var sends='<div class="sendGrid">'+
@@ -1924,7 +2079,8 @@ function renderResult(){
     '<button type="button" id="resDl">'+ico('u-dl')+'Скачать .txt</button>'+
     '<button type="button" id="resShare">'+ico('u-share')+'Поделиться</button>'+
     '<button type="button" id="resEdit">'+ico('u-edit')+'Изменить ответы</button>'+
-    '<button type="button" id="resReset">'+ico('u-refresh')+'Новая подборка</button></div>';
+    '<button type="button" id="resReset">'+ico('u-refresh')+'Новая подборка</button>'+
+    (ok?'':'<button type="button" id="resRetry">'+ico('u-refresh')+'Повторить автоотправку</button>')+'</div>';
   var steps='<ul class="next3">'+
     '<li><u>01 · СЕЙЧАС</u><b>Читаем заявку</b><span>Уточняем детали в MAX или по телефону и согласовываем подбор — 3 000 ₽.</span></li>'+
     '<li><u>02 · В БЛИЖАЙШЕЕ ВРЕМЯ</u><b>Присылаем 3–5 вариантов</b><span>С ценами, фото и честными минусами. При покупке тура подбор входит в его стоимость.</span></li>'+
@@ -1936,6 +2092,7 @@ function renderResult(){
   $('resShare').addEventListener('click',shareText);
   $('resEdit').addEventListener('click',function(){S.sent=false;S.delivered=false;go(8,true)});
   $('resReset').addEventListener('click',function(){resetAll()});
+  var rr=$('resRetry');if(rr)rr.addEventListener('click',function(){if(!sending){track('retry');submit()}});
 }
 
 /* ============================ СБРОС / ЧЕРНОВИК ============================ */
@@ -1944,19 +2101,19 @@ function resetAll(){
   var keepSeason=S.season;
   S=JSON.parse(JSON.stringify(DEF));S.season=keepSeason;
   dirFilter='all';dirQuery='';openGroups={};$('dirSearch').value='';
-  $('cityOther').value='';$('exactDate').value='';$('fName').value='';$('fPhone').value='';$('fComment').value='';$('fConsent').checked=false;
+  $('cityOther').value='';$('exactDate').value='';$('fName').value='';$('fPhone').value='';$('fEmail').value='';$('fComment').value='';$('fConsent').checked=false;
   $('resumeBar').hidden=true;closeModal();
   renderDirs();renderAges();go(1,true);
   toast('Ответы очищены','warn',{label:'Вернуть',fn:function(){
-    if(!undoBackup)return;S=undoBackup;undoBackup=null;
-    $('cityOther').value=S.cityOther;$('exactDate').value=S.exact;$('fName').value=S.name;
-    $('fPhone').value=fmtPhone(S.phone);$('fComment').value=S.comment;$('fConsent').checked=S.consent;
+    if(!undoBackup)return;S=undoBackup;undoBackup=null;S.sent=false;S.delivered=false;
+    $('cityOther').value=S.cityOther;$('exactDate').value=S.exact;$('fName').value=S.name;$('fEmail').value=S.email;
+    $('fPhone').value=S.phone.length>1?fmtPhone(S.phone):'';$('fComment').value=S.comment;$('fConsent').checked=S.consent;
     renderDirs();renderAges();go(Math.min(S.step,8),true);toast('Черновик возвращён','ok');
   }});
 }
 $('resetBtn').addEventListener('click',resetAll);
 $('resumeReset').addEventListener('click',resetAll);
-$('resumeGo').addEventListener('click',function(){$('resumeBar').hidden=true;go(savedStep,true)});
+$('resumeGo').addEventListener('click',function(){$('resumeBar').hidden=true;track('quiz_resume');go(savedStep,true)});
 
 /* ============================ СОГЛАСИЕ ============================ */
 function openConsent(){
@@ -1964,7 +2121,7 @@ function openConsent(){
   '<p>Я даю согласие <b>ИП Емельянова Л. С.</b> (ИНН 526021307960, реестровый номер турагента РТА 0044374, адрес: г. Чебоксары, ул. Фридриха Энгельса, 11к1, офис 3) на обработку моих персональных данных в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>'+
   '<p><b>Какие данные:</b> имя, номер телефона, выбранные параметры поездки и пожелания, указанные в форме.</p>'+
   '<p><b>Зачем:</b> подобрать тур, связаться со мной по указанным контактам, направить варианты отдыха и ответить на вопросы. Данные не передаются третьим лицам, кроме туроператоров, необходимых для бронирования. Рекламные рассылки — только с отдельного согласия.</p>'+
-  '<p><b>Условия услуги:</b> подбор тура — 3 000 ₽; при покупке тура данная сумма входит в его стоимость. Оплата на расчётный счёт по договору, кассовый чек; для организаций — акт выполненных работ.</p>'+
+  '<p><b>Условия услуги:</b> подбор тура — 3 000 ₽; при покупке тура эта сумма входит в его стоимость. Оплата на расчётный счёт по договору, кассовый чек; для организаций — акт выполненных работ.</p>'+
   '<p><b>Срок и отзыв:</b> согласие действует до его отзыва. Отозвать можно письмом на <b>'+CONFIG.email+'</b> — данные удалим в течение 3 рабочих дней.</p>'+
   '<p><b>Как хранится:</b> черновик подборки сохраняется только в вашем браузере (localStorage) и очищается кнопкой «Начать заново».</p>');
 }
@@ -2016,7 +2173,7 @@ if(inFrame&&window.ResizeObserver){try{new ResizeObserver(function(){reportHeigh
 /* ============================ СТАРТ ============================ */
 var restored=load();
 $('cityOther').value=S.cityOther;$('exactDate').value=S.exact;$('fName').value=S.name;
-$('fPhone').value=S.phone?fmtPhone(S.phone):'';$('fComment').value=S.comment;$('fConsent').checked=!!S.consent;
+$('fPhone').value=S.phone.length>1?fmtPhone(S.phone):'';$('fEmail').value=S.email;$('fComment').value=S.comment;$('fConsent').checked=!!S.consent;
 renderDirs();renderAges();place();sync();
 if(restored){
   var m=monthByKey(S.month);
@@ -2026,7 +2183,8 @@ if(restored){
 }
 $('passBarcode').innerHTML=barcodeSVG(ticketId());
 reportHeight();
-window.addEventListener('beforeunload',save);
+window.addEventListener('beforeunload',saveNow);
+window.addEventListener('pagehide',saveNow);
 })();
 </script>
 </body>
